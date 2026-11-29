@@ -2674,6 +2674,43 @@ body:not(.th-bento) .md-use-bar{border-radius:3px}body:not(.th-bento) .md-use-ba
 .md-use-err{padding:8px 11px;border-radius:10px;background:rgba(255,90,120,.12);border:1px solid rgba(255,90,120,.35);font-size:12.5px;margin-bottom:10px}
 @media(max-width:520px){.md-use-kpi b{font-size:16px}}
 .md-score{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.md-score b{font-size:28px}.md-score span{font-size:12px;color:var(--t4,#97a3c0)}
+
+/* Assistant mails */
+.ml-modal{max-width:1180px;width:96vw}
+.ml-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.ml-cols{grid-template-columns:1fr}}
+.ml-box{background:var(--glass-1);border:1px solid var(--glass-border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.ml-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--t1)}
+.ml-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--cyan);color:#03121a;flex-shrink:0}
+.ml-ta{width:100%;box-sizing:border-box;resize:vertical;border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.5;background:var(--bg1);color:var(--t1);border:1px solid var(--glass-border)}
+.ml-ta:focus{outline:none;border-color:var(--cyan)}
+.ml-out{background:var(--bg2)}
+.ml-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ml-mut{font-size:11.5px;color:var(--t4)}
+.ml-foot{margin-top:10px}
+.ml-seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--bg1);border:1px solid var(--glass-border);flex-wrap:wrap}
+.ml-full{display:flex}.ml-full .ml-sb{flex:1}
+.ml-sb{border:0;background:transparent;color:var(--t3);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ml-sb.on{background:var(--cyan);color:#03121a}
+.ml-opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ml-opts label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--t3);font-weight:700}
+.ml-inrow{display:flex;gap:8px;align-items:flex-start}.ml-mic{margin-top:4px}
+.ml-res{border-top:1px dashed var(--glass-border);padding-top:9px;display:flex;flex-direction:column;gap:8px}
+.ml-rh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--t1)}.ml-rh .btn{margin-left:auto}
+.ml-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg2);color:var(--t3);border:1px solid var(--glass-border)}
+.ml-txt{white-space:pre-wrap;font-size:13.5px;line-height:1.55;color:var(--t2);max-height:320px;overflow:auto}
+.ml-ask{font-size:13px;color:var(--t2);background:var(--bg1);border-radius:10px;padding:8px 12px}.ml-ask ol{margin:4px 0 0 18px;padding:0}
+.ml-fr summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--t3)}.ml-fr .ml-txt{margin-top:6px;font-size:12.5px}
+.ml-err{margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,90,120,.12);color:#ff8fa3;font-size:13px}
+body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml-sb{border-radius:999px}body.th-bento .ml-sb.on{background:#e8ecff;color:#0a0e19}body.th-bento .ml-n{background:#e8ecff;color:#0a0e19}
+
+.ml-act{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--glass-border)}.ml-act:first-of-type{border-top:0}.ml-act .ml-ai{grid-column:2/-1}.ml-act .ml-ad{grid-column:2}.ml-act .ml-ap{grid-column:3}.ml-act>.btn,.ml-act>.ml-aa{grid-column:4}
+.ml-act.done .ml-ai{opacity:.65}.ml-aa{display:flex;gap:4px;align-items:center;white-space:nowrap}.ml-ask .ml-ai,.ml-ask .ml-ad,.ml-ask .ml-ap{background:var(--bg2)}
+.ml-ai,.ml-ad,.ml-ap{height:32px;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg1);color:var(--t1);font:inherit;font-size:12.5px;padding:0 8px;min-width:0;box-sizing:border-box;width:100%}
+.ml-ok{color:var(--mint);font-weight:900;text-align:center}
+.ml-act .btn{white-space:nowrap}
+@media(max-width:600px){.ml-modal .sf-top{flex-wrap:wrap}#ml-model{order:3;width:100%;display:flex;flex-wrap:nowrap}#ml-model .ml-sb{flex:1}.ml-sub{display:none}}
+.ml-act input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:16px;height:16px;margin:0;accent-color:var(--cyan);border:0;box-shadow:none;background:none}
+
 </style>
 </head>
 <body>
@@ -2855,6 +2892,7 @@ body:not(.th-bento) .md-use-bar{border-radius:3px}body:not(.th-bento) .md-use-ba
       <button class="btn btn-cyan btn-sm" onclick="openBrief()" title="Le point du jour prêt pour ton brief d'équipe" style="position:relative">☀️ Brief du jour<span id="brief-om-badge" style="display:none;position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:#ffd166;color:#1a1200;font-size:10px;font-weight:900;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px #0a0f1b"></span></button>
       <button class="btn btn-cyan btn-sm" onclick="openBriefWeek()" title="Le récap de la semaine à envoyer au personnel de production">🗓 Brief de la semaine</button>
       <button class="btn btn-ghost btn-sm" onclick="openForecast()" title="Capacité, besoin, congés prévisionnels et fins de contrat sur 13 semaines">📈 Prévision 3 mois</button>
+      <button class="btn btn-ghost btn-sm" onclick="_mlOpen()" title="Traduire, résumer un mail collé et rédiger la réponse">✉️ Mails</button>
     </div>
   </div>
   <div class="stats" id="statsGrid"></div>
@@ -4129,6 +4167,7 @@ body:not(.th-bento) .md-use-bar{border-radius:3px}body:not(.th-bento) .md-use-ba
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ffd060">✉️ Assistant mails</strong> — bouton « ✉️ Mails » du tableau de bord (ou Ctrl+K, ou « ouvre l'assistant mails »). Colle le mail reçu → <b>🔍 Analyser le mail</b> : l'essentiel en bref, la traduction complète s'il n'est pas en français, et les <b>actions repérées</b> à ajouter à la to-do (échéance proposée par l'IA, à toi de vérifier ; priorité moyenne ; « — mail de … du … » ajouté au bout). Puis <b>Ta réponse</b> : dis en vrac ce que tu veux répondre (ou colle ta réponse pour la faire reformuler), choisis la langue, le ton, le vouvoiement → <b>Rédiger</b>, avec la traduction française dessous pour vérifier ; « Plus court », « Plus formel », « Plus chaleureux », « Refaire » ; <b>📋 Copier</b> et tu colles dans ton mail. Choix de l'IA en haut (Haiku économique ou Sonnet). Adresses e-mail et téléphones masqués avant l'envoi à l'IA ; rien n'est enregistré. À la voix : « analyse le mail », « réponds-lui que l'avion sera prêt jeudi », « plus court », « copie la réponse », « ajoute les actions du mail à la to-do ». Nécessite le script Google version 3.<br>
         • <strong style="color:#ffd060">✍️ Orthographe</strong> — tous les champs de texte (pense-bête, déclaration d'accident, notes, to-do…) utilisent le correcteur français de ton appareil : les mots fautifs sont soulignés en rouge. <b>PC (Edge)</b> : clic droit sur le mot → suggestions ; si rien n'est souligné : Paramètres → Langues → « Activer l'assistance grammaticale et orthographique » (le mode « Rédacteur Microsoft » envoie le texte chez Microsoft, le mode « Basique » reste sur le PC). <b>PC (Firefox)</b> : Paramètres → Général → « Vérifier l'orthographe lors de la saisie », puis clic droit dans un champ → « Langues » → Français ; s'il n'y a pas le français, installer le dictionnaire français depuis les modules complémentaires. <b>iPad / iPhone (Safari)</b> : Réglages → Général → Clavier → « Correction automatique » ; touche le mot souligné pour choisir la correction.<br>
         • <strong style="color:#ffd166">🦺 Sécurité : 4 compteurs et registre</strong> — dans le Brief du jour : compteurs des embauchés (CDI, CDD, alternants) et des intérimaires (avec arrêt / sans accident), chacun avec sa date de départ ; les stagiaires, prestataires et personnes extérieures restent au registre sans faire bouger les compteurs ; fiche complète par événement (personne, lieu, faits, témoins, lésion, jours d'arrêt, analyse, actions correctives avec échéance) ; <b>📋 Registre sécurité</b> filtrable et exportable en PDF (aussi par Ctrl+K). Les noms ne sortent jamais dans le brief imprimé.<br>
         • <strong style="color:#60b4ff">🔎 Chiffres du brief cliquables</strong> — présents, affectés / besoin, absents, en formation, ordres de mission : un clic affiche le détail nominatif.<br>
@@ -27772,6 +27811,7 @@ const _CK_ACTIONS=[
   ['☀️','Brief du jour','brief matin point equipe',()=>openBrief()],
   ['🗓','Brief de la semaine','brief semaine hebdo recap production envoyer personnel formations absences hangar',()=>openBriefWeek()],
   ['🦺','Registre sécurité','securite accident arret registre interimaire soin incident compteur',()=>_sfRegOpen()],
+  ['✉️','Assistant mails','mail email traduire traduction reponse repondre anglais resume reformuler',()=>_mlOpen()],
   ['📝','Historique des ordres de mission','odm ordre mission historique suivi fait pas besoin formation externe deplacement',()=>_omHistOpen()],
   ['🦺','Déclarer un événement sécurité','declarer accident securite arret blessure soin',()=>_sfEdit()],
   ['📺','Mode TV atelier','tv ecran atelier diaporama plein ecran',()=>tvOpen()],
@@ -29202,7 +29242,7 @@ function _mdParse(raw){
   // Questions et actions : reconnues, livrées aux étapes suivantes
   // « Baou est malade demain » : une modification sans verbe
   if(ppl.length&&!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sera|seront|sont) (malade|malades|en conges?|en vacances|absent|absente|absents|en arret|en deplacement|a l ecole) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&A.a==='abs') return Object.assign(P,{kind:'act',A}); }
-  { const C=_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
+  { const C=_mdMlCmd(P,raw)||_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))){ const O=_mdOmParse(P); if(O) return Object.assign(P,{kind:'act',A:O}); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
   if(!/\?/.test(raw)&&!/^(qui|quand|combien|quel|quelle|quels|est ce|y a t il|c est quand|ou|depuis)( |$)/.test(T.join(' '))&&(/ (accident|s est (blesse|blessee|coupe|coupee|brule|brulee|tordu|tordue|cogne|cognee|pince|pincee|ecrase|ecrasee|pique|piquee|fait mal|entaille|entaillee)|est tombe|est tombee|il y a eu|on a eu) /.test(nn)||/^(accident|soin benin|petit accident) /.test(T.join(' '))||/^(ferme|fermer|clos|clore|cloture|cloturer|signale|signaler|classe|solde) /.test(T.join(' ')))){ P.raw=raw; const A=_mdSfParse(P,raw); if(A) return Object.assign(P,{kind:'act',A}); }
@@ -29893,7 +29933,7 @@ function _mdQRun(P,text,how){
 }
 
 // ═══ Mardam 0.6 — apprendre : mauvaises réponses, export pour Claude, raccourcis personnels ═══
-const _MD_VER='2.1';
+const _MD_VER='2.2';
 function _mdBad(){ _mdCfg(); if(!Array.isArray(S.mardam.bad)) S.mardam.bad=[]; return S.mardam.bad; }
 function _mdShorts(){ _mdCfg(); if(!Array.isArray(S.mardam.short)) S.mardam.short=[]; return S.mardam.short; }
 function _mdTxt(h){ const d=document.createElement('div'); d.innerHTML=String(h||'').replace(/<li>/g,' • ').replace(/<br\s*\/?>/g,' '); return (d.textContent||'').replace(/\s+/g,' ').trim(); }
@@ -29983,6 +30023,7 @@ function _mdaDel(nn){ return / (supprime|supprimer|annule|annuler|enleve|enlever
 function _mdAParse(P,raw){
   const T=P.T||[], nn=' '+T.join(' ')+' ', has=re=>re.test(nn), del=_mdaDel(nn), per=P.ppl&&P.ppl.length, msn=P.msn&&P.msn.length;
   const SF=_mdSfParse(P,raw); if(SF) return SF;
+  const ML=_mdMlParse(P); if(ML) return ML;
   const OM=_mdOmParse(P); if(OM) return OM;
   const V2=_mdV2Parse(P,raw); if(V2) return V2;
   const A3=_mdA3Parse(P,raw); if(A3) return A3;
@@ -30139,7 +30180,7 @@ function _mdaApply(r,text,how,A){
     rec.mut=true; rec.noUndo=!!r.noUndo; if(b){ MD.snaps=MD.snaps||{}; MD.snaps[rec.id]={b}; } }
   if(r.note){ const me=_ntMe(); const n={id:'nt'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:r.note.t,c:'y',due:r.note.due||'',sh:false,by:me.login,byN:me.nom,at:Date.now(),done:0,doneDs:''}; _ntAll().push(n); rec.notes.push(n.id); }
   _mdaEnsure(); S.mardam.changes=(S.mardam.changes||[]); S.mardam.changes.unshift(rec); if(S.mardam.changes.length>30) S.mardam.changes.length=30;
-  save(); _mdaRefresh(); if(rec.mut&&MD.snaps&&MD.snaps[rec.id]){ MD.snaps[rec.id].a=_v2SnapK(); setTimeout(()=>{ try{ MD.snaps[rec.id].a=_v2SnapK(); MD.snaps[rec.id].fin=true; }catch(_){} },900); }
+  save(); _mdaRefresh(); if(typeof r.after==='function'){ try{ r.after(); }catch(_){} } if(rec.mut&&MD.snaps&&MD.snaps[rec.id]){ MD.snaps[rec.id].a=_v2SnapK(); setTimeout(()=>{ try{ MD.snaps[rec.id].a=_v2SnapK(); MD.snaps[rec.id].fin=true; }catch(_){} },900); }
   const view=r.viewObj?r.viewObj:r.note?{l:'Voir le pense-bête',fn:()=>{ goTab('dashboard'); const nid=rec.notes[0]; setTimeout(()=>{ const n=_ntAll().find(x=>x.id===nid); if(n&&n.due&&n.due>fmt(new Date())){ window._ntLater=true; _ntRender(); } const w=document.getElementById('notesWidget'); const el=w&&[...w.querySelectorAll('.nt-pi,.nt-li')].find(x=>(x.getAttribute('onclick')||'').includes(nid)&&x.offsetParent); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); _mdFlash(el); } else _mdFlash(w); },150); }}:r.view==='slot'?{l:'Voir le hangar',fn:()=>{ goTab('slot'); try{ renderSlotGrid(); }catch(_){} setTimeout(()=>_mdFlash(document.querySelector('#pg-slot .slot-grid, #pg-slot table')||document.querySelector('.page.on')),200); }}
     :r.view==='sf'?{l:'Voir la fiche',fn:()=>{ try{ _sfEdit(r.sfId); }catch(_){} }}
     :r.view==='todo'?{l:'Voir la to-do',fn:()=>{ goTab('todo'); try{ renderTodo(); }catch(_){} setTimeout(()=>_mdFlash(document.querySelector('.page.on')),150); }}
@@ -30875,6 +30916,128 @@ function _mdOmBuild(P,text,how,A,nn,tm,st){ let L=_omBlocks(); const H=_v2Who(P)
     say:st==='nr'?`Je note qu'il n'y a pas besoin d'ordre de mission pour ${_mdPName(byId(b.empId))}.`:`Je note l'ordre de mission de ${_mdPName(byId(b.empId))} comme fait.`}; }
 Object.assign(_MDA_BUILD,{ om_done(P,t,h,A,nn,tm){ return _mdOmBuild(P,t,h,A,nn,tm,'fait'); }, om_nr(P,t,h,A,nn,tm){ return _mdOmBuild(P,t,h,A,nn,tm,'nr'); } });
 
+// ═══ ✉️ Assistant mails : traduire un mail collé, rédiger ou reformuler la réponse (copier-coller, aucune connexion à la messagerie) ═══
+window._ML=window._ML||{model:'sonnet',mode:'dire',lang:'auto',ton:'pro',vous:'vous',inTxt:'',outTxt:'',tr:null,rep:null,acts:[],busy:'',err:'',cost:0};
+const _ML_LANG=[['auto','Langue du mail reçu'],['fr','Français'],['en','Anglais'],['es','Espagnol'],['de','Allemand'],['it','Italien'],['pt','Portugais']];
+const _ML_TON=[['pro','Pro cordial'],['formel','Formel'],['court','Court et direct']];
+function _mlEnsure(){ if(document.getElementById('m-mail')) return; const d=document.createElement('div'); d.className='mbg'; d.id='m-mail';
+  d.innerHTML=`<div class="modal sf-modal ml-modal"><div class="sf-top"><div class="modal-title" style="margin:0;flex:1">✉️ Assistant mails</div><div class="ml-seg" id="ml-model"></div><button class="btn btn-ghost btn-sm" onclick="_mlClose()" title="Fermer et effacer">✕</button></div><div id="ml-body"></div></div>`; document.body.appendChild(d); }
+function _mlOpen(){ _mlEnsure(); _mlRender(); openM('m-mail'); }
+function _mlSeg(key,opts,cur){ return opts.map(([k,l])=>`<button type="button" class="ml-sb${cur===k?' on':''}" onclick="window._ML.${key}='${k}';_mlRender()">${l}</button>`).join(''); }
+function _mlRender(){ const M=window._ML, b=document.getElementById('ml-body'); if(!b) return;
+  const mm=document.getElementById('ml-model'); if(mm) mm.innerHTML=_mlSeg('model',[['haiku','⚡ Haiku<span class="ml-sub"> · économique</span>'],['sonnet','✨ Sonnet<span class="ml-sub"> · meilleure qualité</span>']],M.model);
+  const L=M.tr&&M.tr.lang?M.tr.lang:''; const langLbl=k=>k==='auto'?`Langue du mail reçu${L?' ('+L+')':''}`:(_ML_LANG.find(x=>x[0]===k)||[,k])[1];
+  const repFr=M.rep&&M.rep.fr;
+  b.innerHTML=`<div class="ml-cols">
+   <section class="ml-box"><div class="ml-h"><span class="ml-n">1</span> Mail reçu</div>
+    <textarea id="ml-in" class="ml-ta" rows="8" placeholder="Colle ici le mail reçu (toute la conversation si besoin)…" oninput="window._ML.inTxt=this.value">${_bfEsc(M.inTxt)}</textarea>
+    <div class="ml-row"><button class="btn btn-cyan btn-sm" onclick="_mlTranslate()" ${M.busy?'disabled':''}>${M.busy==='tr'?'⏳ Analyse…':'🔍 Analyser le mail'}</button><button class="btn btn-ghost btn-sm" onclick="Object.assign(window._ML,{inTxt:'',tr:null,acts:[]});_mlRender()">Effacer</button><span class="ml-mut">🔒 Adresses e-mail et téléphones masqués avant l'envoi à l'IA</span></div>
+    ${M.tr?`<div class="ml-res"><div class="ml-ask"><div class="ml-rh"><b>📋 En bref</b>${M.tr.lang?`<span class="ml-tag">mail en ${_bfEsc(M.tr.lang)}</span>`:''}</div><div class="ml-txt" style="margin-top:4px">${_bfEsc(M.tr.resume||'')}</div></div>
+      ${_mlActsHtml()}
+      ${M.tr.fr?`<details class="ml-fr" open><summary>🇫🇷 Traduction complète <button class="btn btn-ghost btn-xs" style="margin-left:8px" onclick="event.preventDefault();_mlCopy('tr')">📋 Copier</button></summary><div class="ml-txt">${_bfEsc(M.tr.fr)}</div></details>`:''}</div>`:''}
+   </section>
+   <section class="ml-box"><div class="ml-h"><span class="ml-n">2</span> Ta réponse</div>
+    <div class="ml-seg ml-full">${_mlSeg('mode',[['dire','🗣 Je dis ce que je veux répondre'],['ecrit',"✍️ J'ai écrit ma réponse"]],M.mode)}</div>
+    <div class="ml-inrow"><textarea id="ml-out-in" class="ml-ta" rows="4" placeholder="${M.mode==='dire'?'Ex. : ok pour mardi, l\'avion sera prêt jeudi, demande-lui le bon de commande':'Colle ou écris ta réponse : je la corrige et je l\'améliore en gardant ton sens'}" oninput="window._ML.outTxt=this.value">${_bfEsc(M.outTxt)}</textarea><button type="button" class="md-mic sm ml-mic" title="Dicter" onclick="_mdDictInto('ml-out-in')">${typeof _MD_MIC!=='undefined'?_MD_MIC:'🎤'}</button></div>
+    <div class="ml-opts"><label>Langue <select class="sf-sel" onchange="window._ML.lang=this.value;_mlRender()">${_ML_LANG.map(([k])=>`<option value="${k}" ${M.lang===k?'selected':''}>${langLbl(k)}</option>`).join('')}</select></label>
+     <span class="ml-seg">${_mlSeg('ton',_ML_TON,M.ton)}</span>
+     ${(M.lang==='fr'||(M.lang==='auto'&&/fran/i.test(L)))?`<span class="ml-seg">${_mlSeg('vous',[['vous','Vouvoiement'],['tu','Tutoiement']],M.vous)}</span>`:''}</div>
+    <div class="ml-row"><button class="btn btn-cyan btn-sm" onclick="_mlReply()" ${M.busy?'disabled':''}>${M.busy==='rep'?'⏳ Rédaction…':M.mode==='dire'?'✨ Rédiger la réponse':'✨ Reformuler'}</button></div>
+    ${M.rep?`<div class="ml-res"><div class="ml-rh">✅ Réponse prête <span class="ml-tag">${_bfEsc(M.rep.lang||'')}</span><button class="btn btn-mint btn-xs" onclick="_mlCopy('rep')">📋 Copier</button></div>
+      <textarea id="ml-rep" class="ml-ta ml-out" rows="9" oninput="window._ML.rep.txt=this.value">${_bfEsc(M.rep.txt)}</textarea>
+      ${repFr?`<details class="ml-fr" open><summary>🇫🇷 Ce que ça dit en français</summary><div class="ml-txt">${_bfEsc(repFr)}</div></details>`:''}
+      <div class="ml-row">${[['court','Plus court'],['formel','Plus formel'],['chaleureux','Plus chaleureux'],['refaire','↻ Refaire']].map(([k,l])=>`<button class="btn btn-ghost btn-xs" onclick="_mlAdjust('${k}')" ${M.busy?'disabled':''}>${l}</button>`).join('')}</div></div>`:''}
+   </section></div>
+   ${M.err?`<div class="ml-err">⚠️ ${_bfEsc(M.err)}</div>`:''}
+   <div class="ml-mut ml-foot">Rien n'est enregistré : le texte reste dans cette fenêtre et s'efface quand tu la fermes (✕) ou recharges l'appli. Ta boîte mail n'est jamais connectée : tu colles, tu copies.${M.cost?` · Coût de la dernière demande : ${_mdUsd(M.cost)} (${M.model==='sonnet'?'Sonnet':'Haiku'})`:''}</div>`; }
+function _mlCopy(w){ const M=window._ML; const t=w==='tr'?(M.tr&&(M.tr.fr||M.tr.resume)):(document.getElementById('ml-rep')||{}).value||(M.rep&&M.rep.txt); if(!t) return;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 Copié : colle-le dans ton mail'),()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast('📋 Copié'); }catch(_){ toast('Copie impossible : sélectionne le texte'); } ta.remove(); }); }
+
+// ── Assistant mails : appels IA (mode « mail » du script), masquage, actions → to-do ──
+function _mlMask(t){ const map={}; let ni=0, nt=0; let s=String(t||'').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,m=>{ const k=`[MAIL${++ni}]`; map[k]=m; return k; });
+  s=s.replace(/(?:\+|00)?\d[\d .\-()]{7,}\d/g,m=>{ if((m.match(/\d/g)||[]).length<9) return m; const k=`[TEL${++nt}]`; map[k]=m; return k; }); return {s,map}; }
+function _mlUnmask(t,map){ return String(t||'').replace(/\[(MAIL|TEL)\d+\]/g,k=>map[k]||k); }
+const _ML_CTX="Tu aides Damien, responsable de production chez Tarmacaerosave, entreprise de maintenance aéronautique (Toulouse, LFBF). Les codes [MAIL1], [TEL1]… remplacent des adresses et des numéros : recopie-les tels quels si besoin. Réponds UNIQUEMENT par un objet JSON valide, sans texte autour.";
+function _mlToday(){ const t=new Date(); return `${['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][t.getDay()]} ${fmt(t)}`; }
+async function _mlCall(system,user){ const c=_mdCfg(), M=window._ML;
+  if(!_mdAIready()) throw new Error("L'IA n'est pas connectée : règle-la dans Mardam (☰ → IA) avec l'adresse du script et le mot secret.");
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),60000);
+  let j; try{ const r=await fetch(c.gas,{method:'POST',body:JSON.stringify({token:c.token,model:M.model,mode:'mail',system,messages:[{role:'user',content:user}]}),signal:ctl.signal}); j=await r.json(); }
+  catch(e){ throw new Error(e&&e.name==='AbortError'?"L'IA a mis trop de temps à répondre. Réessaie.":"Pas de connexion avec le script Google."); } finally{ clearTimeout(to); }
+  if(j.error) throw new Error(j.error==='token'?'Mot secret refusé par le script.':j.error==='cle-api-absente'?'La clé API manque dans le script.':'Script : '+j.error);
+  const u=(j.body&&j.body.usage)||{}, pr=_MD_PRICE[M.model==='sonnet'?'sonnet':'haiku']; M.cost=((u.input_tokens||0)/1e6*pr.i)+((u.output_tokens||0)/1e6*pr.o);
+  try{ _mdUseRec(j,M.model); }catch(_){}
+  if(j.status&&j.status!==200){ const m=String(j.body&&j.body.error&&j.body.error.message||''); throw new Error(/credit|billing/i.test(m)?'Crédit IA épuisé.':`L'IA a refusé la demande (${j.status}).`); }
+  const txt=((j.body&&j.body.content)||[]).filter(x=>x&&x.type==='text').map(x=>x.text).join('\n');
+  if(!txt.trim()&&j.body&&j.body.stop_reason==='max_tokens') throw new Error("Le mail est trop long pour une seule demande : colle seulement le dernier message.");
+  const m=txt.match(/\{[\s\S]*\}/); if(!m) throw new Error("Réponse de l'IA illisible. Réessaie.");
+  try{ return JSON.parse(m[0]); }catch(_){ throw new Error("Réponse de l'IA incomplète. Réessaie, ou colle un mail plus court."); } }
+async function _mlTranslate(){ const M=window._ML; M.inTxt=(document.getElementById('ml-in')||{}).value||M.inTxt; if(!M.inTxt.trim()){ toast('Colle d\'abord le mail reçu'); return; }
+  if(M.inTxt.length>15000){ M.err='Le texte dépasse 15 000 caractères : colle seulement les derniers messages de la conversation.'; _mlRender(); return; }
+  const mk=_mlMask(M.inTxt); M.busy='tr'; M.err=''; _mlRender();
+  const sys=`${_ML_CTX} Aujourd'hui : ${_mlToday()}.
+Tu reçois un mail (ou une conversation) collé par Damien. Renvoie :
+{"lang":"langue du mail, en français (ex. anglais)","from":"nom de l'expéditeur du dernier message, ou vide","date":"date du dernier message AAAA-MM-JJ, ou vide","resume":"l'essentiel en 2 à 4 phrases, en français","fr":"traduction française fidèle et complète, mise en forme conservée ; chaîne vide si le mail est déjà en français","actions":[{"txt":"ce que Damien ou son équipe doit faire, à l'infinitif, court et précis (avec le MSN ou l'objet)","due":"AAAA-MM-JJ si le mail donne un délai, sinon vide"}]}
+Règles : convertis les délais (« by Friday », « avant la fin du mois »…) en dates à partir de la date du mail, ou d'aujourd'hui s'il n'est pas daté. N'invente aucune action ni aucune date ; si rien n'est à faire, "actions":[].`;
+  try{ const o=await _mlCall(sys,mk.s); const U=x=>_mlUnmask(x,mk.map);
+    M.tr={lang:String(o.lang||''),from:U(o.from||''),date:/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:'',resume:U(o.resume||''),fr:U(o.fr||''),ask:[]};
+    M.acts=(Array.isArray(o.actions)?o.actions:[]).slice(0,12).map(a=>({id:uid(),txt:_sfCap(U(a.txt||'').replace(/[.\s]+$/,'')),due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',prio:'medium',sel:true,added:null})).filter(a=>a.txt);
+  }catch(e){ M.err=e.message; } M.busy=''; _mlRender(); }
+function _mlLangTxt(){ const M=window._ML, L=_ML_LANG.find(x=>x[0]===M.lang); if(M.lang!=='auto') return L[1].toLowerCase(); return M.tr&&M.tr.lang?M.tr.lang:(M.inTxt.trim()?'la langue du mail reçu':'la langue du texte de Damien'); }
+async function _mlReply(adj){ const M=window._ML; M.outTxt=(document.getElementById('ml-out-in')||{}).value||M.outTxt; M.inTxt=(document.getElementById('ml-in')||{}).value||M.inTxt;
+  if(!adj&&!M.outTxt.trim()){ toast(M.mode==='dire'?'Dis ou écris ce que tu veux répondre':'Écris ou colle ta réponse'); return; }
+  const prev=adj&&M.rep?((document.getElementById('ml-rep')||{}).value||M.rep.txt):''; if(adj&&!prev) return;
+  const all=_mlMask([M.inTxt,M.outTxt,prev].join('\n␞\n')); const parts=all.s.split('\n␞\n');
+  const tons={pro:'professionnel et cordial',formel:'formel et soutenu',court:'court et direct, sans formules inutiles'};
+  const adjT={court:'Rends la réponse nettement plus courte, sans perdre d\'information.',formel:'Rends la réponse plus formelle.',chaleureux:'Rends la réponse plus chaleureuse et aimable, en restant professionnelle.',refaire:'Propose une autre version, formulée différemment.'}[adj]||'';
+  const lang=_mlLangTxt();
+  M.busy='rep'; M.err=''; _mlRender();
+  const sys=`${_ML_CTX}
+${M.mode==='dire'?"Rédige un mail de réponse à partir de ce que Damien veut dire (notes en vrac, en français).":"Corrige et améliore la réponse écrite par Damien : orthographe, grammaire, clarté, ton. Garde exactement son sens et ses informations."}
+Langue de la réponse : ${lang}. Ton : ${tons[M.ton]||tons.pro}.${/fran/i.test(lang)?(M.vous==='tu'?' Tutoie le destinataire.':' Vouvoie le destinataire.'):''}
+Pas de signature ni de nom à la fin : termine par la formule de politesse. N'invente aucun engagement, date, chiffre ou information absent des éléments de Damien ; s'il manque une information indispensable, écris [à compléter].
+${adjT?'Retouche demandée sur la version précédente : '+adjT:''}
+Renvoie : {"lang":"langue de la réponse, en français","txt":"le mail prêt à copier","fr":"traduction française de la réponse ; chaîne vide si la réponse est en français"}`;
+  const user=`${parts[0].trim()?'MAIL REÇU :\n'+parts[0].trim()+'\n\n':''}${M.mode==='dire'?'CE QUE DAMIEN VEUT RÉPONDRE :\n':'RÉPONSE ÉCRITE PAR DAMIEN :\n'}${parts[1]||''}${adj?'\n\nVERSION PRÉCÉDENTE :\n'+(parts[2]||''):''}`;
+  try{ const o=await _mlCall(sys,user); const U=x=>_mlUnmask(x,all.map); M.rep={lang:String(o.lang||''),txt:U(o.txt||'').trim(),fr:/fran/i.test(String(o.lang||''))?'':U(o.fr||'').trim()}; if(!M.rep.txt) M.err="L'IA n'a pas renvoyé de réponse. Réessaie."; }
+  catch(e){ M.err=e.message; } M.busy=''; _mlRender(); }
+function _mlAdjust(k){ _mlReply(k); }
+// ── Actions → to-do ──
+function _mlOrigin(){ const M=window._ML, t=M.tr||{}; const d=t.date||fmt(new Date()); return ` — mail${t.from?' de '+t.from:''} du ${disp(d).slice(0,5)}`; }
+function _mlTodo(a){ return {id:uid(),text:a.txt+_mlOrigin(),priority:a.prio||'medium',due:a.due||'',assign:'',done:false,createdAt:fmt(new Date())}; }
+function _mlDup(a){ const k=_mdNorm(a.txt); return (S.todos||[]).find(t=>!t.done&&_mdNorm(String(t.text||'')).startsWith(k)); }
+function _mlAddActs(ids){ const M=window._ML; if(!Array.isArray(S.todos)) S.todos=[]; let n=0, d=0;
+  (M.acts||[]).filter(a=>ids.includes(a.id)&&!a.added).forEach(a=>{ const ex=_mlDup(a); if(ex){ a.added=ex.id; d++; return; } const t=_mlTodo(a); S.todos.push(t); a.added=t.id; n++; });
+  if(n){ save(); try{ if(typeof renderTodo==='function') renderTodo(); }catch(_){} try{ renderDash(); }catch(_){} }
+  toast(n?`✅ ${n} tâche${n>1?'s':''} ajoutée${n>1?'s':''} à la to-do${d?` (${d} déjà présente${d>1?'s':''})`:''}`:d?'Déjà dans la to-do':'Rien à ajouter'); _mlRender(); }
+function _mlUnadd(id){ const M=window._ML, a=(M.acts||[]).find(x=>x.id===id); if(!a||!a.added) return; S.todos=(S.todos||[]).filter(t=>t.id!==a.added); a.added=null; save(); try{ renderTodo(); }catch(_){} try{ renderDash(); }catch(_){} _mlRender(); }
+function _mlActsHtml(){ const M=window._ML, A=M.acts||[]; if(!M.tr) return ''; A.forEach(a=>{ if(a.added&&!(S.todos||[]).some(t=>t.id===a.added)) a.added=null; }); if(!A.length) return `<div class="ml-ask"><b>✅ Actions repérées</b><div class="ml-mut" style="margin-top:4px">Aucune action à faire dans ce mail.</div></div>`;
+  const open=A.filter(a=>a.sel&&!a.added);
+  return `<div class="ml-ask"><div class="ml-rh"><b>✅ Actions repérées</b>${open.length?`<button class="btn btn-mint btn-xs" onclick="_mlAddActs(${JSON.stringify(open.map(a=>a.id)).replace(/"/g,"'")})">➕ Ajouter à la to-do (${open.length})</button>`:''}</div>
+   ${A.map(a=>`<div class="ml-act${a.added?' done':''}">${a.added?'<span class="ml-ok">✓</span>':`<input type="checkbox" ${a.sel?'checked':''} onchange="(window._ML.acts.find(x=>x.id==='${a.id}')||{}).sel=this.checked;_mlRender()" title="Garder cette action">`}
+     <input class="ml-ai" value="${_bfEsc(a.txt)}" ${a.added?'disabled':''} oninput="(window._ML.acts.find(x=>x.id==='${a.id}')||{}).txt=this.value">
+     <input type="date" class="ml-ad" value="${a.due}" ${a.added?'disabled':''} onchange="(window._ML.acts.find(x=>x.id==='${a.id}')||{}).due=this.value" title="Échéance proposée par l'IA : à toi de décider">
+     <select class="ml-ap" ${a.added?'disabled':''} onchange="(window._ML.acts.find(x=>x.id==='${a.id}')||{}).prio=this.value">${[['high','🔴 Haute'],['medium','🟠 Moyenne'],['low','🟢 Basse']].map(([k,l])=>`<option value="${k}" ${a.prio===k?'selected':''}>${l}</option>`).join('')}</select>
+     ${a.added?`<span class="ml-aa"><span class="ml-mut">dans la to-do</span><button class="btn btn-ghost btn-xs" onclick="_mlUnadd('${a.id}')" title="Retirer de la to-do">↩</button></span>`:`<button class="btn btn-ghost btn-xs" onclick="_mlAddActs(['${a.id}'])" title="Ajouter cette action à la to-do">➕</button>`}</div>`).join('')}
+   <div class="ml-mut" style="margin-top:6px">Échéance proposée par l'IA d'après le mail : vérifie-la. La tâche est ajoutée avec « ${_bfEsc(_mlOrigin().slice(3))} » au bout.</div></div>`; }
+function _mlClose(){ window._ML=Object.assign(window._ML,{inTxt:'',outTxt:'',tr:null,rep:null,acts:[],err:'',cost:0,busy:''}); closeM('m-mail'); }
+// ── Voix ──
+Object.assign(_MDA_LBL,{ml_todo:'actions du mail vers la to-do'});
+Object.assign(_MDA_BUILD,{ ml_todo(P,text,how,A,nn,tm){ const M=window._ML, L=(M.acts||[]).filter(a=>a.sel&&!a.added);
+  if(!M.tr) return {err:"Analyse d'abord un mail dans l'Assistant mails."}; if(!L.length) return {err:"Il n'y a pas d'action à ajouter (déjà ajoutées ou aucune)."};
+  const T=L.filter(a=>!_mlDup(a)).map(a=>({a,t:_mlTodo(a)})); if(!T.length) return {empty:'Ces actions sont déjà dans la to-do.',changes:[]};
+  return {changes:[],objs:T.map(x=>({coll:'todos',id:x.t.id,before:null,after:x.t})),viewObj:{l:'Voir la to-do',fn:()=>goTab('todo')},lines:T.map(x=>`${_bfEsc(x.t.text)}${x.t.due?' · pour le '+disp(x.t.due):''}`),
+    say:`J'ajoute ${T.length>1?T.length+' tâches':'une tâche'} à la to-do.`,after:()=>{ T.forEach(x=>{ x.a.added=x.t.id; }); _mlRender(); }}; } });
+function _mdMlParse(P){ const nn=' '+(P.T||[]).join(' ')+' '; if(/ (action|actions|taches|tache) (du |de ce |de l )?mail /.test(nn)&&/ (ajoute|ajouter|mets|bascule|envoie|passe) /.test(nn)) return {a:'ml_todo'}; return null; }
+function _mdMlCmd(P,raw){ const nn=' '+(P.T||[]).join(' ')+' ', open=!!document.querySelector('#m-mail.on'), C=(id,label,run,say)=>({kind:'cmd',cmd:id,label,run,say});
+  if(/ (assistant mails?|assistant mail|traducteur de mails?|les mails|mails) /.test(nn)&&/ (ouvre|ouvrir|affiche|va sur|montre) /.test(nn)) return C('ml','Assistant mails',()=>_mlOpen(),"J'ouvre l'assistant mails : colle le mail reçu.");
+  if(/ (analyse|analyser|traduis|traduire|resume|resumer) (le |ce |mon |du )?mail /.test(nn)) return C('mlan','Analyser le mail',()=>{ _mlOpen(); setTimeout(()=>{ if((window._ML.inTxt||'').trim()) _mlTranslate(); },150); },(window._ML.inTxt||'').trim()?"J'analyse le mail.":"Colle d'abord le mail reçu dans la zone 1, puis appuie sur « Analyser le mail ».");
+  const rm=String(raw||'').match(/^\s*(?:mardam[ ,]*)?r[ée]ponds?(?:[- ]lui| leur)?\s+(?:que |qu['’])(.+)$/i); if(rm) return C('mlrep','Rédiger la réponse',()=>{ _mlOpen(); Object.assign(window._ML,{mode:'dire',outTxt:rm[1]}); _mlRender(); _mlReply(); },"Je rédige la réponse.");
+  const hasRep=!!(window._ML.rep&&window._ML.rep.txt);
+  if((open||hasRep)&&/^ ?(plus court|plus courte|plus formel|plus formelle|plus chaleureux|plus chaleureuse|refais|refais la|une autre version|fais plus court|fais plus formel)( |$)/.test(nn.trimStart()+' ')){ const k=/court/.test(nn)?'court':/formel/.test(nn)?'formel':/chaleur/.test(nn)?'chaleureux':'refaire'; if(!hasRep) return C('mladj','Retouche',()=>{},"Rédige d'abord une réponse dans l'assistant mails."); return C('mladj','Retouche',()=>{ _mlOpen(); _mlReply(k); },"Je retouche la réponse."); }
+  if((open||hasRep||window._ML.tr)&&/ (copie|copier) (la |ma )?(reponse|traduction) /.test(nn)){ const w=/ traduction /.test(nn)?'tr':'rep'; return C('mlcp','Copier',()=>{ _mlOpen(); _mlCopy(w); },w==='tr'?'Traduction copiée.':'Réponse copiée : colle-la dans ton mail.'); }
+  return null; }
+
 // ── Page Mardam (remplace l'ancien « Assistant IA ») ──
 function renderAI(){ _mdRenderTab(); }
 function _mdRenderTab(){
@@ -30934,6 +31097,7 @@ function _mdBenchCases(){
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
       ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
+      ["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
       [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
