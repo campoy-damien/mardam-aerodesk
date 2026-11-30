@@ -2711,6 +2711,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
 @media(max-width:600px){.ml-modal .sf-top{flex-wrap:wrap}#ml-model{order:3;width:100%;display:flex;flex-wrap:nowrap}#ml-model .ml-sb{flex:1}.ml-sub{display:none}}
 .ml-act input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:16px;height:16px;margin:0;accent-color:var(--cyan);border:0;box-shadow:none;background:none}
 
+
+.hrp-sum{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.hrp-s{background:var(--glass-1);border:1px solid var(--glass-border);border-radius:12px;padding:8px 12px;margin-bottom:8px}.hrp-s summary{cursor:pointer;font-size:13px;color:var(--t1)}.hrp-l{max-height:260px;overflow:auto;margin-top:6px}.hrp-r{font-size:12.5px;color:var(--t2);padding:3px 0;border-bottom:1px dashed var(--glass-border)}.hrp-r span{color:var(--t3);margin-left:6px}.hrp-n{font-size:11.5px;color:var(--t4);margin:6px 0}
 </style>
 </head>
 <body>
@@ -2934,7 +2936,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       <button class="btn btn-ghost btn-sm" onclick="openSessionPlanner()" title="Choisir une formation et une date : l'app propose les personnes à inscrire">🗓 Planifier une session</button>
       <button class="btn btn-ghost btn-sm" onclick="openFormTypesMgr()" title="Gérer la liste des formations proposées et leur validité">⚙️ Gérer les formations</button>
       <button class="btn btn-ghost btn-sm" onclick="_previewDedupeForms()" title="Fusionner les formations et autorisations en double (même personne + même type)">🧹 Nettoyer les doublons</button>
-      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('xlsRhIn').click()" title="Formations · Autorisations · Tractage · Certifying Staff — 1 à 4 fichiers, format détecté automatiquement">📡 Import mise à jour</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('xlsRhIn').click()" title="Formations · Autorisations · Tractage · Certifying Staff — 1 à 4 fichiers (extraction du jour ou anciens fichiers Qualité / SSE), aperçu avant d'appliquer">📥 Importer formations et autorisations</button>
       <button class="btn btn-mint btn-sm" onclick="exportFormXls()">📤 Export Excel</button>
     </div>
   </div>
@@ -2945,7 +2947,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         <div class="field"><label>Type</label>
           <select id="flt-type" onchange="renderForms()" style="text-transform:uppercase">
             <option value="">Tous</option>
-            <option>CACES NACELLE</option><option>CACES CHARIOT</option><option>CACES TRACMA</option><option>CACES TELESCO</option><option>CACES GERBEUR</option><option>EWIS</option><option>CDCCL</option><option>SAFETY TRAINING</option>
+            <option>CACES NACELLE</option><option>CACES CHARIOT 6T MAX</option><option>CACES CHARIOT PLUS DE 6T</option><option>CACES TRACMA</option><option>CACES TELESCO</option><option>CACES GERBEUR</option><option>EWIS</option><option>CDCCL</option><option>SAFETY TRAINING</option>
             <option>English Test</option><option>MOE / PART 145</option><option>ACCUEIL HSE</option>
             <option>Travail en hauteur</option>
             <option>Risque chimiques</option><option>Compétences</option><option>Licence Part 66</option><option>Pushback</option>
@@ -3514,7 +3516,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       <div style="position:relative;display:inline-block"><button class="btn btn-ghost btn-sm" id="auto-cats-btn" onclick="_toggleAutoCatsPanel(event)" title="Choisir les catégories affichées">👥 Catégories ▾</button><div id="auto-cats-panel" style="display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:400;min-width:240px;max-height:340px;overflow-y:auto;background:rgba(14,21,40,0.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.45);padding:10px"><div style="font-size:11px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Catégories à afficher</div><div id="auto-cats-chips" style="display:flex;flex-wrap:wrap;gap:7px"></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-ghost btn-sm" style="flex:1" onclick="event.stopPropagation();_autoCatsAll(true)">Toutes</button><button class="btn btn-ghost btn-sm" style="flex:1" onclick="event.stopPropagation();_autoCatsAll(false)">Aucune</button></div><div style="font-size:10.5px;color:var(--t3);margin-top:8px;line-height:1.4">S'applique à la liste, à la matrice et aux exports.</div></div></div>
       <button class="btn btn-cyan btn-sm" onclick="openAutoModal()">+ Ajouter</button>
       <button class="btn btn-sm" onclick="_showPushbackList()" style="background:rgba(124,110,230,0.15);border:1px solid rgba(124,110,230,0.4);color:#b9aeff">🛫 Qui a le Pushback ?</button>
-      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('xlsInAuto').click()">📥 Import Excel</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('xlsRhIn').click()" title="Formations · Autorisations · Tractage · Certifying Staff — 1 à 4 fichiers (extraction du jour ou anciens fichiers Qualité / SSE), aperçu avant d'appliquer">📥 Importer formations et autorisations</button>
       <button class="btn btn-ghost btn-sm" onclick="exportAutoXls()">📤 Export Excel</button>
     </div>
   </div>
@@ -4167,6 +4169,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ffd060">📥 Import formations et autorisations</strong> — un seul bouton, le même sur les pages Formations et Autorisations (ou Ctrl+K, ou « importe les formations »). Il prend 1 à 4 fichiers : l'extraction du jour (HR_Train_Sched) ou les anciens fichiers Qualité / SSE, tous lus depuis leurs données brutes. <b>Dates exactes</b> (avant, certaines arrivaient un jour trop tôt), <b>la date la plus lointaine gagne toujours</b> (un vieux fichier ne défait jamais un renouvellement), et un <b>aperçu</b> montre tout avant d'appliquer : renouvelées, nouvelles, décalées d'un jour, plus courtes ignorées, absentes des fichiers (rien n'est supprimé). Le CACES Chariot est maintenant en deux cases : « CACES CHARIOT 6T MAX » et « CACES CHARIOT PLUS DE 6T ».<br>
+        • <strong style="color:#ffd060">⏸ Intérimaires en fin de contrat</strong> — le lendemain de la fin du contrat, l'intérimaire passe <b>tout seul en hors production</b> (il sort des effectifs, du suivi des intérimaires et des rappels « à prolonger »). Il reste en production si une prolongation est demandée. S'il est prolongé ensuite, il revient tout seul en production. Si tu le remets toi-même en production, l'appli respecte ton choix. Sa ligne <b>Certifying Staff</b> est mise de côté et revient toute seule, à l'identique, dès qu'il repasse en production (même chose pour toute personne passée hors production ou archivée puis réintégrée).<br>
         • <strong style="color:#ffd060">✉️ Assistant mails</strong> — bouton « ✉️ Mails » du tableau de bord (ou Ctrl+K, ou « ouvre l'assistant mails »). Colle le mail reçu → <b>🔍 Analyser le mail</b> : l'essentiel en bref, la traduction complète s'il n'est pas en français, et les <b>actions repérées</b> à ajouter à la to-do (échéance proposée par l'IA, à toi de vérifier ; priorité moyenne ; « — mail de … du … » ajouté au bout). Puis <b>Ta réponse</b> : dis en vrac ce que tu veux répondre (ou colle ta réponse pour la faire reformuler), choisis la langue, le ton, le vouvoiement → <b>Rédiger</b>, avec la traduction française dessous pour vérifier ; « Plus court », « Plus formel », « Plus chaleureux », « Refaire » ; <b>📋 Copier</b> et tu colles dans ton mail. Choix de l'IA en haut (Haiku économique ou Sonnet). Adresses e-mail et téléphones masqués avant l'envoi à l'IA ; rien n'est enregistré. À la voix : « analyse le mail », « réponds-lui que l'avion sera prêt jeudi », « plus court », « copie la réponse », « ajoute les actions du mail à la to-do ». Nécessite le script Google version 3.<br>
         • <strong style="color:#ffd060">✍️ Orthographe</strong> — tous les champs de texte (pense-bête, déclaration d'accident, notes, to-do…) utilisent le correcteur français de ton appareil : les mots fautifs sont soulignés en rouge. <b>PC (Edge)</b> : clic droit sur le mot → suggestions ; si rien n'est souligné : Paramètres → Langues → « Activer l'assistance grammaticale et orthographique » (le mode « Rédacteur Microsoft » envoie le texte chez Microsoft, le mode « Basique » reste sur le PC). <b>PC (Firefox)</b> : Paramètres → Général → « Vérifier l'orthographe lors de la saisie », puis clic droit dans un champ → « Langues » → Français ; s'il n'y a pas le français, installer le dictionnaire français depuis les modules complémentaires. <b>iPad / iPhone (Safari)</b> : Réglages → Général → Clavier → « Correction automatique » ; touche le mot souligné pour choisir la correction.<br>
         • <strong style="color:#ffd166">🦺 Sécurité : 4 compteurs et registre</strong> — dans le Brief du jour : compteurs des embauchés (CDI, CDD, alternants) et des intérimaires (avec arrêt / sans accident), chacun avec sa date de départ ; les stagiaires, prestataires et personnes extérieures restent au registre sans faire bouger les compteurs ; fiche complète par événement (personne, lieu, faits, témoins, lésion, jours d'arrêt, analyse, actions correctives avec échéance) ; <b>📋 Registre sécurité</b> filtrable et exportable en PDF (aussi par Ctrl+K). Les noms ne sortent jamais dans le brief imprimé.<br>
@@ -5883,7 +5887,7 @@ function saveToFile(data) {
 /* ═══════════════════════════════════════
    CONSTANTS
 ═══════════════════════════════════════ */
-const TRAININGS = ['CACES NACELLE','CACES CHARIOT','CACES TRACMA','CACES TELESCO','CACES GERBEUR','Pont roulant','EWIS','CDCCL','SAFETY TRAINING','English Test','MOE / PART 145','ACCUEIL HSE','Travail en hauteur','Risque chimiques','Compétences','Licence Part 66','Pushback','Aircraft Dismantling','Visite Médicale','Permis aire de trafic','Permis aire de manœuvre','Manipulation extincteurs','Sensibilisation cybersécurité','SST'];
+const TRAININGS = ['CACES NACELLE','CACES CHARIOT 6T MAX','CACES CHARIOT PLUS DE 6T','CACES TRACMA','CACES TELESCO','CACES GERBEUR','Pont roulant','EWIS','CDCCL','SAFETY TRAINING','English Test','MOE / PART 145','ACCUEIL HSE','Travail en hauteur','Risque chimiques','Compétences','Licence Part 66','Pushback','Aircraft Dismantling','Visite Médicale','Permis aire de trafic','Permis aire de manœuvre','Manipulation extincteurs','Sensibilisation cybersécurité','SST'];
 const AUTORISATIONS_LIST = ['AMEC','ASTO','IMEC','ISTO','AELE','IELE','ASTR','ISTR','ACOM','ICOM','AENB','IENB','ABAT','IBAT','RUN','PART21','IPNT'];
 // ── Segrégation Autorisations : Tractage avion (push back) vs Conduite d'engins ──
 const TRACTAGE_LABEL='Tractage avion';
@@ -6132,6 +6136,46 @@ const RH_MAP_SSE={
 
 let _rhImportData=null; // données préparées en attente de confirmation
 
+
+// ── Import formations & autorisations : aperçu avant d'appliquer ──
+function _hrCanonA(s){ return _hrNorm(s).replace(/^CONDUITE[—\-\s]*/,'').replace(/\([^)]*\)/g,'').replace(/JUSQU'?A|MOINS DE|<=|≤/g,'').replace(/[^A-Z0-9]/g,''); }
+window._hrPend=null;
+function _hrPreview(tot,before,afterJ){
+  const B={f:JSON.parse(before.f),a:JSON.parse(before.a),c:JSON.parse(before.c)}, A={f:JSON.parse(afterJ.f),a:JSON.parse(afterJ.a),c:JSON.parse(afterJ.c)};
+  const nm=id=>{ const e=byId(id); return e?`${e.nom} ${e.prenom}`:id; }, dd=(a,b)=>Math.round((parseLocal(b)-parseLocal(a))/864e5);
+  const G={renew:[],corr:[],cre:[],del:[],absent:[],certif:[]};
+  [['f','Formation'],['a','Autorisation']].forEach(([k,lbl])=>{ const bm=new Map(B[k].map(x=>[x.id,x])), am=new Map(A[k].map(x=>[x.id,x]));
+    A[k].forEach(x=>{ const o=bm.get(x.id); if(!o){ G.cre.push({k:lbl,emp:x.empId,type:x.type,to:x.dateExpiration}); return; }
+      if((o.dateExpiration||'')!==(x.dateExpiration||'')){ const d=o.dateExpiration&&x.dateExpiration?dd(o.dateExpiration,x.dateExpiration):null; (d===1?G.corr:G.renew).push({k:lbl,emp:x.empId,type:x.type,from:o.dateExpiration,to:x.dateExpiration}); } });
+    B[k].forEach(o=>{ if(!am.has(o.id)) G.del.push({k:lbl,emp:o.empId,type:o.type,from:o.dateExpiration}); });
+    const ppl=new Set([...tot.seen].map(s=>s.split('|')[0]));
+    B[k].forEach(o=>{ if(!ppl.has(o.empId)||!am.has(o.id)) return; const key=o.empId+'|'+(k==='f'?'F|'+_hrNorm(o.type):'A|'+_hrCanonA(o.type)); if(!tot.seen.has(key)&&o.dateExpiration) G.absent.push({k:lbl,emp:o.empId,type:o.type,from:o.dateExpiration}); }); });
+  { const bm=new Map(B.c.map(x=>[x.empId,x])); A.c.forEach(c=>{ const o=bm.get(c.empId); if(!o){ G.certif.push({emp:c.empId,txt:'nouvelle fiche'}); return; } if((o.licExp||'')!==(c.licExp||'')) G.certif.push({emp:c.empId,txt:`licence ${o.licExp?disp(o.licExp):'—'} → ${disp(c.licExp)}`});
+    (c.types||[]).forEach(t=>{ const ot=(o.types||[]).find(z=>z.type===t.type); if(!ot) G.certif.push({emp:c.empId,txt:`${t.type} ajouté (${t.exp?disp(t.exp):'—'})`}); else if((ot.exp||'')!==(t.exp||'')) G.certif.push({emp:c.empId,txt:`${t.type} ${ot.exp?disp(ot.exp):'—'} → ${disp(t.exp)}`}); }); }); }
+  const kept=[], ks=new Set(); (tot.kept||[]).forEach(x=>{ const fin=(A.f.concat(A.a)).find(z=>z.empId===x.empId&&(_hrNorm(z.type)===_hrNorm(x.type)||_hrCanonA(z.type)===_hrCanonA(x.type))); const k=x.empId+'|'+x.type; if(ks.has(k)||!fin||!(fin.dateExpiration>x.file)) return; ks.add(k); kept.push({emp:x.empId,type:x.type,file:x.file,app:fin.dateExpiration}); });
+  window._hrPend={tot,afterJ};
+  if(!document.getElementById('m-hrprev')){ const d=document.createElement('div'); d.className='mbg'; d.id='m-hrprev'; d.innerHTML=`<div class="modal sf-modal" style="max-width:980px;width:96vw"><div class="sf-top"><div class="modal-title" style="margin:0;flex:1">📥 Import formations et autorisations — aperçu</div><button class="btn btn-ghost btn-sm" onclick="_hrPreviewCancel()">✕</button></div><div id="hrprev-body"></div></div>`; document.body.appendChild(d); }
+  const L=(arr,f)=>arr.slice().sort((a,b)=>nm(a.emp).localeCompare(nm(b.emp))).map(f).join('');
+  const row=(x,t)=>`<div class="hrp-r"><b>${_bfEsc(nm(x.emp))}</b> · ${_bfEsc(x.type||'')} <span>${t}</span></div>`;
+  const sec=(ic,title,arr,f,open,note)=>arr.length?`<details class="hrp-s"${open?' open':''}><summary>${ic} <b>${arr.length}</b> ${title}</summary>${note?`<div class="hrp-n">${note}</div>`:''}<div class="hrp-l">${L(arr,f)}</div></details>`:'';
+  const total=G.renew.length+G.corr.length+G.cre.length+G.del.length+G.certif.length;
+  document.getElementById('hrprev-body').innerHTML=`
+   <div class="hrp-sum">${[[G.renew.length,'renouvelées','#6effc4'],[G.cre.length,'nouvelles','#7fd4ff'],[G.corr.length,'décalées d\'un jour','#c9b8ff'],[kept.length,'plus courtes ignorées','#ffb340'],[G.del.length,'retirées','#ff8fa3'],[G.certif.length,'Certifying Staff','#9aa7b8']].filter(x=>x[0]).map(([n,l,c])=>_sfTag(`${n} ${l}`,c)).join('')||'<span class="bv-mut">Rien ne change : tout est déjà à jour.</span>'}</div>
+   ${sec('🔄','renouvelées (date plus lointaine)',G.renew,x=>row(x,`${x.from?disp(x.from):'—'} → <b>${disp(x.to)}</b>`),true)}
+   ${sec('➕','nouvelles',G.cre,x=>row(x,`${x.k.toLowerCase()} · jusqu'au ${disp(x.to)}`),false)}
+   ${sec('🗓','décalées d\'un jour',G.corr,x=>row(x,`${disp(x.from)} → ${disp(x.to)}`),false,"Le plus souvent, c'est la correction de l'ancien décalage : les imports précédents lisaient certaines dates un jour trop tôt. Elles reprennent la date exacte du fichier.")}
+   ${sec('🛡','dates plus courtes dans un fichier, ignorées',kept,x=>row(x,`fichier : ${disp(x.file)} · on garde <b>${disp(x.app)}</b>`),false,"Règle : la date la plus lointaine est toujours gardée.")}
+   ${sec('🗑','retirées',G.del,x=>row(x,`${x.k.toLowerCase()} · ${x.from?disp(x.from):'—'}`),true,"Anciennes cases « CACES CHARIOT » remplacées par « CACES CHARIOT 6T MAX » et « CACES CHARIOT PLUS DE 6T », et doublons de conduite fusionnés.")}
+   ${sec('✈️','changements Certifying Staff',G.certif,x=>`<div class="hrp-r"><b>${_bfEsc(nm(x.emp))}</b> · ${_bfEsc(x.txt)}</div>`,false)}
+   ${sec('ℹ️','absentes des fichiers (rien n\'est supprimé)',G.absent,x=>row(x,`${x.k.toLowerCase()} · ${disp(x.from)}`),false,"Ces formations ou autorisations existent dans l'appli mais ne figurent dans aucun des fichiers importés pour ces personnes. Elles sont gardées telles quelles.")}
+   ${Object.keys(tot.unknownPeople||{}).length?`<div class="hrp-n">👤 ${Object.keys(tot.unknownPeople).length} trigrammes du fichier ne sont pas dans l'appli (autres sites ou pas encore créés) : ils sont ignorés. Le détail s'affiche après l'import.</div>`:''}
+   <div class="ml-row" style="margin-top:12px">${total?`<button class="btn btn-cyan btn-sm" onclick="_hrPreviewApply()">✅ Appliquer (${total})</button><button class="btn btn-ghost btn-sm" onclick="_hrPreviewCancel()">Annuler</button><span class="ml-mut">Rien n'est modifié tant que tu n'as pas cliqué sur Appliquer.</span>`:`<button class="btn btn-ghost btn-sm" onclick="window._hrPend=null;closeM('m-hrprev')">Fermer</button><span class="ml-mut">✅ Tout est déjà à jour : rien à appliquer.</span>`}</div>`;
+  openM('m-hrprev'); }
+function _hrPreviewCancel(){ window._hrPend=null; closeM('m-hrprev'); toast('Import annulé : rien n\'a été modifié'); }
+function _hrPreviewApply(){ const P=window._hrPend; if(!P) return; S.formations=JSON.parse(P.afterJ.f); S.autorisations=JSON.parse(P.afterJ.a); S.certifiants=JSON.parse(P.afterJ.c); S.formTypes=JSON.parse(P.afterJ.t);
+  window._hrPend=null; closeM('m-hrprev'); save(); ['renderForms','renderAutorisations','renderCertif','renderDash','renderPersonnel'].forEach(fn=>{ if(typeof window[fn]==='function') try{ window[fn](); }catch(_){} });
+  try{ _showHrReport(P.tot); }catch(_){ toast('✅ Import appliqué'); } }
+
 function handleRhImport(ev){
   const files=Array.from(ev.target.files||[]);
   if(!files.length){return;}
@@ -6142,23 +6186,29 @@ function handleRhImport(ev){
       const flats=wbs.filter(_isHrFlatWb);
       const legacy=wbs.filter(wb=>!_isHrFlatWb(wb));
 
-      // ── Nouveau format « fichier plat » (feuille raw_data) ──
+      // ── Fichiers avec données brutes (extraction du jour « raw_data » ou « Extract AMS_raw data » des anciens fichiers Qualité / SSE) ──
+      // Un seul chemin pour tous : dates exactes, la date la plus lointaine gagne, puis aperçu avant d'appliquer.
       if(flats.length){
         const tot={train:0,qualif:0,auth:0,formCre:0,formUpd:0,autoCre:0,autoUpd:0,certifCre:0,certifUpd:0,
-                   unknownPeople:{},unknownLabels:{},nameDiffs:[],skipped:0,rows:0,acCount:{}};
-        flats.forEach(wb=>{
-          try{
+                   unknownPeople:{},unknownLabels:{},nameDiffs:[],skipped:0,rows:0,acCount:{},seen:new Set(),kept:[]};
+        if(!Array.isArray(S.formations)) S.formations=[]; if(!Array.isArray(S.autorisations)) S.autorisations=[]; if(!Array.isArray(S.certifiants)) S.certifiants=[]; try{ ensureFormTypes(); }catch(_){}
+        const before={f:JSON.stringify(S.formations),a:JSON.stringify(S.autorisations),c:JSON.stringify(S.certifiants),t:JSON.stringify(S.formTypes||[])};
+        try{
+          _cacesSplitTypes();
+          flats.forEach(wb=>{
             const r=_importHrFlat(wb);
             ['train','qualif','auth','formCre','formUpd','autoCre','autoUpd','certifCre','certifUpd','skipped','rows'].forEach(k=>tot[k]+=r[k]||0);
             Object.assign(tot.unknownPeople,r.unknownPeople); Object.assign(tot.acCount,r.acCount||{});
             Object.entries(r.unknownLabels).forEach(([k,v])=>tot.unknownLabels[k]=(tot.unknownLabels[k]||0)+v);
             r.nameDiffs.forEach(d=>{ if(!tot.nameDiffs.some(x=>x.k===d.k)) tot.nameDiffs.push(d); });
-          }catch(err){ console.error('hr flat',err); toast('❌ Erreur import: '+err.message); }
-        });
-        try{ _dedupeConduiteAutos(); }catch(_){}
-        save();
-        ['renderForms','renderAutorisations','renderCertif','renderDash','renderPersonnel'].forEach(fn=>{ if(typeof window[fn]==='function') try{window[fn]();}catch(_){} });
-        _showHrReport(tot);
+            (r.seen||[]).forEach(k=>tot.seen.add(k)); (r.kept||[]).forEach(k=>tot.kept.push(k));
+          });
+          try{ _dedupeConduiteAutos(); }catch(_){}
+          tot.cacesMig=_cacesSplitMigrate(tot.seen);
+        }catch(err){ console.error('import',err); toast('❌ Erreur import : '+err.message); }
+        const afterJ={f:JSON.stringify(S.formations),a:JSON.stringify(S.autorisations),c:JSON.stringify(S.certifiants),t:JSON.stringify(S.formTypes||[])};
+        S.formations=JSON.parse(before.f); S.autorisations=JSON.parse(before.a); S.certifiants=JSON.parse(before.c); S.formTypes=JSON.parse(before.t);
+        _hrPreview(tot,before,afterJ);
       }
 
       // ── Anciens fichiers matriciels (Qualité / SSE) : flux historique conservé ──
@@ -6269,7 +6319,7 @@ function parseSheet(sheet,kind,fname){
 function parseRhDate(v){
   if(v==null) return null;
   // Date issue de SheetJS : minuit UTC → extraire en UTC pour éviter le recul d'un jour (fuseau France)
-  if(v instanceof Date && !isNaN(v)) return `${v.getUTCFullYear()}-${String(v.getUTCMonth()+1).padStart(2,'0')}-${String(v.getUTCDate()).padStart(2,'0')}`;
+  if(v instanceof Date && !isNaN(v)) return _xlDay(v);
   const s=String(v).trim();
   if(!s || s.toUpperCase()==='N/A') return null;
   // format 'YYYY-MM-DD ...'
@@ -6784,6 +6834,7 @@ function _rerenderAll(){
 function save(){
   // Mode consultation d'archive : lecture seule stricte — on n'écrit RIEN.
   if(window._archiveMode){ try{toast('📁 Lecture seule — archive non modifiable');}catch(_){} return; }
+  if(!window._ahpBusy){ window._ahpBusy=true; try{ _autoHorsProd(true); }catch(_){} try{ _certifRestoreIn(); }catch(_){} window._ahpBusy=false; }
   // Horodater la sauvegarde locale : sans ça, le pull Drive considère le distant
   // comme "plus récent" et écrase les modifications locales (perte de données).
   if(S.gdrive){ S.gdrive.lastModified=new Date().toISOString(); }
@@ -10426,6 +10477,8 @@ function renderFormMatrix(){
       const MAP={
         'CACES NACELLE':  'CACES<br>NACELLE',
         'CACES CHARIOT':  'CACES<br>CHARIOT',
+        'CACES CHARIOT 6T MAX':  'CACES<br>CHARIOT ≤6T',
+        'CACES CHARIOT PLUS DE 6T':  'CACES<br>CHARIOT &gt;6T',
         'CACES TRACMA':   'CACES<br>TRACMA',
         'CACES TELESCO':  'CACES<br>TELESCO',
         'CACES GERBEUR':  'CACES<br>GERBEUR',
@@ -10767,7 +10820,7 @@ function handleXlsImport(e){
       const MAP={'PART 145 & MOE':'MOE / PART 145','SAFETY TRAINING':'SAFETY TRAINING','CDCCL':'CDCCL','EWIS':'EWIS','COMPETENCIES':'Comp\u00e9tences','ENGLISH':'English Test','RISQUES CHIMIQUES':'Risque chimiques','TRAVAIL EN HAUTEUR':'Travail en hauteur','WELCOME':'ACCUEIL HSE'};
       const _d=v=>{
         if(v==null||v==='') return '';
-        if(v instanceof Date && !isNaN(v)) return fmt(v);
+        if(v instanceof Date && !isNaN(v)) return _xlDay(v);
         if(typeof v==='number'){ const dt=new Date(Math.round((v-25569)*86400*1000)); return isNaN(dt)?'':fmt(dt); }
         const s=v.toString().trim(); if(!s||/^n\/?a$/i.test(s)) return '';
         let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -10844,9 +10897,14 @@ function _hrNorm(s){
     .trim().toUpperCase();
 }
 // Date -> YYYY-MM-DD (accepte Date, ISO, jj/mm/aaaa)
+// Date Excel → AAAA-MM-JJ, exacte quel que soit le fuseau.
+// SheetJS 0.18 rend minuit local moins quelques secondes (23:59:39 la veille à Paris) : on arrondit au jour le plus proche.
+function _xlDay(v){ if(v instanceof Date&&!isNaN(v)){ const d=new Date(v.getTime()+12*3600e3); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+  if(typeof v==='number'&&isFinite(v)&&v>20000&&v<80000){ const d=new Date(Math.round((v-25569)*864e5)); return d.toISOString().slice(0,10); } return ''; }
 function _hrDate(v){
   if(v==null||v==='') return '';
-  if(v instanceof Date && !isNaN(v)) return `${v.getUTCFullYear()}-${String(v.getUTCMonth()+1).padStart(2,'0')}-${String(v.getUTCDate()).padStart(2,'0')}`;
+  if(v instanceof Date && !isNaN(v)) return _xlDay(v);
+  if(typeof v==='number') return _xlDay(v);
   const s=v.toString().trim();
   let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
   m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if(m){ const y=m[3].length===2?'20'+m[3]:m[3]; return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
@@ -10871,10 +10929,10 @@ const HR_FORM_MAP={
   'AC MANLIFT / PLATFORM':'CACES NACELLE',
   'MANLIFT':'CACES NACELLE',
   'PLATFORM':'CACES NACELLE',
-  'AC FORKLIFT 6 TONS MAX':'CACES CHARIOT',
-  'AC FORKLIFT UPPER 6 TONS':'CACES CHARIOT',
-  'FORKLIFT 6 TONS MAX':'CACES CHARIOT',
-  'FORKLIFT UPPER 6 TONS':'CACES CHARIOT',
+  'AC FORKLIFT 6 TONS MAX':'CACES CHARIOT 6T MAX',
+  'AC FORKLIFT UPPER 6 TONS':'CACES CHARIOT PLUS DE 6T',
+  'FORKLIFT 6 TONS MAX':'CACES CHARIOT 6T MAX',
+  'FORKLIFT UPPER 6 TONS':'CACES CHARIOT PLUS DE 6T',
   'AC TELESCOPIC FORKLIFT':'CACES TELESCO',
   'TELESCOPIC FORKLIFT':'CACES TELESCO',
   'AC TRACMA':'CACES TRACMA',
@@ -10946,16 +11004,16 @@ const _hrIsIgnoredAc=n=>/^A330|^A340|^B777/.test(n);                          //
 function _hrAlias(){ if(!S.hrAliases) S.hrAliases={}; return S.hrAliases; }
 
 // Détection du fichier plat
-function _isHrFlatWb(wb){
-  return (wb.SheetNames||[]).some(n=>_hrNorm(n)==='RAW_DATA');
-}
+function _hrRawSheet(wb){ return (wb.SheetNames||[]).find(n=>_hrNorm(n)==='RAW_DATA')||(wb.SheetNames||[]).find(n=>/RAW[ _]?DATA/.test(_hrNorm(n))); }
+function _isHrFlatWb(wb){ return !!_hrRawSheet(wb); }
 
 /* ── Import principal ── */
 function _importHrFlat(wb){
   const rep={train:0,qualif:0,auth:0, formCre:0,formUpd:0, autoCre:0,autoUpd:0, certifCre:0,certifUpd:0,
              unknownPeople:{}, unknownLabels:{}, nameDiffs:[], skipped:0, rows:0};
-  const sheetName=(wb.SheetNames||[]).find(n=>_hrNorm(n)==='RAW_DATA');
+  const sheetName=_hrRawSheet(wb);
   if(!sheetName) return rep;
+  rep.seen=new Set(); rep.kept=[];
   const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{raw:true,defval:null});
   if(!rows.length) return rep;
 
@@ -11005,10 +11063,11 @@ function _importHrFlat(wb){
         if(!S.certifiants) S.certifiants=[];
         let c=S.certifiants.find(x=>x.empId===emp.id);
         if(!c){ c={id:uid(),empId:emp.id,licNum:'',licExp:'',types:[]}; S.certifiants.push(c); rep.certifCre++; }
-        if(c.licExp!==dexp){ c.licExp=dexp; rep.certifUpd++; }
+        if(!c.licExp||dexp>c.licExp){ c.licExp=dexp; rep.certifUpd++; }
       }
+      rep.seen.add(emp.id+'|F|'+_hrNorm(appType));
       const ex=(S.formations||[]).find(f=>f.empId===emp.id && _hrNorm(f.type)===_hrNorm(appType));
-      if(ex){ if(ex.dateExpiration!==dexp){ ex.dateExpiration=dexp; if(dobt&&!ex.dateObtention) ex.dateObtention=dobt; rep.formUpd++; } }
+      if(ex){ if(!ex.dateExpiration||dexp>ex.dateExpiration){ ex.dateExpiration=dexp; if(dobt&&(!ex.dateObtention||dobt>ex.dateObtention)) ex.dateObtention=dobt; rep.formUpd++; } else if(dexp<ex.dateExpiration) rep.kept.push({empId:emp.id,type:appType,file:dexp,app:ex.dateExpiration}); }
       else { S.formations.push({id:uid(),empId:emp.id,type:appType,dateObtention:dobt||'',dateExpiration:dexp,notes:noteImp}); rep.formCre++; }
       return;
     }
@@ -11028,9 +11087,9 @@ function _importHrFlat(wb){
         .replace(/\([^)]*\)/g,'')              // (...) parenthèses
         .replace(/JUSQU'?A|MOINS DE|<=|≤/g,'') // équivalents "≤"
         .replace(/[^A-Z0-9]/g,'');             // ne garder que lettres/chiffres
-      const want=_canon(t);
+      const want=_canon(t); rep.seen.add(emp.id+'|A|'+want);
       const ex=(S.autorisations||[]).find(z=>z.empId===emp.id && _canon(z.type)===want);
-      if(ex){ ex.grp=grp; ex.type=t; if(ex.dateExpiration!==dexp){ ex.dateExpiration=dexp; rep.autoUpd++; } }
+      if(ex){ ex.grp=grp; ex.type=t; if(!ex.dateExpiration||dexp>ex.dateExpiration){ ex.dateExpiration=dexp; if(dobt&&(!ex.dateObtention||dobt>ex.dateObtention)) ex.dateObtention=dobt; rep.autoUpd++; } else if(dexp<ex.dateExpiration) rep.kept.push({empId:emp.id,type:t,file:dexp,app:ex.dateExpiration}); }
       else { S.autorisations.push({id:uid(),empId:emp.id,type:t,grp,dateObtention:dobt||'',dateExpiration:dexp,notes:noteImp}); rep.autoCre++; }
     };
 
@@ -11052,7 +11111,7 @@ function _importHrFlat(wb){
       if(!Array.isArray(c.types)) c.types=[];
       let t=c.types.find(x=>x.type===acType);
       if(!t){ c.types.push({type:acType,cats:[],taxi:false,pfIdle:false,pfMax:false,exp:dexp}); rep.certifUpd++; }
-      else if(t.exp!==dexp){ t.exp=dexp; rep.certifUpd++; }     // catégories / taxi / point fixe JAMAIS touchés
+      else if(!t.exp||dexp>t.exp){ t.exp=dexp; rep.certifUpd++; }     // catégories / taxi / point fixe JAMAIS touchés
       return;
     }
     // Reste : engine rating (supprimé), habilitations électriques, weight & balance, prevention plan…
@@ -11114,7 +11173,7 @@ function _importDrivingFromWb(wb){
   if(!S._taxiEmps) S._taxiEmps={}; // {empId: dateExp} récupéré des docs pour pré-remplir Certifying Staff
   const _d=v=>{
     if(v==null||v==='') return '';
-    if(v instanceof Date && !isNaN(v)) return fmt(v);
+    if(v instanceof Date && !isNaN(v)) return _xlDay(v);
     if(typeof v==='number'){ const dt=new Date(Math.round((v-25569)*86400*1000)); return isNaN(dt)?'':fmt(dt); }
     const s=v.toString().trim(); if(!s||/^n\/?a$/i.test(s)) return '';
     let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -11168,7 +11227,7 @@ function _importAutoFromWb(wb){
   const KS=new Set(KNOWN);
   const _d=v=>{
     if(v==null||v==='') return '';
-    if(v instanceof Date && !isNaN(v)) return fmt(v);
+    if(v instanceof Date && !isNaN(v)) return _xlDay(v);
     if(typeof v==='number'){ const dt=new Date(Math.round((v-25569)*86400*1000)); return isNaN(dt)?'':fmt(dt); }
     const s=v.toString().trim(); if(!s||/^n\/?a$/i.test(s)) return '';
     let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -11218,7 +11277,7 @@ function handleAutoXlsImport(e){
       const KS=new Set(KNOWN);
       const _d=v=>{
         if(v==null||v==='') return '';
-        if(v instanceof Date && !isNaN(v)) return fmt(v);
+        if(v instanceof Date && !isNaN(v)) return _xlDay(v);
         if(typeof v==='number'){ const dt=new Date(Math.round((v-25569)*86400*1000)); return isNaN(dt)?'':fmt(dt); }
         const s=v.toString().trim(); if(!s||/^n\/?a$/i.test(s)) return '';
         let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -17954,6 +18013,21 @@ function refuseProlong(empId,pid){
       <button onclick="var z=document.getElementById('prolong-postaction');if(z)z.innerHTML=''" style="padding:5px 11px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#9fb0c8;font-size:11px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif">Garder actif</button>
     </div></div>`;
 }
+// Intérimaire dont le contrat est terminé → hors production automatiquement (et retour en production s'il est prolongé ensuite)
+function _autoHorsProd(inSave){ const t=fmt(new Date()), out=[], back=[];
+  (S.personnel||[]).forEach(e=>{ if(!e||e.archived||e.categorie!=='interimaire') return; const segs=_contratSegs(e); if(!segs.length) return;
+    const ended=segs.every(([a,b])=>b&&b<t), future=segs.some(([a])=>a&&a>t);
+    const pending=(e.prolongations||[]).some(p=>p.statut==='demandee'&&p.nouvelleFin&&p.nouvelleFin>=t);
+    const lastFin=segs[segs.length-1][1]; if(e.actif!==false&&e.horsProdAuto) delete e.horsProdAuto;
+    if(e.actif!==false&&ended&&!future&&!pending){ if(e.hpaFin===lastFin) return; /* déjà passé une fois pour cette fin, puis remis en production à la main : on respecte ton choix */
+      e.actif=false; e.horsProdAuto={date:t,fin:lastFin}; e.hpaFin=lastFin; out.push(e); }
+    else if(e.actif===false&&e.horsProdAuto&&(_enContrat(e,t)||pending)){ e.actif=true; delete e.horsProdAuto; back.push(e); } });
+  if(out.length||back.length){ try{ _certifPurgeOut(); }catch(_){} try{ _certifRestoreIn(); }catch(_){}
+    const nm=e=>`${e.prenom||''} ${e.nom||''}`.trim();
+    setTimeout(()=>{ try{ if(out.length) toast(`⏸ ${out.length>1?out.length+' intérimaires passés':nm(out[0])+' passé'} hors production : contrat terminé${out.length===1?' le '+disp(out[0].horsProdAuto.fin):''}`); if(back.length) toast(`▶ ${back.length>1?back.length+' intérimaires de retour':nm(back[0])+' de retour'} en production (contrat prolongé)`); }catch(_){} },300);
+    if(!inSave){ save(); try{ renderPersonnel(); }catch(_){} try{ renderDash(); }catch(_){} } }
+  return {out,back}; }
+setInterval(()=>{ try{ if(S&&S.personnel&&!window._archiveMode) _autoHorsProd(); }catch(_){} },10*60*1000);
 function setHorsProd(empId){
   const emp=byId(empId); if(!emp) return;
   emp.actif=false;  if(typeof _certifPurgeOut==='function')_certifPurgeOut(); save(); renderPersonnel(); if(typeof renderDash==='function')renderDash(); closeM('m-prolong');
@@ -19492,12 +19566,20 @@ function certifWeekNext(){ _certifWeek=addD(_certifWeekMon(),7); renderCertif();
 function certifWeekThis(){ _certifWeek=getMon(new Date()); renderCertif(); }
 const _CERTIF_ABS={conge:'congé',maladie:'maladie',formation:'formation',ecole:'école',formation_int:'formation',absence:'absence',deplacement:'déplacement'};
 // Purge : retire de la liste certifiant toute personne archivée ou hors production
+// Hors production / archivé : la ligne Certifying Staff est mise de côté (S.certifOut), pas effacée,
+// et revient toute seule, à l'identique, quand la personne repasse en production.
 function _certifPurgeOut(){
   if(!Array.isArray(S.certifiants)) return 0;
-  const before=S.certifiants.length;
-  S.certifiants=S.certifiants.filter(c=>{ const e=byId(c.empId); return e && !e.archived && e.actif!==false; });
-  return before-S.certifiants.length;
+  if(!S.certifOut||typeof S.certifOut!=='object') S.certifOut={};
+  const keep=[]; let n=0;
+  S.certifiants.forEach(c=>{ const e=byId(c.empId); if(e&&!e.archived&&e.actif!==false){ keep.push(c); return; } n++; if(e) S.certifOut[c.empId]=Object.assign({},c,{_outAt:fmt(new Date())}); });
+  S.certifiants=keep; _certifRestoreIn();
+  return n;
 }
+function _certifRestoreIn(){ const O=S.certifOut; if(!O||typeof O!=='object') return 0; if(!Array.isArray(S.certifiants)) S.certifiants=[]; let n=0;
+  Object.keys(O).forEach(id=>{ const e=byId(id); if(!e){ delete O[id]; return; } if(e.archived||e.actif===false) return;
+    if(!S.certifiants.some(c=>c.empId===id)){ const c=Object.assign({},O[id]); delete c._outAt; S.certifiants.push(c); n++; } delete O[id]; });
+  return n; }
 // Présence d'une personne sur la semaine (lundi->dimanche). Retourne statut + détail jour par jour.
 function _certifPresence(empId, mon){
   const days=[];
@@ -22058,7 +22140,7 @@ function _aiFormationNames(){
   const names=new Set();
   Object.values(S.planning||{}).forEach(e=>{ if(e&&e.type==='formation_int'&&e.formInt) names.add(e.formInt); });
   (S.formations||[]).forEach(f=>{ if(f.type) names.add(f.type); });
-  ['Global Refresh','EWIS','CDCCL','Safety Training','MOE/PART 145','Competencies','CACES CHARIOT','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR','TRAVAIL EN HAUTEUR','English','Welcome','Visite Médicale','Risques Chimiques','Welcome SSE']
+  ['Global Refresh','EWIS','CDCCL','Safety Training','MOE/PART 145','Competencies','CACES CHARIOT 6T MAX','CACES CHARIOT PLUS DE 6T','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR','TRAVAIL EN HAUTEUR','English','Welcome','Visite Médicale','Risques Chimiques','Welcome SSE']
     .forEach(x=>names.add(x));
   return [...names];
 }
@@ -22873,7 +22955,7 @@ function aiFormationPlanned(n,q){
   const names=new Set();
   Object.values(S.planning||{}).forEach(e=>{ if(e&&e.type==='formation_int'&&e.formInt) names.add(e.formInt); });
   (S.formations||[]).forEach(f=>{ if(f.type) names.add(f.type); });
-  ['Global Refresh','EWIS','CDCCL','Safety Training','MOE/PART 145','Competencies','CACES CHARIOT','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR','TRAVAIL EN HAUTEUR','English','Welcome','Visite Médicale','Risques Chimiques','Welcome SSE','Travail en Hauteur']
+  ['Global Refresh','EWIS','CDCCL','Safety Training','MOE/PART 145','Competencies','CACES CHARIOT 6T MAX','CACES CHARIOT PLUS DE 6T','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR','TRAVAIL EN HAUTEUR','English','Welcome','Visite Médicale','Risques Chimiques','Welcome SSE','Travail en Hauteur']
     .forEach(x=>names.add(x));
 
   // Meilleure correspondance : plus long nom normalisé présent dans la question
@@ -26768,7 +26850,7 @@ function ensureFormTypes(){
   if(Array.isArray(S.formTypes) && S.formTypes.length) return S.formTypes;
   const base=[
     'EWIS','CDCCL','Safety Training','MOE/PART 145','Competencies','English Test',
-    'CACES CHARIOT','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR',
+    'CACES CHARIOT 6T MAX','CACES CHARIOT PLUS DE 6T','CACES TRACMA','CACES NACELLE','CACES TELESCO','CACES GERBEUR',
     'TRAVAIL EN HAUTEUR','RISQUE CHIMIQUE','ACCUEIL HSE','AIRE DE TRAFFIC',
     'NEW ARRIVAL TRAINING','Aircraft Dismantling Process'
   ];
@@ -26782,6 +26864,12 @@ function ensureFormTypes(){
   });
   return S.formTypes;
 }
+// Les deux CACES Chariot (≤ 6 t / > 6 t) remplacent l'ancien « CACES CHARIOT » unique : même validité
+function _cacesSplitTypes(){ try{ if(!Array.isArray(S.formTypes)||!S.formTypes.length) return; const old=S.formTypes.find(t=>_FT_NORM(t.nom)===_FT_NORM('CACES CHARIOT'));
+  ['CACES CHARIOT 6T MAX','CACES CHARIOT PLUS DE 6T'].forEach(nm=>{ if(!S.formTypes.some(t=>_FT_NORM(t.nom)===_FT_NORM(nm))) S.formTypes.push(Object.assign({id:uid(),nom:nm,valNum:5,valUnit:'ans',suivi:true},old?{valNum:old.valNum,valUnit:old.valUnit,suivi:old.suivi}:{},{id:uid(),nom:nm})); }); }catch(_){} }
+// Après import : l'ancienne case unique est retirée chez ceux qui ont reçu les nouvelles cases depuis le fichier
+function _cacesSplitMigrate(seen){ const out=[]; (S.formations||[]).forEach(f=>{ if(_FT_NORM(f.type)!==_FT_NORM('CACES CHARIOT')) return; if(seen.has(f.empId+'|F|'+_hrNorm('CACES CHARIOT 6T MAX'))||seen.has(f.empId+'|F|'+_hrNorm('CACES CHARIOT PLUS DE 6T'))) out.push(f.id); });
+  if(out.length) S.formations=S.formations.filter(f=>!out.includes(f.id)); return out.length; }
 // Entrée formType par nom (normalisé)
 function _formTypeByName(nom){ ensureFormTypes(); return S.formTypes.find(t=>_FT_NORM(t.nom)===_FT_NORM(nom))||null; }
 // Validité {num,unit,suivi} d'une formation (Global Refresh et repli inclus)
@@ -27038,6 +27126,8 @@ function updateFormConfirmBadge(){
 function _initApp(){
   try{
     load();
+    try{ const r=_autoHorsProd(true); if(r.out.length||r.back.length) setTimeout(()=>{ try{ save(); }catch(_){} },0); }catch(e){ console.warn('autoHorsProd',e); }
+    try{ if(Array.isArray(S.formTypes)&&S.formTypes.length&&!S.formTypes.some(t=>t.nom==='CACES CHARIOT 6T MAX')){ _cacesSplitTypes(); } }catch(_){}
     if(!S.weekStart) S.weekStart=getMon(new Date());
     if(!S.masterYear) S.masterYear=new Date().getFullYear();
     if(S.masterMonth===undefined) S.masterMonth=new Date().getMonth();
@@ -27811,6 +27901,7 @@ const _CK_ACTIONS=[
   ['☀️','Brief du jour','brief matin point equipe',()=>openBrief()],
   ['🗓','Brief de la semaine','brief semaine hebdo recap production envoyer personnel formations absences hangar',()=>openBriefWeek()],
   ['🦺','Registre sécurité','securite accident arret registre interimaire soin incident compteur',()=>_sfRegOpen()],
+  ['📥','Importer formations et autorisations','import formations autorisations rh extraction ams qualite sse caces fichier',()=>document.getElementById('xlsRhIn').click()],
   ['✉️','Assistant mails','mail email traduire traduction reponse repondre anglais resume reformuler',()=>_mlOpen()],
   ['📝','Historique des ordres de mission','odm ordre mission historique suivi fait pas besoin formation externe deplacement',()=>_omHistOpen()],
   ['🦺','Déclarer un événement sécurité','declarer accident securite arret blessure soin',()=>_sfEdit()],
@@ -30498,7 +30589,7 @@ Object.assign(_MDA_LBL,{ch_new:'créer un chantier',ch_upd:'modifier un chantier
   sto_new:'entrer un avion en stockage',sto_out:'départ d\'un avion',sto_rec:'stockage vers recyclage',rec_new:'entrer un avion au recyclage',ab_new:'ajouter un MSN Airbus',gas_pull:'récupérer depuis le Drive'});
 Object.assign(_MDQ_LBL,{pushback:'qui a le pushback',stock:'avions en stockage, recyclage, Airbus',crs:'qui peut signer le CRS',cl_today:'check-list du jour',conge_req:'demandes de congé'});
 // ── Outils ──
-const _V2_SKIP=new Set(['mardam','weekStart']);
+const _V2_SKIP=new Set(['mardam','weekStart','gdrive']);
 function _v2Snap(){ const o={}; Object.keys(S).forEach(k=>{ if(!_V2_SKIP.has(k)&&typeof S[k]!=='function') o[k]=S[k]; }); return JSON.stringify(o); }
 function _v2Restore(js){ const o=JSON.parse(js); Object.keys(S).forEach(k=>{ if(!_V2_SKIP.has(k)&&typeof S[k]!=='function'&&!(k in o)) delete S[k]; }); Object.keys(o).forEach(k=>{ S[k]=o[k]; }); }
 function _v2Quiet(fn){ // exécute une fonction de l'application sans ses boîtes de dialogue (la confirmation a déjà eu lieu dans Mardam)
@@ -30852,7 +30943,7 @@ function _mdCmdParse(P,raw){ const T=P.T||[], nn=' '+T.join(' ')+' ', has=re=>re
   if(has(/ (fond d ecran|apparence|wallpaper) /)) return C('wp','Apparence',()=>openWallpaperPicker(),"J'ouvre l'apparence : choisis ton fond d'écran.");
   if(has(/ drive /)&&has(/ (envoie|envoyer|pousse|pousser|synchronise|synchroniser|sauvegarde|sauvegarder|sauve|sauver|mets|enregistre|enregistrer|balance) /)&&!has(/ (recupere|recuperer|telecharge|recharge|restaure) /)) return C('push','Envoyer sur le Drive',()=>gasPush(),"J'envoie tes données sur le Drive.");
   if(has(/ (restaure|restaurer|importe une sauvegarde|importer une sauvegarde|charge une sauvegarde|charger une sauvegarde|recharge une sauvegarde) /)) return C('restore','Restaurer une sauvegarde',null,'Choisis le fichier de sauvegarde. La restauration remplace toutes les données : elle te demandera confirmation.',{btn:_v2File('jsonIn','Choisir la sauvegarde')});
-  if(has(/ (import|importe|importer|charge|charger) /)&&has(/ (rh|ressources humaines|fichier rh|extraction rh) /)) return C('rh','Import RH',()=>goTab('personnel'),"Choisis le fichier RH. L'import te montrera un rapport avant de l'appliquer.",{btn:_v2File('xlsRhIn','Choisir le fichier RH')});
+  if(has(/ (import|importe|importer|charge|charger) /)&&has(/ (rh|ressources humaines|fichier rh|extraction rh|formations|autorisations|habilitations|extraction|ams) /)) return C('rh','Importer formations et autorisations',()=>goTab('formations'),"Choisis le ou les fichiers (extraction du jour ou anciens fichiers Qualité / SSE). Je te montre un aperçu avant d'appliquer.",{btn:_v2File('xlsRhIn','Choisir les fichiers')});
   if(has(/ (pointage|pointages|heures reelles) /)&&has(/ (import|importe|importer|charge|charger) /)) return C('point','Import pointage',null,'Choisis le fichier de pointage.',{btn:_v2File('xlsPointIn','Choisir le fichier')});
   if(has(/ (fais|faire|lance|lancer|telecharge|cree|creer) (moi )?(une )?sauvegarde | sauvegarde (moi )?(tout|les donnees|l application) | backup /)&&!has(/ drive /)) return C('bak','Sauvegarde',()=>exportAll(),'Je télécharge une sauvegarde complète.');
   if(has(/ (aide|guide|explique) (de |sur |moi )?(cet |cette |l |le )?(onglet|ecran|page) /)) return C('help','Aide de l\'onglet',()=>openGuideForCurrentTab(),"J'ouvre l'aide de cet onglet.");
@@ -31097,7 +31188,7 @@ function _mdBenchCases(){
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
       ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
-      ["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
+      ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
       [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
