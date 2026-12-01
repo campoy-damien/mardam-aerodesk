@@ -2675,6 +2675,9 @@ body:not(.th-bento) .md-use-bar{border-radius:3px}body:not(.th-bento) .md-use-ba
 @media(max-width:520px){.md-use-kpi b{font-size:16px}}
 .md-score{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.md-score b{font-size:28px}.md-score span{font-size:12px;color:var(--t4,#97a3c0)}
 
+.bak-r{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--glass-1);border:1px solid var(--glass-border);margin-top:6px}.bak-i{flex:1;min-width:0;font-size:13px;color:var(--t2)}.bak-i .bv-mut{font-size:11.5px;margin-top:2px}.bak-b{display:flex;gap:6px;flex-shrink:0}
+body.th-bento .bak-r{border-radius:18px}
+@media(max-width:600px){.bak-r{flex-wrap:wrap}.bak-b{width:100%;justify-content:flex-end}}
 /* Assistant mails */
 .ml-modal{max-width:1180px;width:96vw}
 .ml-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
@@ -4169,6 +4172,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ff8fa3">☁️ Synchro Drive : plus d'écrasement à l'ouverture</strong> — à chaque ouverture, l'appareil <b>lit d'abord le Drive</b> et n'envoie rien avant : un iPad ou un iPhone resté longtemps fermé prend la dernière version au lieu d'écraser le Drive avec ses vieilles données. Hors ligne, rien ne part tant que le Drive n'a pas été lu (« Statut » dans la fenêtre Drive). Si le Drive avait plus récent alors que tu avais modifié quelque chose sur l'appareil, la version du Drive est prise et la tienne est gardée de côté. <b>🛟 Copies de secours</b> (fenêtre Drive, Ctrl+K, ou « ouvre les copies de secours ») : une copie par jour et une avant chaque récupération du Drive à l'ouverture, gardées sur l'appareil même si le Drive est écrasé, avec ↩️ Restaurer.<br>
         • <strong style="color:#ffd060">📥 Import formations et autorisations</strong> — un seul bouton, le même sur les pages Formations et Autorisations (ou Ctrl+K, ou « importe les formations »). Il prend 1 à 4 fichiers : l'extraction du jour (HR_Train_Sched) ou les anciens fichiers Qualité / SSE, tous lus depuis leurs données brutes. <b>Dates exactes</b> (avant, certaines arrivaient un jour trop tôt), <b>la date la plus lointaine gagne toujours</b> (un vieux fichier ne défait jamais un renouvellement), et un <b>aperçu</b> montre tout avant d'appliquer : renouvelées, nouvelles, décalées d'un jour, plus courtes ignorées, absentes des fichiers (rien n'est supprimé). Le CACES Chariot est maintenant en deux cases : « CACES CHARIOT 6T MAX » et « CACES CHARIOT PLUS DE 6T ».<br>
         • <strong style="color:#ffd060">⏸ Intérimaires en fin de contrat</strong> — le lendemain de la fin du contrat, l'intérimaire passe <b>tout seul en hors production</b> (il sort des effectifs, du suivi des intérimaires et des rappels « à prolonger »). Il reste en production si une prolongation est demandée. S'il est prolongé ensuite, il revient tout seul en production. Si tu le remets toi-même en production, l'appli respecte ton choix. Sa ligne <b>Certifying Staff</b> est mise de côté et revient toute seule, à l'identique, dès qu'il repasse en production (même chose pour toute personne passée hors production ou archivée puis réintégrée).<br>
         • <strong style="color:#ffd060">✉️ Assistant mails</strong> — bouton « ✉️ Mails » du tableau de bord (ou Ctrl+K, ou « ouvre l'assistant mails »). Colle le mail reçu → <b>🔍 Analyser le mail</b> : l'essentiel en bref, la traduction complète s'il n'est pas en français, et les <b>actions repérées</b> à ajouter à la to-do (échéance proposée par l'IA, à toi de vérifier ; priorité moyenne ; « — mail de … du … » ajouté au bout). Puis <b>Ta réponse</b> : dis en vrac ce que tu veux répondre (ou colle ta réponse pour la faire reformuler), choisis la langue, le ton, le vouvoiement → <b>Rédiger</b>, avec la traduction française dessous pour vérifier ; « Plus court », « Plus formel », « Plus chaleureux », « Refaire » ; <b>📋 Copier</b> et tu colles dans ton mail. Choix de l'IA en haut (Haiku économique ou Sonnet). Adresses e-mail et téléphones masqués avant l'envoi à l'IA ; rien n'est enregistré. À la voix : « analyse le mail », « réponds-lui que l'avion sera prêt jeudi », « plus court », « copie la réponse », « ajoute les actions du mail à la to-do ». Nécessite le script Google version 3.<br>
@@ -5724,6 +5728,7 @@ function saveToFile(data) {
       <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
         <button class="btn btn-cyan btn-sm" onclick="gasPush()">🔄 Sauvegarder maintenant</button>
         <button class="btn btn-mint btn-sm" onclick="gasPull()">⬇️ Récupérer depuis Drive</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeM('m-drive');_bakOpen()" title="Copies gardées sur cet appareil, même si le Drive est écrasé">🛟 Copies de secours</button>
         <button class="btn btn-ghost btn-sm" onclick="showGasSetup()" title="Afficher le code Apps Script (nécessaire pour activer les archives sur Drive)">🔧 Voir le code du script</button>
         <button class="btn btn-ghost btn-sm" onclick="disconnectGAS()">Déconnecter</button>
       </div>
@@ -6642,6 +6647,10 @@ function doCPwd(){
 
 // Synchronisation Google Drive (différée, sans bloquer la sauvegarde locale)
 let _driveSyncTimer=null;
+// ── GARDE-FOU ANTI-ÉCRASEMENT ──
+// Tant que cet appareil n'a pas lu le Drive pendant cette ouverture de l'appli, il n'envoie RIEN et ne date rien « maintenant ».
+// (Avant : un enregistrement automatique au démarrage datait des données anciennes « maintenant » et les envoyait sur le Drive.)
+let _syncOK=true, _gateDirty=false, _gateUser=false, _syncRetryT=null, _syncTry=0;
 // Détecte le type d'appareil (Windows / iPad / iPhone / autre)
 function _detectDevice(){
   const ua=navigator.userAgent||'';
@@ -6668,11 +6677,11 @@ function connectGAS(){
   // SÉCURITÉ ANTI-PERTE : à la (re)connexion, on RÉCUPÈRE d'abord la copie du Drive, sans rien envoyer.
   // Avant, save() datait la version locale « maintenant » puis l'envoyait : une installation vide écrasait le Drive.
   if(!_wasConnected) delete S.gdrive.lastModified;   // la version du Drive est prioritaire
-  _driveFirstPull=true;
+  _syncOK=false; _gateDirty=_gateUser=false;
   try{ _safeStorage.setItem('asp4',JSON.stringify(S)); }catch(e){}
   toast('✅ Google Drive connecté — récupération de tes données…');
   if(typeof refreshGdriveUI==='function') refreshGdriveUI();
-  setTimeout(()=>pullFromDrive(false).finally(()=>{ _driveFirstPull=false; if(!S.gdrive.lastModified) schedDriveSync(); }),300);   // Drive vide : on y envoie les données de cet appareil
+  setTimeout(()=>pullFromDrive(false).then(r=>{ if(r==='empty'){ _syncOK=true; schedDriveSync(true); } else if(r==='error'){ _syncTry=0; _syncVerify(); } }),300);   // Drive vide : on y envoie les données de cet appareil ; Drive injoignable : on réessaie sans rien envoyer
 }
 
 function disconnectGAS(){
@@ -6686,6 +6695,7 @@ function disconnectGAS(){
 
 function gasPush(){
   if(!S.gdrive?.connected || !S.gdrive?.gasUrl){ toast('⚠️ Drive non connecté'); return; }
+  if(!_syncOK){ toast('🔎 Je lis d\'abord le Drive : j\'envoie ensuite si cet appareil est bien à jour'); _syncTry=0; _syncVerify(); return; }
   schedDriveSync();
   toast('🔄 Sauvegarde vers Drive en cours…');
 }
@@ -6739,12 +6749,13 @@ function refreshGdriveUI(){
   if(url && S.gdrive?.gasUrl) url.value=S.gdrive.gasUrl;
 }
 
-let _driveFirstPull=false;
-function schedDriveSync(){
+function schedDriveSync(force){
   if(!S.gdrive?.connected || !S.gdrive?.gasUrl) return;
-  if(_driveFirstPull){ clearTimeout(_driveSyncTimer); _driveSyncTimer=setTimeout(schedDriveSync,1500); return; }   // attendre la récupération du Drive avant d'envoyer
+  if(window._archiveMode) return;
+  if(!_syncOK&&!force) return;   // garde-fou : rien ne part tant que le Drive n'a pas été lu (l'envoi se fera juste après la vérification)
   clearTimeout(_driveSyncTimer);
   _driveSyncTimer=setTimeout(()=>{
+    if(!_syncOK&&!force) return;
     try{
       const stamp=new Date().toISOString();
       S.gdrive.lastModified=stamp;
@@ -6816,7 +6827,7 @@ function undoLast(){
     // weekStart redevient une chaîne après JSON → le reconvertir en Date
     if(S.weekStart && !(S.weekStart instanceof Date)) S.weekStart=new Date(S.weekStart);
     if(!S.weekStart || isNaN(S.weekStart)) S.weekStart=getMon(new Date());
-    if(S.gdrive){ S.gdrive.lastModified=new Date().toISOString(); }
+    if(S.gdrive){ if(_syncOK) S.gdrive.lastModified=new Date().toISOString(); else _gateDirty=_gateUser=true; }
     _safeStorage.setItem('asp4', JSON.stringify(S));          // réécrit l'état restauré
     if(S.gdrive?.connected && S.gdrive?.gasUrl){ try{ schedDriveSync(); }catch(_){} }
     try{ if(window.PLUNDO){ PLUNDO=null; } }catch(_){}
@@ -6837,9 +6848,11 @@ function save(){
   if(!window._ahpBusy){ window._ahpBusy=true; try{ _autoHorsProd(true); }catch(_){} try{ _certifRestoreIn(); }catch(_){} window._ahpBusy=false; }
   // Horodater la sauvegarde locale : sans ça, le pull Drive considère le distant
   // comme "plus récent" et écrase les modifications locales (perte de données).
-  if(S.gdrive){ S.gdrive.lastModified=new Date().toISOString(); }
+  // Garde-fou : avant la première lecture du Drive, on n'horodate pas (sinon des données anciennes passeraient pour les plus récentes)
+  if(S.gdrive&&_syncOK){ S.gdrive.lastModified=new Date().toISOString(); }
   let ok=false, _js=null;
   try{ _js=JSON.stringify(S); }catch(e){ _js=null; }
+  if(!_syncOK&&_js){ try{ const prev=_safeStorage.getItem('asp4'); if(!prev||_undoSig(prev)!==_undoSig(_js)){ _gateDirty=true; if(_lastInteract>0) _gateUser=true; } }catch(_){} }
   _captureUndo(_js);             // photo de l'état précédent AVANT d'écraser (si quelque chose a réellement changé)
   try{ ok=_js!=null && _safeStorage.setItem('asp4',_js); }catch(e){ ok=false; }
   if(!ok){                       // quota dépassé → l'écriture n'a PAS eu lieu sur le disque
@@ -6857,15 +6870,16 @@ function save(){
 let _pullInProgress=false;
 async function pullFromDrive(silent){
   if(window._archiveMode) return;   // consultation d'archive : ne pas écraser l'affichage
-  if(!S.gdrive?.connected || !S.gdrive?.gasUrl || _pullInProgress) return;
-  _pullInProgress=true;
+  if(!S.gdrive?.connected || !S.gdrive?.gasUrl || _pullInProgress) return 'skip';
+  _pullInProgress=true; let st='error';
   try{
     // Cache-buster pour éviter une réponse en cache
     const url=S.gdrive.gasUrl+(S.gdrive.gasUrl.includes('?')?'&':'?')+'_t='+Date.now();
     const resp=await fetch(url,{method:'GET'});
     if(!resp.ok) throw new Error('HTTP '+resp.status);
     const remote=await resp.json();
-    if(remote.empty||remote.error){ _pullInProgress=false; return; }
+    if(remote.error){ _pullInProgress=false; return 'error'; }
+    if(remote.empty||!Object.keys(remote).length){ _pullInProgress=false; return 'empty'; }
 
     // Gère les deux formats : enrobé {lastModified,device,data} ou brut
     let remoteData, remoteStamp, remoteDevice;
@@ -6874,7 +6888,7 @@ async function pullFromDrive(silent){
     }else{
       remoteData=remote; remoteStamp=remote.gdrive?.lastModified||null; remoteDevice=remote.gdrive?.device||'?';
     }
-    if(!remoteData||!remoteData.personnel){ _pullInProgress=false; return; }
+    if(!remoteData||!remoteData.personnel){ _pullInProgress=false; return 'error'; }
 
     const localStamp=S.gdrive?.lastModified||null;
     // Charger seulement si la version distante est strictement plus récente
@@ -6883,14 +6897,42 @@ async function pullFromDrive(silent){
     if(remoteMs>localMs){
       // Mise en attente : appliquée tout de suite si l'utilisateur est au repos, sinon à la première pause (pastille ↻)
       _pendingRemote={remoteData,remoteStamp,remoteDevice,remoteMs,t:(_pendingRemote&&_pendingRemote.t)||Date.now()};
-      if(silent && _userBusy()){ _syncPill(true,remoteDevice); setTimeout(()=>_applyPendingRemote(false),2000); }
+      if(silent && _userBusy() && _syncOK){ _syncPill(true,remoteDevice); setTimeout(()=>_applyPendingRemote(false),2000); }
       else _applyPendingRemote(true);
-    }
+      st='newer';
+    }else{ st='same'; _gateOpen(remoteMs,localMs); }
+    try{ S.gdrive.lastPullOk=new Date().toISOString(); }catch(_){}
   }catch(e){
     if(!silent) console.warn('Pull Drive échoué:',e);
+    st='error';
   }
   _pullInProgress=false;
+  try{ _syncStatusUI(); }catch(_){}
+  return st;
 }
+// Le Drive a été lu : cet appareil peut de nouveau dater et envoyer ses modifications
+function _gateOpen(remoteMs,localMs){
+  if(_syncOK) return; _syncOK=true; clearTimeout(_syncRetryT); _syncTry=0;
+  const dirty=_gateDirty; _gateDirty=_gateUser=false;
+  if(dirty){ S.gdrive.lastModified=new Date().toISOString(); try{ _safeStorage.setItem('asp4',JSON.stringify(S)); }catch(_){} schedDriveSync(); }   // modifications faites pendant la vérification : elles partent maintenant
+  else if(localMs>remoteMs) schedDriveSync();   // cet appareil a une version plus récente jamais arrivée sur le Drive
+  setTimeout(()=>{ try{ _bakDaily(); }catch(_){} },4000);
+  try{ _syncStatusUI(); }catch(_){}
+}
+// Vérification du Drive au démarrage : réessaie tant que le Drive n'a pas pu être lu (hors ligne…) sans jamais rien envoyer entre-temps
+async function _syncVerify(){
+  if(_syncOK||!S.gdrive?.connected||!S.gdrive?.gasUrl||window._archiveMode) return;
+  clearTimeout(_syncRetryT);
+  const r=await pullFromDrive(false);
+  if(_syncOK||r==='newer') return;
+  if(r==='skip'){ _syncRetryT=setTimeout(_syncVerify,3000); return; }
+  _syncTry++;
+  _syncRetryT=setTimeout(_syncVerify,[10,20,40,60,120][Math.min(_syncTry-1,4)]*1000);
+  if(_syncTry===2) toast("☁️ Drive injoignable : par sécurité, cet appareil n'envoie rien tant qu'il n'a pas lu la dernière version. Tes modifications restent ici et partiront ensuite.");
+}
+function _syncStatusUI(){ const el=document.getElementById('gasSyncStatus'); if(!el) return;
+  if(_syncOK){ el.textContent='OK'; el.style.color='var(--mint)'; }
+  else { el.textContent='⏳ Lecture du Drive en attente : rien n\'est envoyé pour l\'instant'; el.style.color='var(--gold)'; } }
 
 // Formate "il y a X min"
 function _timeAgo(iso){
@@ -6906,6 +6948,7 @@ function load(){
     const d=_safeStorage.getItem('asp4');
     if(d){
       const p=JSON.parse(d);
+      if(!window.__gateInit){ window.__gateInit=1; if(p.gdrive?.connected&&p.gdrive?.gasUrl) _syncOK=false; }
       S={...S,...p};
       if(p.weekStart)S.weekStart=new Date(p.weekStart);
       // Garantir que stockage est toujours bien initialisé
@@ -26782,9 +26825,9 @@ function handleJsonImport(e){
   const file=e.target.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=ev=>{try{let p=JSON.parse(ev.target.result); if(p&&p.data&&typeof p.data==='object'&&Array.isArray(p.data.personnel)&&!Array.isArray(p.personnel)) p=p.data;   /* accepte aussi une version téléchargée depuis le Drive (AeroStaff_Data.json) */
-    if(!p||!Array.isArray(p.personnel)){ alert('Ce fichier ne contient pas de données AeroDesk.'); return; } S={...S,...p};if(p.weekStart)S.weekStart=new Date(p.weekStart);save();   /* save() date la restauration « maintenant » : elle devient la version la plus récente */
-    try{ sessionStorage.setItem('mard_push_after_restore','1'); }catch(_){}
-    location.reload();}catch(err){alert('Fichier invalide : '+err.message);}};
+    if(!p||!Array.isArray(p.personnel)){ alert('Ce fichier ne contient pas de données AeroDesk.'); return; }
+    toast('↩️ Restauration…'); _bakPut('restore').finally(()=>_restoreData(p));   /* copie de l'état actuel, puis la version restaurée devient la plus récente et part sur le Drive */
+    }catch(err){alert('Fichier invalide : '+err.message);}};
   reader.readAsText(file);e.target.value='';
 }
 
@@ -27107,7 +27150,7 @@ function updateFormConfirmBadge(){
       badge=document.createElement('button');
       badge.id='formConfirmBadge';
       badge.className='hbtn';
-      badge.onclick=showFormConfirmations;
+      badge.onclick=showFormConfirmations; badge.title='Formations internes réalisées à confirmer (Faite / Non-Reportée)';
       badge.style.cssText='background:rgba(161,98,7,0.15);border:1px solid rgba(161,98,7,0.4);color:#ffd060;position:relative';
       header.insertBefore(badge,header.firstChild);
     }
@@ -27143,8 +27186,7 @@ function _initApp(){
     // Vérifier les formations internes à confirmer
     try{
       updateFormConfirmBadge();
-      const pending=getPendingFormConfirmations();
-      if(pending.length>1){ setTimeout(showFormConfirmations,800); }
+      // Plus d'ouverture automatique au démarrage : la liste s'ouvre avec le bouton « 📖 Formations » (compteur) en haut de l'écran
     }catch(e){console.warn('formConfirm:',e);}
 
     // ── Synchronisation auto Google Drive ──
@@ -27154,6 +27196,7 @@ function _initApp(){
       }
     }catch(e){console.warn('sync init:',e);}
 
+    try{ if(!(S.gdrive?.connected&&S.gdrive?.gasUrl)) setTimeout(()=>{ try{ _bakDaily(); }catch(_){} },8000); }catch(_){}
     console.log('%c✅ MARDAM AeroDesk Pro initialisé','color:#34c759;font-weight:bold');
   }catch(e){
     console.error('Erreur init:',e);
@@ -27903,6 +27946,7 @@ const _CK_ACTIONS=[
   ['🦺','Registre sécurité','securite accident arret registre interimaire soin incident compteur',()=>_sfRegOpen()],
   ['📥','Importer formations et autorisations','import formations autorisations rh extraction ams qualite sse caces fichier',()=>document.getElementById('xlsRhIn').click()],
   ['✉️','Assistant mails','mail email traduire traduction reponse repondre anglais resume reformuler',()=>_mlOpen()],
+  ['🛟','Copies de secours','sauvegarde secours copie restaurer recuperer donnees perdues drive ecrase backup',()=>_bakOpen()],
   ['📝','Historique des ordres de mission','odm ordre mission historique suivi fait pas besoin formation externe deplacement',()=>_omHistOpen()],
   ['🦺','Déclarer un événement sécurité','declarer accident securite arret blessure soin',()=>_sfEdit()],
   ['📺','Mode TV atelier','tv ecran atelier diaporama plein ecran',()=>tvOpen()],
@@ -28150,9 +28194,12 @@ function _applyPendingRemote(now){
   _pendingRemote=null; _syncPill(false);
   const localMs=S.gdrive?.lastModified?new Date(S.gdrive.lastModified).getTime():0;
   if(P.remoteMs<=localMs) return;   // une modification locale plus récente a été faite entre-temps
-  const keepGdrive=S.gdrive;
+  const keepGdrive=S.gdrive, first=!_syncOK, lost=_gateUser;
+  if(first){ try{ _bakPut(lost?'conflit':'pull',_safeStorage.getItem('asp4')); }catch(_){} }   // copie de secours de cet appareil avant de prendre la version du Drive
   S=P.remoteData;
   S.gdrive=Object.assign({},keepGdrive,{lastModified:P.remoteStamp,device:P.remoteDevice});
+  if(first){ _syncOK=true; _gateDirty=_gateUser=false; clearTimeout(_syncRetryT); _syncTry=0; setTimeout(()=>{ try{ _bakDaily(); }catch(_){} },6000); try{ _syncStatusUI(); }catch(_){} }
+  if(lost) setTimeout(()=>toast("⚠️ Le Drive avait une version plus récente : je l'ai prise. Ce que tu avais modifié ici avant est gardé dans 🛟 Copies de secours."),900);
   if(S.weekStart && !(S.weekStart instanceof Date)) S.weekStart=new Date(S.weekStart);
   if(!S.weekStart || isNaN(S.weekStart)) S.weekStart=getMon(new Date());
   try{_safeStorage.setItem('asp4',JSON.stringify(S));}catch(e){}
@@ -28166,6 +28213,7 @@ function _applyPendingRemote(now){
 // Vérification « douce » : attend une pause, puis télécharge ; applique si possible, sinon met en attente
 function _softPull(){
   if(!S.gdrive?.connected||!S.gdrive?.gasUrl||document.visibilityState!=='visible') return;
+  if(!_syncOK){ _syncTry=0; _syncVerify(); return; }
   if(Date.now()-_lastPullAt<45000) return;
   _whenIdle(()=>{ _lastPullAt=Date.now(); pullFromDrive(true); });
 }
@@ -28226,12 +28274,56 @@ function _hdrFit(){
   try{ new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(_){}
 })();
 // ── Planification de la synchro : au retour sur l'app et toutes les 5 min, toujours à un moment calme ──
+
+// ═══ 🛟 Copies de secours de cet appareil (IndexedDB, indépendantes du Drive) ═══
+// Une copie par jour, une avant la première récupération du Drive de chaque ouverture, une avant chaque restauration.
+const _BAK_MAX=15, _BAK_DAYS=7;
+let _bakDbP=null;
+function _bakDb(){ if(_bakDbP) return _bakDbP; _bakDbP=new Promise((res,rej)=>{ try{ const r=indexedDB.open('mard_bak',1); r.onupgradeneeded=()=>{ r.result.createObjectStore('m',{keyPath:'t'}); r.result.createObjectStore('j'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); _bakDbP.catch(()=>{ _bakDbP=null; }); return _bakDbP; }
+function _bakTx(stores,mode,fn){ return _bakDb().then(db=>new Promise((res,rej)=>{ const tx=db.transaction(stores,mode); let out; try{ out=fn(tx); }catch(e){ rej(e); return; } tx.oncomplete=()=>res(out&&out.result!==undefined?out.result:out); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); })); }
+function _bakList(){ return _bakTx(['m'],'readonly',tx=>tx.objectStore('m').getAll()).then(a=>(a||[]).sort((x,y)=>y.t-x.t)).catch(()=>[]); }
+function _bakGet(t){ return _bakTx(['j'],'readonly',tx=>tx.objectStore('j').get(t)); }
+const _BAK_WHY={jour:'Copie du jour',pull:'Avant récupération du Drive',conflit:'Modifications non envoyées (le Drive avait plus récent)',restore:'Avant restauration',main:'Copie faite à la main'};
+async function _bakPut(why,json){
+  try{ if(window._archiveMode) return false;
+    json=json||_safeStorage.getItem('asp4')||JSON.stringify(S); const p=JSON.parse(json); if(!p||!Array.isArray(p.personnel)||!p.personnel.length) return false;
+    const L=await _bakList(); if(L[0]&&L[0].size===json.length&&L[0].stamp===(p.gdrive?.lastModified||'')&&Date.now()-L[0].t<6*3600e3&&why!=='main') return true;   // identique à la dernière copie
+    const t=Date.now(), meta={t,why,stamp:p.gdrive?.lastModified||'',dev:(typeof _detectDevice==='function'?_detectDevice():''),n:p.personnel.filter(e=>!e.archived).length,size:json.length};
+    await _bakTx(['m','j'],'readwrite',tx=>{ tx.objectStore('m').put(meta); tx.objectStore('j').put(json,t); });
+    // Ménage : 7 copies du jour au plus, 15 copies en tout
+    const all=[meta].concat(L), del=[]; let nj=0;
+    all.forEach((c,i)=>{ if(c.why==='jour'&&++nj>_BAK_DAYS) del.push(c.t); else if(i>=_BAK_MAX) del.push(c.t); });
+    if(del.length) await _bakTx(['m','j'],'readwrite',tx=>del.forEach(k=>{ tx.objectStore('m').delete(k); tx.objectStore('j').delete(k); }));
+    return true;
+  }catch(e){ console.warn('Copie de secours:',e); return false; } }
+async function _bakDaily(){ try{ const L=await _bakList(), d=fmt(new Date()); if(L.some(c=>c.why==='jour'&&fmt(new Date(c.t))===d)) return; await _bakPut('jour'); }catch(_){} }
+function _bakEnsure(){ if(document.getElementById('m-bak')) return; const d=document.createElement('div'); d.className='mbg'; d.id='m-bak';
+  d.innerHTML=`<div class="modal sf-modal" style="max-width:720px;width:96vw"><div class="sf-top"><div class="modal-title" style="margin:0;flex:1">🛟 Copies de secours de cet appareil</div><button class="btn btn-ghost btn-sm" onclick="closeM('m-bak')">✕</button></div><div id="bak-body"></div></div>`; document.body.appendChild(d); }
+function _bakOpen(){ _bakEnsure(); openM('m-bak'); _bakRender(); }
+async function _bakRender(){ const b=document.getElementById('bak-body'); if(!b) return; b.innerHTML='<div class="bv-mut">Chargement…</div>';
+  const L=await _bakList(), dt=t=>{ const x=new Date(t); return `${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][x.getDay()]} ${disp(fmt(x))} à ${String(x.getHours()).padStart(2,'0')}h${String(x.getMinutes()).padStart(2,'0')}`; };
+  b.innerHTML=`<div class="hrp-n" style="margin-bottom:10px">Ces copies restent <b>sur cet appareil</b>, même si le Drive est écrasé. Une copie est faite chaque jour, avant la première récupération du Drive à chaque ouverture de l'appli et avant chaque restauration (${_BAK_MAX} copies au plus).</div>
+   ${L.length?L.map(c=>`<div class="bak-r"><div class="bak-i"><b>${dt(c.t)}</b> · ${_bfEsc(_BAK_WHY[c.why]||c.why)}<div class="bv-mut">${_bfEsc(c.dev||'')} · ${c.n} personnes${c.stamp?` · données du ${dt(c.stamp)}`:''} · ${Math.max(1,Math.round(c.size/1024))} Ko</div></div><div class="bak-b"><button class="btn btn-cyan btn-xs" onclick="_bakRestore(${c.t})">↩️ Restaurer</button><button class="btn btn-ghost btn-xs" title="Télécharger en .json" onclick="_bakDl(${c.t})">⬇️</button></div></div>`).join(''):'<div class="bv-mut">Aucune copie pour l\'instant : la première sera faite dans quelques secondes.</div>'}
+   <div class="ml-row" style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="_bakPut('main').then(_bakRender).then(()=>toast('📸 Copie faite'))">📸 Faire une copie maintenant</button></div>`; }
+async function _bakDl(t){ try{ const j=await _bakGet(t); if(!j) return; const blob=new Blob([j],{type:'application/json'}), u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=`AeroStaff_copie_${fmt(new Date(t))}_${String(new Date(t).getHours()).padStart(2,'0')}h${String(new Date(t).getMinutes()).padStart(2,'0')}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1500); }catch(e){ toast('Téléchargement impossible'); } }
+function _bakRestore(t){ confirmDel('Restaurer cette copie ?',"Elle remplace les données actuelles, puis part sur le Drive et donc sur tes autres appareils. L'état actuel est d'abord mis de côté dans les copies de secours.",async()=>{
+  try{ const j=await _bakGet(t); if(!j){ toast('Copie introuvable'); return; } const p=JSON.parse(j); if(!p||!Array.isArray(p.personnel)){ toast('Copie illisible'); return; }
+    await _bakPut('restore'); _restoreData(p); }catch(e){ toast('Restauration impossible : '+e.message); } },{icon:'↩️',btn:'↩️ Restaurer',safe:true}); }
+// Restauration commune (fichier .json, copie de secours) : la version restaurée devient la plus récente et part sur le Drive après rechargement
+function _restoreData(p){ const g=S.gdrive; S={...S,...p}; if(g) S.gdrive=g; if(p.weekStart) S.weekStart=new Date(p.weekStart); if(!S.weekStart||isNaN(S.weekStart)) S.weekStart=getMon(new Date());
+  try{ _safeStorage.setItem('asp4',JSON.stringify(S)); }catch(_){}
+  try{ sessionStorage.setItem('mard_push_after_restore','1'); }catch(_){}
+  location.reload(); }
+
 function _syncSchedInit(){
   if(window.__syncSched) return; window.__syncSched=1;
   if(!S.gdrive?.connected||!S.gdrive?.gasUrl) return;
   // Après une restauration : envoyer tout de suite la version restaurée sur le Drive (avant toute récupération)
-  try{ if(sessionStorage.getItem('mard_push_after_restore')){ sessionStorage.removeItem('mard_push_after_restore'); S.gdrive.lastModified=new Date().toISOString(); try{_safeStorage.setItem('asp4',JSON.stringify(S));}catch(_){} schedDriveSync(); setTimeout(()=>{ try{ toast('☁️ Version restaurée envoyée sur Google Drive'); }catch(_){} },2600); _lastPullAt=Date.now()+600000; } }catch(_){}
-  setTimeout(()=>_whenIdle(()=>{ _lastPullAt=Date.now(); pullFromDrive(true); },20000),1200);
+  try{ if(sessionStorage.getItem('mard_push_after_restore')){ sessionStorage.removeItem('mard_push_after_restore'); _syncOK=true; _gateDirty=_gateUser=false; S.gdrive.lastModified=new Date().toISOString(); try{_safeStorage.setItem('asp4',JSON.stringify(S));}catch(_){} schedDriveSync(true); setTimeout(()=>{ try{ toast('☁️ Version restaurée envoyée sur Google Drive'); }catch(_){} },2600); _lastPullAt=Date.now()+600000; } }catch(_){}
+  // Lecture du Drive dès l'ouverture (avant tout envoi) ; tant qu'elle n'a pas réussi, rien ne part
+  if(!_syncOK){ _lastPullAt=Date.now(); setTimeout(_syncVerify,300); }
+  else setTimeout(()=>_whenIdle(()=>{ _lastPullAt=Date.now(); pullFromDrive(true); },20000),1200);
+  addEventListener('online',()=>{ if(!_syncOK){ _syncTry=0; _syncVerify(); } });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') _softPull(); });
   setInterval(_softPull,300000);
 }
@@ -29254,6 +29346,7 @@ function _mdTime(T){
 // ── Écrans de l'app ──
 const _MD_SCREENS=[
   ['omhist',/ historique (des |de |d )?(ordres? de mission|odm|o d m)| suivi des (ordres? de mission|odm)/,'Historique des ordres de mission'],
+  ['bak',/ copies? de secours| sauvegardes? (automatiques?|de secours|locales?)| (donnees|versions?) (perdues?|d avant)/,'Copies de secours'],
   ['sfreg',/ registre (de |des )?(securite|accidents?)|registre accident|registre securite/,'Registre sécurité'],
   ['briefw',/ brief (de la |pour la )?semaine|brief hebdo/,'Brief de la semaine'],
   ['briefj',/ brief( du jour| de ce matin| d aujourd hui)?( |$)/,'Brief du jour'],
@@ -29383,6 +29476,7 @@ function _mdNavRun(P){
     const cs=cats(); try{ renderMaster(); }catch(_){} say=`Voici le master de ${_MD_ML[m.m]} ${m.y}${cs}.`; setTimeout(()=>_mdFlash(document.getElementById('masterGrid')||pg()),80); }
   else if(scr==='sfreg'){ _sfRegOpen(); say="J'ouvre le registre sécurité."; }
   else if(scr==='omhist'){ _omHistOpen(); say="J'ouvre l'historique des ordres de mission."; }
+  else if(scr==='bak'){ _bakOpen(); say="J'ouvre les copies de secours de cet appareil."; }
   else if(scr==='briefw'){ openBriefWeek(fmt(P.date||new Date())); say=`Voici le brief de la semaine ${wkN(P.date||new Date())}.`; }
   else if(scr==='briefj'){ openBrief(); say='Voici le brief du jour.'; }
   else if(scr==='aff'){ affOpen(fmt(P.date||new Date())); say=`J'ouvre les affectations de ${_mdDayTxt(P.date||_mdToday())}.`; }
@@ -31189,7 +31283,7 @@ function _mdBenchCases(){
       ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
-      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],
+      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
     ["Fais moi apparaître l'écran des chiffres clés ?",nav('kpi')],['balance moi les stats',nav('kpi')],["Remonte moi à la vue d'ensemble du mois de février.",nav('master',p=>p.month&&p.month.m===1)],
