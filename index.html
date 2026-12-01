@@ -3303,6 +3303,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
     <div class="field"><label>Pièces / jour / technicien</label>
       <input type="number" id="avr-pph" min="0.1" step="0.1" placeholder="Ex: 6" value="6">
     </div>
+    <div class="field"><label>Début du chantier</label><input type="date" id="avr-debut-calc"></div>
+    <div class="field"><label>Fin prévue</label><input type="date" id="avr-fin-calc"></div>
 
     <!-- MODE BESOIN TECHS -->
     <div class="field" style="grid-column:1/-1;background:rgba(16,23,38,0.90);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px">
@@ -3329,7 +3331,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
 
       <!-- Panel CALCULÉ -->
       <div id="avr-panel-calc" style="display:none">
-        <div style="font-size:11px;color:var(--t3);margin-bottom:10px">Renseigne le volume total de pièces et les dates — le besoin en techs sera calculé et distribué semaine par semaine.</div>
+        <div style="font-size:11px;color:var(--t3);margin-bottom:10px">Renseigne le volume total de pièces : le besoin en techs est calculé avec les dates du chantier ci-dessus et réparti semaine par semaine.</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div>
             <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Nb pièces total *</div>
@@ -3339,14 +3341,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
           <div style="display:flex;align-items:flex-end">
             <button type="button" class="btn btn-ghost btn-sm" onclick="calcBesoinRecycling()" style="width:100%">⚙️ Calculer besoin</button>
           </div>
-          <div>
-            <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Date début</div>
-            <input type="date" id="avr-debut-calc" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--t1);padding:8px;font-family:'Outfit',sans-serif;box-sizing:border-box">
-          </div>
-          <div>
-            <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Date fin</div>
-            <input type="date" id="avr-fin-calc" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--t1);padding:8px;font-family:'Outfit',sans-serif;box-sizing:border-box">
-          </div>
+
         </div>
         <div id="avr-calc-result" style="margin-top:10px;font-size:12px;color:#ff9a3c;display:none"></div>
       </div>
@@ -4172,6 +4167,9 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#7fd4ff">📊 Ajustement des besoins : le tableau ne remonte plus</strong> — quand tu modifies un chiffre (au clavier ou avec les flèches), copies ou colles une valeur, le tableau et la page restent où tu étais et la case garde la main : tu peux cliquer plusieurs fois sur les flèches d'affilée.<br>
+        • <strong style="color:#f5c518">⚖️ Charge / Capacité : Prestataires et Cette semaine</strong> — deux cases de plus dans Programme Activité. <b>Prestataires</b> : leur nombre et, au clic, leurs noms avec la société (pour info : ils ne comptent pas dans la capacité). <b>Cette semaine</b> : l'écart de la semaine en cours, avec au clic la dispo réelle (absences retirées), la liste des absents, le besoin par activité et un bouton vers les disponibles. « Semaines OK » et « Semaines en manque » indiquent maintenant qu'elles portent sur l'année affichée. À la voix : « qui sont les prestataires », « quel est l'écart cette semaine », « ouvre la charge capacité de cette semaine ».<br>
+        • <strong style="color:#ffd060">♻️ Recyclage : dates du chantier</strong> — « Début du chantier » et « Fin prévue » sont maintenant toujours visibles dans la fiche d'un avion au recyclage, en « Nombre fixe » comme en « Calcul automatique ». Avant, en « Nombre fixe », les dates étaient cachées et <b>enregistrer la fiche les effaçait</b> : vérifie les avions que tu avais modifiés. À la voix : « le 1505 finit le 15 janvier », « change les dates du 1505 au recyclage : du 1er au 29 décembre ».<br>
         • <strong style="color:#ff8fa3">☁️ Synchro Drive : plus d'écrasement à l'ouverture</strong> — à chaque ouverture, l'appareil <b>lit d'abord le Drive</b> et n'envoie rien avant : un iPad ou un iPhone resté longtemps fermé prend la dernière version au lieu d'écraser le Drive avec ses vieilles données. Hors ligne, rien ne part tant que le Drive n'a pas été lu (« Statut » dans la fenêtre Drive). Si le Drive avait plus récent alors que tu avais modifié quelque chose sur l'appareil, la version du Drive est prise et la tienne est gardée de côté. <b>🛟 Copies de secours</b> (fenêtre Drive, Ctrl+K, ou « ouvre les copies de secours ») : une copie par jour et une avant chaque récupération du Drive à l'ouverture, gardées sur l'appareil même si le Drive est écrasé, avec ↩️ Restaurer.<br>
         • <strong style="color:#ffd060">📥 Import formations et autorisations</strong> — un seul bouton, le même sur les pages Formations et Autorisations (ou Ctrl+K, ou « importe les formations »). Il prend 1 à 4 fichiers : l'extraction du jour (HR_Train_Sched) ou les anciens fichiers Qualité / SSE, tous lus depuis leurs données brutes. <b>Dates exactes</b> (avant, certaines arrivaient un jour trop tôt), <b>la date la plus lointaine gagne toujours</b> (un vieux fichier ne défait jamais un renouvellement), et un <b>aperçu</b> montre tout avant d'appliquer : renouvelées, nouvelles, décalées d'un jour, plus courtes ignorées, absentes des fichiers (rien n'est supprimé). Le CACES Chariot est maintenant en deux cases : « CACES CHARIOT 6T MAX » et « CACES CHARIOT PLUS DE 6T ».<br>
         • <strong style="color:#ffd060">⏸ Intérimaires en fin de contrat</strong> — le lendemain de la fin du contrat, l'intérimaire passe <b>tout seul en hors production</b> (il sort des effectifs, du suivi des intérimaires et des rappels « à prolonger »). Il reste en production si une prolongation est demandée. S'il est prolongé ensuite, il revient tout seul en production. Si tu le remets toi-même en production, l'appli respecte ton choix. Sa ligne <b>Certifying Staff</b> est mise de côté et revient toute seule, à l'identique, dès qu'il repasse en production (même chose pour toute personne passée hors production ou archivée puis réintégrée).<br>
@@ -16948,17 +16946,15 @@ function openAvionRecycEdit(id){
   const hasCalc=!!(av.piecesObjectif>0 || av.debutChantier);
   const modeToRestore= hasFixed ? 'fixe' : (hasCalc ? 'calc' : 'fixe');
   setAvionMode(modeToRestore);
-  // Re-remplir les champs du mode calc (setAvionMode les vide)
-  if(modeToRestore==='calc'){
-    const ptEl=document.getElementById('avr-pieces-total');if(ptEl) ptEl.value=av.piecesObjectif||'';
-    const dbEl=document.getElementById('avr-debut-calc');if(dbEl) dbEl.value=av.debutChantier||av.entree||'';
-    const finEl=document.getElementById('avr-fin-calc');if(finEl) finEl.value=av.finChantier||av.finPrev||'';
-  } else {
-    const trEl=document.getElementById('avr-techs-requis');if(trEl) trEl.value=av.techsRequis||'';
-  }
+  // Dates et volume toujours rechargés, quel que soit le mode (avant : en « Nombre fixe » ils restaient vides et l'enregistrement les effaçait)
+  const ptEl=document.getElementById('avr-pieces-total');if(ptEl) ptEl.value=av.piecesObjectif||'';
+  const dbEl=document.getElementById('avr-debut-calc');if(dbEl) dbEl.value=av.debutChantier||av.entree||'';
+  const finEl=document.getElementById('avr-fin-calc');if(finEl) finEl.value=av.finChantier||av.finPrev||'';
+  const trEl=document.getElementById('avr-techs-requis');if(trEl) trEl.value=av.techsRequis||'';
+  const resEl=document.getElementById('avr-calc-result');if(resEl) resEl.style.display='none';
   // Titre dynamique
   const titleEl=document.querySelector('#m-avion-rec .modal-title');
-  if(titleEl) titleEl.textContent='✏️ Modifier — '+typeVal+' MSN'+av.msn;
+  if(titleEl) titleEl.textContent='✏️ Modifier — '+typeVal+' MSN '+av.msn;
   openM('m-avion-rec');
 }
 
@@ -24235,11 +24231,23 @@ function aiVoice(){
 /* ═══ FIN ASSISTANT IA ═══ */
 
 /* ═══ CHARGE / CAPACITÉ ═══ */
+// Aller sur Charge / Capacité (Programme Activité), en ouvrant éventuellement une case
+function _capaGo(pop){ try{ const y=document.getElementById('gantt-year'); if(y&&parseInt(y.value)!==new Date().getFullYear()&&pop==='wk-capa-pop'){ y.value=new Date().getFullYear(); } }catch(_){}
+  goTab('programme'); setTimeout(()=>{ const t=document.getElementById('chargeCapaTable'); if(t){ t.scrollIntoView({block:'start',behavior:'smooth'}); try{ _mdFlash(t); }catch(_){} } if(pop) setTimeout(()=>_toggleCapaPop(null,pop),450); },350); }
+// Cases Prestataires et Cette semaine : même comportement que les autres (un seul menu ouvert, fermé au clic ailleurs)
+function _toggleCapaPop(ev,id){
+  if(ev) ev.stopPropagation();
+  const pop=document.getElementById(id); if(!pop) return;
+  const open=pop.style.display!=='none';
+  ['hors-capa-pop','p145-capa-pop','manque-pop','prest-capa-pop','wk-capa-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
+  pop.style.display=open?'none':'block';
+  if(!open){ const close=e=>{ if(!pop.contains(e.target)){ pop.style.display='none'; document.removeEventListener('click',close); } }; setTimeout(()=>document.addEventListener('click',close),0); }
+}
 function _toggleHorsCapa(ev){
   if(ev) ev.stopPropagation();
   const pop=document.getElementById('hors-capa-pop'); if(!pop) return;
   const open=pop.style.display!=='none';
-  ['hors-capa-pop','p145-capa-pop','manque-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
+  ['hors-capa-pop','p145-capa-pop','manque-pop','prest-capa-pop','wk-capa-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
   pop.style.display=open?'none':'block';
   if(!open){
     const close=(e)=>{ if(!pop.contains(e.target)){ pop.style.display='none'; document.removeEventListener('click',close); } };
@@ -24250,7 +24258,7 @@ function _toggleP145Capa(ev){
   if(ev) ev.stopPropagation();
   const pop=document.getElementById('p145-capa-pop'); if(!pop) return;
   const open=pop.style.display!=='none';
-  ['hors-capa-pop','p145-capa-pop','manque-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
+  ['hors-capa-pop','p145-capa-pop','manque-pop','prest-capa-pop','wk-capa-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
   pop.style.display=open?'none':'block';
   if(!open){
     const close=(e)=>{ if(!pop.contains(e.target)){ pop.style.display='none'; document.removeEventListener('click',close); } };
@@ -24261,7 +24269,7 @@ function _toggleManque(ev){
   if(ev) ev.stopPropagation();
   const pop=document.getElementById('manque-pop'); if(!pop) return;
   const open=pop.style.display!=='none';
-  ['hors-capa-pop','p145-capa-pop','manque-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
+  ['hors-capa-pop','p145-capa-pop','manque-pop','prest-capa-pop','wk-capa-pop'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='none';});
   pop.style.display=open?'none':'block';
   if(!open){
     const close=(e)=>{ if(!pop.contains(e.target)){ pop.style.display='none'; document.removeEventListener('click',close); } };
@@ -24835,6 +24843,41 @@ function renderChargeCapaTable(year){
   const nH_iqInt  =horsList.filter(p=>p.categorie==='interimaire'&&p.activite==='iq').length;
   const _hRow=(lbl,n)=>n>0?`<div style="display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:11px;color:var(--t2)"><span>${lbl}</span><strong style="color:#7fd4ff">${n}</strong></div>`:'';
 
+  // Prestataires : affichés pour info, hors capacité (comme dans le ratio du tableau de bord)
+  const prestList=S.personnel.filter(p=>p.categorie==='prestataire'&&p.actif!==false&&!p.archived).sort((a,b)=>(a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom));
+  const nPrestC=prestList.length;
+  const _prRows=prestList.map(p=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:11px;color:var(--t2);border-bottom:1px solid rgba(255,255,255,0.04)"><span><b style="color:var(--t1)">${_bfEsc((p.nom||'').toUpperCase())}</b> ${_bfEsc(p.prenom||'')}</span><span style="color:#f5c518;text-align:right">${_bfEsc(p.societe||'')}</span></div>`).join('');
+  // Cette semaine : dispo réelle (absences retirées), besoin et écart de la semaine en cours
+  const wkCur=weekData.find(d=>d.isCurrent);
+  let _wkHtml='';
+  if(wkCur){
+    const ABL={conge:'congé',maladie:'maladie',formation:'formation',ecole:'école',absence:'absence',deplacement:'déplacement'};
+    const wEndC=addD(wkCur.mon,4); let nPres=0; const absL=[];
+    allTechs.forEach(emp=>{ if(!_presentSemaine(emp,wkCur.mon,wEndC)) return; nPres++; const cnt={};
+      [0,1,2,3,4].forEach(i=>{ const ds=fmt(addD(wkCur.mon,i)); if(isHol(ds)) return; ['AM','PM'].forEach(h=>{ const t=S.planning[`${emp.id}_${ds}_${h}`]?.type; if(t&&ABL[t]) cnt[t]=(cnt[t]||0)+0.5; }); });
+      const tot=Object.values(cnt).reduce((a,b)=>a+b,0); if(tot) absL.push({emp,tot,txt:Object.entries(cnt).map(([t,n])=>`${String(n).replace('.',',')} j ${ABL[t]}`).join(' · ')}); });
+    absL.sort((a,b)=>b.tot-a.tot||(a.emp.nom||'').localeCompare(b.emp.nom||''));
+    const e=wkCur.ecartActifs, eCol=e===null?'#8090a8':e>=0?'#34c759':'#ff4d6d', nb=v=>String(v).replace('.',',');
+    const bRow=(lbl,n)=>n>0?`<div style="display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:11px;color:var(--t2)"><span>${lbl}</span><strong style="color:#c0d0e8">${n}</strong></div>`:'';
+    const chT=wkCur.besoinActifs-(wkCur.stockTechs||0)-(wkCur.structTechs||0);
+    _wkHtml=`<div style="background:rgba(255,208,96,0.07);border:1px solid rgba(255,208,96,0.25);border-radius:12px;padding:12px;text-align:center;position:relative;cursor:pointer" onclick="_toggleCapaPop(event,'wk-capa-pop')">
+      <div style="font-size:28px;font-weight:900;color:${eCol}">${e===null?'—':(e>0?'+':'')+nb(e)} <span style="font-size:11px;color:var(--t4)">▾</span></div>
+      <div style="font-size:10px;color:var(--t4);margin-top:2px">Cette semaine · S${wkCur.wNum}</div>
+      <div style="font-size:8.5px;color:var(--t4);margin-top:3px;line-height:1.3;opacity:.85">Dispo ${nb(wkCur.capaTechs)} · Besoin ${wkCur.besoinActifs}<br><span style="opacity:.7">absences retirées</span></div>
+      <div id="wk-capa-pop" onclick="event.stopPropagation()" style="display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:100;background:#0d1628;border:1px solid rgba(255,208,96,0.3);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,0.6);min-width:240px;max-width:min(340px,86vw);text-align:left">
+        <div style="font-size:10px;font-weight:800;color:#ffd060;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Semaine ${wkCur.wNum} · du ${disp(fmt(wkCur.mon))} au ${disp(fmt(wEndC))}</div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:12px;color:var(--t1);font-weight:800"><span>✅ Dispo réelle</span><strong style="color:#60e0a8">${nb(wkCur.capaTechs)}</strong></div>
+        <div style="font-size:9.5px;color:var(--t4);margin-bottom:4px">${nPres} personnes Part 145 présentes, en équivalent temps plein après absences et jours fériés</div>
+        ${absL.length?`<div style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 3px">Absents (${absL.length})</div><div style="max-height:170px;overflow:auto">${absL.map(a=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:11px;color:var(--t2)"><span>${_bfEsc((a.emp.nom||'').toUpperCase())} ${_bfEsc(a.emp.prenom||'')}</span><span style="color:#ff9a3c;white-space:nowrap">${a.txt}</span></div>`).join('')}</div>`:'<div style="font-size:11px;color:var(--t4)">Aucune absence prévue cette semaine.</div>'}
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0 2px;margin-top:6px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:var(--t1);font-weight:800"><span>🎯 Besoin</span><strong style="color:#c0d0e8">${wkCur.besoinActifs}</strong></div>
+        ${bRow('🔧 Chantiers',chT)}${bRow('🅿️ Stockage',wkCur.stockTechs||0)}${bRow('🔩 Structure',wkCur.structTechs||0)}
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0 0;margin-top:5px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;font-weight:800;color:var(--t1)"><span>Écart</span><strong style="color:${eCol}">${e===null?'—':(e>0?'+':'')+nb(e)}</strong></div>
+        ${wkCur.ecartTotal!==null&&wkCur.ecartTotal!==e?`<div style="font-size:10px;color:var(--t4);margin-top:2px">Avec les chantiers prévisionnels : ${(wkCur.ecartTotal>0?'+':'')+nb(wkCur.ecartTotal)}</div>`:''}
+        <button class="btn btn-ghost btn-xs" style="margin-top:9px;width:100%" onclick="event.stopPropagation();_showDispoDetail(${wkCur.mon.getFullYear()},${wkCur.wNum},'${fmt(wkCur.mon)}')">👥 Voir qui est disponible</button>
+      </div>
+    </div>`;
+  }
+
   // Ventilation de l'effectif Part 145 (le « 52 ») par catégorie
   const _pRow=(lbl,n)=>n>0?`<div style="display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:11px;color:var(--t2)"><span>${lbl}</span><strong style="color:#6effc4">${n}</strong></div>`:'';
   const p145_techCDI = allTechs.filter(p=>p.categorie==='technicien').length;
@@ -24878,13 +24921,26 @@ function renderChargeCapaTable(year){
         <div style="font-size:9.5px;color:var(--t4);margin-top:7px;line-height:1.5">Personnel hors production Part 145. Ils alimentent les dispos Recyclage / Part 21 / IQ, pas le ratio ni la capacité chantiers.</div>
       </div>`:''}
     </div>
+    <div style="background:rgba(245,197,24,0.06);border:1px solid rgba(245,197,24,0.22);border-radius:12px;padding:12px;text-align:center;position:relative;cursor:${nPrestC?'pointer':'default'}" ${nPrestC?`onclick="_toggleCapaPop(event,'prest-capa-pop')"`:''}>
+      <div style="font-size:28px;font-weight:900;color:#f5c518">${nPrestC}${nPrestC?' <span style="font-size:11px;color:var(--t4)">▾</span>':''}</div>
+      <div style="font-size:10px;color:var(--t4);margin-top:2px">Prestataires</div>
+      <div style="font-size:8.5px;color:var(--t4);margin-top:3px;line-height:1.3;opacity:.85">Pour info<br><span style="opacity:.7">hors capacité</span></div>
+      ${nPrestC?`<div id="prest-capa-pop" onclick="event.stopPropagation()" style="display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:100;background:#0d1628;border:1px solid rgba(245,197,24,0.3);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,0.6);min-width:230px;max-width:min(320px,86vw);text-align:left">
+        <div style="font-size:10px;font-weight:800;color:#f5c518;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Prestataires (${nPrestC})</div>
+        <div style="max-height:260px;overflow:auto">${_prRows}</div>
+        <div style="font-size:9.5px;color:var(--t4);margin-top:8px;line-height:1.5">Affichés pour info : ils ne comptent ni dans l'effectif Part 145, ni dans la dispo, ni dans les semaines OK ou en manque.</div>
+      </div>`:''}
+    </div>
+    ${_wkHtml}
     <div style="background:rgba(52,199,89,0.08);border:1px solid rgba(52,199,89,0.2);border-radius:12px;padding:12px;text-align:center">
       <div style="font-size:28px;font-weight:900;color:#34c759">${semOK}</div>
       <div style="font-size:10px;color:var(--t4);margin-top:2px">Semaines OK</div>
+      <div style="font-size:8.5px;color:var(--t4);margin-top:3px;opacity:.85">sur l'année ${year}</div>
     </div>
     <div style="background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.2);border-radius:12px;padding:12px;text-align:center;position:relative;cursor:${semManque?'pointer':'default'}" ${semManque?'onclick="_toggleManque(event)"':''}>
       <div style="font-size:28px;font-weight:900;color:#ff4d6d">${semManque}${semManque?' <span style="font-size:11px;color:var(--t4)">▾</span>':''}</div>
       <div style="font-size:10px;color:var(--t4);margin-top:2px">Semaines en manque</div>
+      <div style="font-size:8.5px;color:var(--t4);margin-top:3px;opacity:.85">sur l'année ${year}</div>
       ${semManque?`<div id="manque-pop" style="display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:100;background:#0d1628;border:1px solid rgba(255,77,109,0.3);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,0.6);min-width:200px;max-width:min(280px,86vw);max-height:300px;overflow:auto;cursor:default;text-align:left" onclick="event.stopPropagation()">
         <div style="font-size:10px;font-weight:800;color:#ff4d6d;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Semaines en manque (${semManque})</div>
         ${_mqRows}
@@ -25019,7 +25075,7 @@ function _besoinEditCell(ovKey,theo,d,f,mon,isCur){
       const accent=avant?'110,200,255':'255,77,109';
       const txt=avant?'#8fd0ff':'#ff8fa3';
       return`<td style="padding:2px;text-align:center;${cellCurStyle}">
-        <input type="number" min="0" max="99" value="${parseInt(ov)}" placeholder="${avant?'⏪':'⏩'}"
+        <input type="number" min="0" max="99" value="${parseInt(ov)}" placeholder="${avant?'⏪':'⏩'}" data-ck="${ovKey}"
           onchange="setBesoinOverride('${ovKey}',this.value,-1)"
           title="${avant?'Démarrage anticipé — besoin saisi (vider pour retirer)':'Prolongation / retard — besoin saisi (vider pour retirer)'}"
           style="width:38px;padding:4px 2px;text-align:center;font-size:12px;font-weight:800;border-radius:6px;font-family:'Outfit',sans-serif;background:rgba(${accent},0.12);border:1px solid rgba(${accent},0.5);color:${txt}">
@@ -25378,13 +25434,33 @@ function setBesoinOverride(key,value,theo){
     S.besoinOverrides[key]=v;       // toute valeur saisie est conservée (même si = théorique)
   }
   save();
+  // Les flèches déclenchent un changement à chaque clic : on attend une courte pause avant de redessiner,
+  // puis on garde la position du tableau et la case en cours (avant : retour en haut du tableau à chaque modification)
+  clearTimeout(window._bsRT);
+  const act=document.activeElement, typing=act&&act.dataset&&act.dataset.ck===key;
+  window._bsRT=setTimeout(()=>_progRender(),typing?650:0);
+}
+// Redessine Programme Activité sans perdre la position (page et tableaux) ni la case en cours de saisie
+function _progRender(){
+  clearTimeout(window._bsRT);
+  // la page défile dans un conteneur (div.body) : on garde tous les ancêtres qui défilent
+  const pages=[]; { let el=document.getElementById('besoinEditScroll')||document.getElementById('chargeCapaTable')||document.getElementById('gantt1'); while(el){ if(el.scrollTop||el.scrollLeft) pages.push([el,el.scrollTop,el.scrollLeft]); el=el.parentElement; } const se=document.scrollingElement; if(se&&(se.scrollTop||se.scrollLeft)) pages.push([se,se.scrollTop,se.scrollLeft]); }
+  const path=el=>{ const P=[]; while(el&&el!==document.body){ if(el.id){ P.unshift('#'+el.id); break; } const par=el.parentElement; if(!par) break; P.unshift([...par.children].indexOf(el)); el=par; } return P; };
+  const find=P=>{ let el=document.body; for(const k of P){ if(typeof k==='string'){ el=document.getElementById(k.slice(1)); } else el=el&&el.children[k]; if(!el) return null; } return el; };
+  const keep=[]; document.querySelectorAll('#besoinEditScroll,#chargeCapaTable *,#gantt1 *,[id$="-scroll"]').forEach(el=>{ if(el.scrollTop||el.scrollLeft) keep.push([path(el),el.scrollTop,el.scrollLeft]); });
+  const act=document.activeElement, ck=act&&act.dataset?act.dataset.ck:null;
+  if(document.getElementById('besoinEditScroll')) window._besoinScrollX=document.getElementById('besoinEditScroll').scrollLeft;
   renderProgramme();
+  const restore=()=>{ keep.forEach(([P,t,l])=>{ const el=find(P); if(el){ el.scrollTop=t; el.scrollLeft=l; } }); pages.forEach(([el,t,l])=>{ el.scrollTop=t; el.scrollLeft=l; }); };
+  restore();
+  if(ck){ const inp=document.querySelector(`input[data-ck="${ck}"]`); if(inp){ try{ inp.focus({preventScroll:true}); }catch(_){ inp.focus(); } try{ inp.select(); }catch(_){} } }
+  requestAnimationFrame(restore); setTimeout(restore,80);
 }
 
 // Copier-coller libre d'une valeur de besoin, cellule par cellule
 function _besoinCopy(v){
   window._besoinClip = parseInt(v);
-  renderProgramme();   // re-rendre pour afficher les boutons "coller" 📎
+  _progRender();   // re-rendre pour afficher les boutons "coller" 📎
   toast(`📋 ${window._besoinClip} copié — cliquez 📎 pour coller`);
 }
 function _besoinPaste(ovKey, theo){
@@ -25392,21 +25468,21 @@ function _besoinPaste(ovKey, theo){
   if(!S.besoinOverrides) S.besoinOverrides={};
   S.besoinOverrides[ovKey] = window._besoinClip;
   save();
-  renderProgramme();   // garde le mode "coller" actif pour coller ailleurs
+  _progRender();   // garde le mode "coller" actif pour coller ailleurs
   toast(`📎 ${window._besoinClip} collé`);
 }
 // Sortir du mode copier-coller (clic ailleurs / bouton dédié)
 function _besoinClearClip(){
   window._besoinClip = null;
-  renderProgramme();
+  _progRender();
 }
 function activateBesoinCell(btn, ovKey, avant){
   const td=btn.parentElement;
   const accent=avant?'110,200,255':'255,77,109';
   const txt=avant?'#8fd0ff':'#ff8fa3';
-  td.innerHTML=`<input type="number" min="0" max="99" value="" placeholder="${avant?'⏪':'⏩'}"
+  td.innerHTML=`<input type="number" min="0" max="99" value="" placeholder="${avant?'⏪':'⏩'}" data-ck="${ovKey}"
     onchange="setBesoinOverride('${ovKey}',this.value,-1)"
-    onblur="if(this.value===''){renderProgramme();}"
+    onblur="if(this.value===''){_progRender();}"
     style="width:38px;padding:4px 2px;text-align:center;font-size:12px;font-weight:800;border-radius:6px;font-family:'Outfit',sans-serif;background:rgba(${accent},0.14);border:1px solid rgba(${accent},0.6);color:${txt}">`;
   const inp=td.querySelector('input'); if(inp) inp.focus();
 }
@@ -29345,6 +29421,7 @@ function _mdTime(T){
 }
 // ── Écrans de l'app ──
 const _MD_SCREENS=[
+  ['capa',/ charge (et |sur )?capacite| capacite (des )?techniciens| tableau (de )?charge/,'Charge / Capacité'],
   ['omhist',/ historique (des |de |d )?(ordres? de mission|odm|o d m)| suivi des (ordres? de mission|odm)/,'Historique des ordres de mission'],
   ['bak',/ copies? de secours| sauvegardes? (automatiques?|de secours|locales?)| (donnees|versions?) (perdues?|d avant)/,'Copies de secours'],
   ['sfreg',/ registre (de |des )?(securite|accidents?)|registre accident|registre securite/,'Registre sécurité'],
@@ -29476,6 +29553,7 @@ function _mdNavRun(P){
     const cs=cats(); try{ renderMaster(); }catch(_){} say=`Voici le master de ${_MD_ML[m.m]} ${m.y}${cs}.`; setTimeout(()=>_mdFlash(document.getElementById('masterGrid')||pg()),80); }
   else if(scr==='sfreg'){ _sfRegOpen(); say="J'ouvre le registre sécurité."; }
   else if(scr==='omhist'){ _omHistOpen(); say="J'ouvre l'historique des ordres de mission."; }
+  else if(scr==='capa'){ _capaGo(/ semaine /.test(' '+String(P.n||P.nn||P.raw||'')+' ')?'wk-capa-pop':''); say="J'ouvre Charge / Capacité techniciens."; }
   else if(scr==='bak'){ _bakOpen(); say="J'ouvre les copies de secours de cet appareil."; }
   else if(scr==='briefw'){ openBriefWeek(fmt(P.date||new Date())); say=`Voici le brief de la semaine ${wkN(P.date||new Date())}.`; }
   else if(scr==='briefj'){ openBrief(); say='Voici le brief du jour.'; }
@@ -29801,7 +29879,7 @@ async function _mdAITest(){
 const _MDQ_ABS={conge:'congé',conge_prev:'congé demandé',maladie:'arrêt maladie',absence:'absence',deplacement:'déplacement',ecole:'école',formation:'formation',formation_int:'formation interne'};
 const _MDQ_ABSET=new Set(['conge','maladie','absence','deplacement','ecole','formation','formation_int']);
 const _MDQ_PROD=new Set(['technicien','interimaire','sheetmetal','chef','expert','alternant']);
-const _MDQ_LBL={form_next:'prochaine formation',form_who:'qui part en formation',form_person:'formations d\'une personne',form_exp:'formations qui expirent',aut_person:'autorisations d\'une personne',aut_exp:'autorisations qui expirent',
+const _MDQ_LBL={prest:'prestataires',form_next:'prochaine formation',form_who:'qui part en formation',form_person:'formations d\'une personne',form_exp:'formations qui expirent',aut_person:'autorisations d\'une personne',aut_exp:'autorisations qui expirent',
   where:'où est quelqu\'un',who_on:'équipe d\'un avion',count:'combien on est',present:'qui travaille',free:'qui est libre',absent:'qui est absent',back:'quand revient quelqu\'un',p_abs:'absences d\'une personne',
   contract:'fin de contrat',int_end:'fins d\'intérim',int_start:'arrivées d\'intérimaires',pos:'position hangar',msn_hangar:'avion au hangar',hangar_day:'occupation hangar',chef:'chef d\'équipe',resp:'responsable',msn_count:'effectif d\'un avion',ch_list:'chantiers en cours',
   any_exp:'formations et autorisations qui expirent',any_person:'échéances d\'une personne',dispo:'disponibles Part 145',need:'besoin en mécanos de la semaine',
@@ -29909,8 +29987,10 @@ function _mdQDetect(P){
   if(isF||(fx&&has(/ (quand|prochaine|prochain|date|programm\w*|prevue?|planifi\w*) /))) return {i:'form_next',fx,person:per};
   if(per&&has(/ (revient|reviens|revenir|rentre|reprend|reprendre|retour|de retour) /)) return {i:'back'};
   if(per&&has(/ (conges?|vacances|absent|absente|absences?|malade|maladie|off|arret) /)) return {i:'p_abs'};
-  if(has(/ (absents?|absentes?|absences?|en conges?|conges|vacances|malades?|maladie|arrets?|pas la|off|manquants?|manque a l appel|manquent a l appel|pas venus?) /)) return {i:'absent'};
+  if(has(/ (absents?|absentes?|absences?|en conges?|conges|vacances|malades?|maladie|arrets?|pas la|off|manquants?|manque a l appel|manquent a l appel|pas venus?) /)||has(/ qui (manque|manquera|manquent) /)&&!has(/ (chantier|msn|monde|effectif) /)) return {i:'absent'};
   if(per&&has(/ (ou est|ou sera|ou etait|il est ou|elle est ou|est ou|ou bosse|ou travaille|que fait|qu est ce que fait|qu est ce qu il fait|qu est ce qu elle fait|fait quoi|sur quoi|affecte|occupe|il fait|elle fait|planning de|ou il|ou elle) /)) return {i:'where'};
+  if(has(/ prestataires? | sous traitants? /)&&has(/ (combien|qui|liste|lesquels|quels|nombre|noms?|donne|montre|affiche) /)&&!has(/ (ouvre|cree|ajoute) /)) return {i:'prest'};
+  if((has(/ (ecart|charge capacite|charge et capacite|charge sur capacite) /)||has(/ combien /)&&has(/ (manque|manquent|manquera) /)&&!has(/ qui /))&&!per&&!msn&&!has(/ (ouvre|va sur|va dans|formation|autorisation|visite) /)) return {i:'need'};
   if((has(/ (besoins?|la charge|charge de travail) /)||has(/ il (me |nous )?(faut|faudra|faudrait) /)&&has(/ combien /))&&!per&&!msn&&!has(/ (formation|autorisation|visite) /)) return {i:'need'};
   if(has(/ (part ?145|capacite|etp|equivalents? temps plein) /)&&has(/ (disponibles?|dispos?|combien|nombre|effectifs?|capacite|etp|present|presents) /)) return {i:'dispo'};
   if(has(/ (libres?|disponibles?|dispo|dispos|sans affectation|sans chantier|pas affecte|pas affectes|non affectes?|rien a faire|n a rien|n ont rien|inoccupes?|pas de chantier|aucun chantier|pas d affectation|aucune affectation) /)) return {i:'free',cats:catOf()};
@@ -30103,6 +30183,10 @@ const _MDQ_RUN={
     const s=`${_mdqCap(wl)} : besoin de ${_mdqPl(tot,'mécano')} en Part 145${L.length?` sur ${_mdqPl(L.length,'chantier')}`:''}. Tu en as ${f(etp)} disponibles, soit un écart de ${ec>=0?'+':''}${f(ec)}.`;
     L.sort((a,b)=>b.n-a.n);
     _mdAns({say:s,html:`<b>${s}</b>`,items:L.map(x=>`${_bfEsc(_mdqChTxt(x.c.id))} — ${x.n}`).concat(st?[`Stockage — ${st}`]:[]).concat(sr?[`Structure — ${sr}`]:[]),title:`Besoin ${wl}`,view:{l:'Voir la semaine',fn:()=>{ S.weekStart=mon; goTab('weekly'); try{ renderWeekly(); }catch(_){} setTimeout(()=>_mdFlash(document.getElementById('weekSummary')),150); }}}); return 'ok'; },
+  prest(P){ const L=S.personnel.filter(p=>p.categorie==='prestataire'&&p.actif!==false&&!p.archived).sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr'));
+    const soc=[...new Set(L.map(p=>p.societe).filter(Boolean))];
+    const s=L.length?`Tu as ${_mdqPl(L.length,'prestataire')}${soc.length?` (${soc.join(', ')})`:''}. Ils ne comptent pas dans la capacité.`:"Aucun prestataire actif pour l'instant.";
+    _mdAns({say:s,html:`<b>${_bfEsc(s)}</b>`,items:L.map(p=>`${_bfEsc(_mdPName(p))}${p.societe?' — '+_bfEsc(p.societe):''}`),title:'Prestataires',view:{l:'Voir dans Charge / Capacité',fn:()=>_capaGo('prest-capa-pop')}}); return 'ok'; },
   dispo(P){ // même calcul que le « DISPO » du tableau de bord (Part 145 : techniciens, intérimaires Part 145, sheet metal)
     const per=_mdqPer(P.tm,'week',P.n), mon=getMon(per.from); const ABS=new Set(['conge','maladie','formation','ecole','absence','deplacement','ferie','we']);
     const isP=p=>p.categorie==='sheetmetal'||_isInterimP145(p)||p.categorie==='technicien'; const R=[]; let theo=0, demi=0;
@@ -30405,7 +30489,7 @@ function _mdaUndo(id){
 // ═══ Mardam — étape 3 : hangar, to-do, prolongations, formations/autorisations, nouveau profil ═══
 Object.assign(_MDA_LBL,{slot_set:'positionner un avion',slot_out:'sortir un avion du hangar',slot_move:'changer un avion de position',slot_del:'retirer un avion du hangar',todo_add:'ajouter une tâche',todo_done:'cocher une tâche',todo_del:'supprimer une tâche',prolong:'prolonger un contrat',form_upd:'mettre à jour une formation',aut_upd:'mettre à jour une autorisation',pers_new:'créer un profil'});
 const _MDA_CATN=[['interimaire',/ (interimaire|interimaires|interim) /],['chef',/ (chef d equipe|chef equipe|team leader|tl) /],['sheetmetal',/ (sheet metal|sheetmetal|tolier|structure) /],['alternant',/ (alternant|alternante|apprenti) /],['stagiaire',/ (stagiaire) /],['expert',/ (expert) /],['prestataire',/ (prestataire|presta) /],['recycling',/ (recyclage) /],['part21',/ (part ?21) /],['technicien',/ (technicien|technicienne|mecano|mecanicien|meca) /]];
-function _mdaColl(c){ if(c==='safety') return _sfNorm().events; if(c==='chantiers'){ if(!Array.isArray(S.chantiers)) S.chantiers=[]; return S.chantiers; } if(c==='cltasks') return _clInit().tasks; if(c==='notes') return _ntAll(); if(c==='slot'){ if(!S.slot) S.slot={entries:[]}; if(!Array.isArray(S.slot.entries)) S.slot.entries=[]; return S.slot.entries; } if(c==='todos'){ if(!Array.isArray(S.todos)) S.todos=[]; return S.todos; } if(c==='autorisations'){ if(!Array.isArray(S.autorisations)) S.autorisations=[]; return S.autorisations; } return S[c]; }
+function _mdaColl(c){ if(c==='safety') return _sfNorm().events; if(c==='chantiers'){ if(!Array.isArray(S.chantiers)) S.chantiers=[]; return S.chantiers; } if(c==='cltasks') return _clInit().tasks; if(c==='notes') return _ntAll(); if(c==='slot'){ if(!S.slot) S.slot={entries:[]}; if(!Array.isArray(S.slot.entries)) S.slot.entries=[]; return S.slot.entries; } if(c==='todos'){ if(!Array.isArray(S.todos)) S.todos=[]; return S.todos; } if(c==='autorisations'){ if(!Array.isArray(S.autorisations)) S.autorisations=[]; return S.autorisations; } if(c==='recycling'){ if(!S.recycling) S.recycling={avions:[],piecesHebdo:{},config:{resp:'',chef:''}}; if(!Array.isArray(S.recycling.avions)) S.recycling.avions=[]; return S.recycling.avions; } return S[c]; }
 const _mdaCp=o=>o?JSON.parse(JSON.stringify(o)):null;
 function _mdaWd(a,b){ let n=0; for(let d=parseLocal(a);d<=parseLocal(b);d=addD(d,1)){ const wd=d.getDay(); if(wd&&wd!==6&&!isHol(fmt(d))) n++; } return n; }
 function _mdaLastDay(tm){ return tm.range?tm.range.to:tm.day?tm.day.d:tm.week?tm.week.to:null; }
@@ -30760,6 +30844,7 @@ function _mdV2Parse(P,raw){
   if(has(/ (cree|creer|ajoute|ajouter|nouveau|ouvre un|ouvrir un|demarre un|lance un|enregistre) /)&&chW&&!has(/ (affecte|affecter|equipe de|sur le chantier) /)&&!per) return {a:'ch_new'};
   if(hasMsn&&(has(/ (cloture|cloturer|clos|clore|ferme le chantier|fermer le chantier|solde|solder) /)||(has(/ (est termine|est fini|est terminee|termine le chantier|chantier termine|chantier fini|a fini|c est fini pour) /)&&!(P.tm&&(P.tm.day||P.tm.range))))) return {a:'ch_close'};
   if(hasMsn&&!per&&has(/ (finit|finira|fin |fin du|termine le|terminera|sortie prevue|commence|commencera|debut|demarre|demarrera|arrive le|decale|decaler|repousse|repousser|avance|avancer) /)&&(P.tm&&(P.tm.day||P.tm.range))&&!has(/ (position|hangar|p1|p2|p3|sors|sort|sortie du hangar) /)) return {a:'ch_upd'};
+  if(hasMsn&&!per&&P.tm&&P.tm.range&&has(/ (dates?|change|changer|modifie|modifier|mets|passe) /)&&!has(/ (position|hangar|conge|conges|formation|absence|affecte|affecter) /)) return {a:'ch_upd'};
   if(hasMsn&&has(/ (chef d equipe|chef equipe|team leader|tl|responsable|resp|client) /)&&!has(/ (qui est|c est qui|quel est) /)&&(per||has(/ client /))&&!has(/ (affecte|affecter|retire|enleve) /)) return {a:'ch_upd'};
   if(hasMsn&&chW&&has(/ (passe|mets|bascule) /)&&has(/ (en cours|a venir|prevision|futur) /)) return {a:'ch_upd'};
   // Personnel
@@ -30803,7 +30888,9 @@ Object.assign(_MDA_BUILD,{
       warn:_v2Who(P).filter(e=>e!==ch&&e!==rs).map(e=>`${_V2_E(_mdPName(e))} n'est ni chef d'équipe ni responsable dans sa fiche : je ne l'ai pas mis sur le chantier.`),
       say:`Je crée le chantier ${msn}${client?' '+client:''}.`}; },
   ch_upd(P,text,how,A,nn,tm){
-    const c=_v2Ch(P,nn); if(!c) return {err:'Je ne trouve pas ce chantier. Donne-moi son MSN.'};
+    const c0=_v2Ch(P,nn), recW=/ (recyclage|recycling|demantelement|demantele) /.test(nn);
+    if((!c0||recW)&&(tm.range||tm.day)){ const r=_MDA_BUILD._recDates(P,text,how,A,nn,tm); if(r) return r; }
+    const c=c0; if(!c) return {err:'Je ne trouve pas ce chantier. Donne-moi son MSN.'};
     const after=_mdaCp(c), L=[]; const H=_v2Who(P);
     if(/ (chef d equipe|chef equipe|team leader|tl) /.test(nn)&&H[0]){ after.chef=H[0].id; L.push(`Chef d'équipe : ${_V2_E(_mdPName(H[0]))}`); }
     if(/ (responsable|resp) /.test(nn)&&H.length){ const r=H[H.length-1]; if(!/ (chef d equipe|chef equipe|team leader|tl) /.test(nn)||H.length>1){ after.resp=r.id; L.push(`Responsable : ${_V2_E(_mdPName(r))}`); } }
@@ -30908,7 +30995,9 @@ Object.assign(_MDA_BUILD,{
 
 Object.assign(_MDA_BUILD,{
   // ─── Sécurité ───
-  sf_start(P,text,how,A,nn,tm){ const sf=_sfNorm(); const d=tm.day?fmt(tm.day.d):/ (a zero|a 0|aujourd hui|maintenant|reset|reinitialise|reinitialiser) /.test(nn)?fmt(new Date()):null;
+  sf_start(P,text,how,A,nn,tm){ const sf=_sfNorm();
+    if(tm.day&&tm.day.d>_mdToday()&&!/\b20\d\d\b/.test(String(P.raw||text))){ const x=new Date(tm.day.d); x.setFullYear(x.getFullYear()-1); if(x<=_mdToday()) tm=Object.assign({},tm,{day:Object.assign({},tm.day,{d:x})}); }   // un départ de compteur est dans le passé : « au 1er octobre » en décembre = octobre dernier
+    const d=tm.day?fmt(tm.day.d):/ (a zero|a 0|aujourd hui|maintenant|reset|reinitialise|reinitialiser) /.test(nn)?fmt(new Date()):null;
     if(!d) return _v2Ask(P,text,how,'_d','À partir de quelle date ?',[{l:"Aujourd'hui",v:'auj'}],t=>/auj/i.test(t)?'auj':_v2Date(t));
     const dd=A._d?(A._d==='auj'?fmt(new Date()):A._d):d; if(dd>fmt(new Date())) return {err:'La date de départ ne peut pas être dans le futur.'};
     const who=/ (interimaire|interimaires|interim) /.test(nn)?['int']:/ (tous|tout le personnel|tout le monde|salaries|embauches|embauche|cdi|cdd) /.test(nn)&&!/ (les quatre|tous les compteurs) /.test(nn)?['all']:['all','int'];
@@ -30940,6 +31029,15 @@ Object.assign(_MDA_BUILD,{
     S.personnel.filter(p=>p.actif!==false&&!p.archived).forEach(p=>{ for(let i=0;i<7;i++){ const cur=fmt(addD(tgt,i)), prv=fmt(addD(src,i)); if(isHol(cur)) continue; ['AM','PM'].forEach(h=>{ const k=`${p.id}_${cur}_${h}`; if(S.planning[k]) return; const s=S.planning[`${p.id}_${prv}_${h}`]; if(!s||!s.type) return; if(!COPY_WEEK_TYPES.has(s.type)){ skip++; return; } if(typeof _enContrat==='function'&&!_enContrat(p,cur)) return; const c=_mdaCp(s); c.vm=''; ch.push({k,before:null,after:c,emp:p,ds:cur,h}); }); } });
     if(!ch.length) return {empty:`Rien à recopier : la semaine du ${disp(fmt(tgt))} est déjà remplie ou la semaine d'avant est vide.`,changes:[]};
     return {changes:ch,d0:tgt,lines:[`De la semaine du ${disp(fmt(src))} vers celle du <b>${disp(fmt(tgt))}</b>`,`Seules les cases vides sont remplies.${skip?` ${skip} événement${skip>1?'s':''} ponctuel${skip>1?'s':''} (congés, formations…) non recopié${skip>1?'s':''}.`:''}`],say:`Je recopie la semaine du ${disp(fmt(src))} sur celle du ${disp(fmt(tgt))}.`}; },
+  // Dates d'un avion au recyclage (début / fin prévue du démantèlement)
+  _recDates(P,text,how,A,nn,tm){ const msn=(_mdqMsn(P)||{}).msn||_v2NewMsn(nn); if(!msn) return null;
+    const av=_mdaColl('recycling').find(a=>String(a.msn).trim()===String(msn)&&a.statut!=='termine')||_mdaColl('recycling').find(a=>String(a.msn).trim()===String(msn)); if(!av) return null;
+    const after=_mdaCp(av), L=[]; const d0=av.debutChantier||av.entree||'', f0=av.finChantier||av.finPrev||'';
+    if(tm.range){ after.debutChantier=after.entree=fmt(tm.range.from); after.finChantier=after.finPrev=fmt(tm.range.to); L.push(`Du ${disp(after.debutChantier)} au ${disp(after.finChantier)}`); }
+    else { const d=fmt(tm.day.d); if(/ (commence|commencera|debut|demarre|demarrera|arrive|entre|rentre) /.test(nn)){ after.debutChantier=after.entree=d; L.push(`Début : ${disp(d)}`); } else { after.finChantier=after.finPrev=d; L.push(`Fin prévue : ${disp(d)}`); } }
+    const nd=after.debutChantier||after.entree, nf=after.finChantier||after.finPrev; if(nd&&nf&&nf<nd) return {err:'La fin serait avant le début.'};
+    L.push(`<span class="bv-mut">Avant : ${d0?disp(d0):'—'} → ${f0?disp(f0):'—'}</span>`);
+    return {changes:[],objs:[{coll:'recycling',id:av.id,before:_mdaCp(av),after}],viewObj:{l:'Voir le recyclage',fn:()=>{ goTab('recycling'); try{ renderRecycling(); }catch(_){} }},lines:[`♻️ ${_V2_E(av.type||'')} MSN <b>${_V2_E(av.msn)}</b>${av.client?' · '+_V2_E(av.client):''}`].concat(L),say:`Je change les dates du MSN ${av.msn} au recyclage.`}; },
   // ─── Stockage, recyclage, Airbus ───
   sto_new(P,t,h,A,nn,tm){ return _MDA_BUILD._av(P,t,h,A,nn,tm,'sto'); },
   rec_new(P,t,h,A,nn,tm){ return _MDA_BUILD._av(P,t,h,A,nn,tm,'rec'); },
@@ -31276,14 +31374,14 @@ function _mdBenchCases(){
   const later=st=>p=>p.kind==='later'&&p.stage===st;
   const L=[
     ...(()=>{ const act=x=>p=>p.kind==='act'&&p.A.a===x, cmd=x=>p=>p.kind==='cmd'&&p.cmd===x, q=x=>p=>p.kind==='q'&&p.q.i===x; const ch=(S.chantiers||[]).find(x=>x.msn&&x.statut==='encours'); const M=ch?ch.msn:'2341'; return [
-      ['crée un nouveau chantier MSN 9412 ATR 72 pour Air France du 4 au 18 janvier',act('ch_new')],[`mets ${a.nom} chef d'équipe sur le ${M}`,act('ch_upd')],[`le ${M} finit le 20 décembre`,act('ch_upd')],[`clôture le chantier ${M}`,act('ch_close')],[`supprime le chantier ${M}`,act('ch_del')],
+      ['crée un nouveau chantier MSN 9412 ATR 72 pour Air France du 4 au 18 janvier',act('ch_new')],[`mets ${a.nom} chef d'équipe sur le ${M}`,act('ch_upd')],[`le ${M} finit le 20 décembre`,act('ch_upd')],['le 1505 en recyclage finit le 15 janvier',act('ch_upd')],['change les dates du 1505 au recyclage : du 1er au 29 décembre',act('ch_upd')],[`clôture le chantier ${M}`,act('ch_close')],[`supprime le chantier ${M}`,act('ch_del')],
       [`archive ${c.nom}, démission`,act('pers_arch')],[`passe ${b.nom} hors production`,act('pers_hp')],[`le numéro de ${b.nom} c'est 06 12 34 56 78`,act('pers_upd')],[`valide les congés de ${a.nom}`,act('conge_ok')],[`refuse la demande de congé de ${b.nom}`,act('conge_ko')],
       ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
       ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
-      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
+      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
     ["Fais moi apparaître l'écran des chiffres clés ?",nav('kpi')],['balance moi les stats',nav('kpi')],["Remonte moi à la vue d'ensemble du mois de février.",nav('master',p=>p.month&&p.month.m===1)],
