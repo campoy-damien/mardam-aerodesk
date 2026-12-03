@@ -2679,6 +2679,25 @@ body:not(.th-bento) .md-use-bar{border-radius:3px}body:not(.th-bento) .md-use-ba
 body.th-bento .bak-r{border-radius:18px}
 @media(max-width:600px){.bak-r{flex-wrap:wrap}.bak-b{width:100%;justify-content:flex-end}}
 
+
+/* ═══ Bandeau déroulant Effectif actif ═══ */
+.eff-chev{display:block;margin-top:7px;font:inherit;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;cursor:pointer;text-transform:none;letter-spacing:0}
+.eff-chev.on,.eff-chev:hover{background:rgba(255,255,255,.2)}
+.eff-wrap{margin:0 0 12px}
+.eff-bar{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;border:1px solid var(--glass-border);background:var(--glass-1);color:var(--t2);font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.eff-bar b{color:var(--t1)}.eff-bar em{margin-left:auto;font-style:normal;font-weight:800;color:var(--cyan);font-size:12px}
+.eff-body{margin-top:8px;padding:14px 16px;border-radius:12px;border:1px solid var(--glass-border);background:var(--bg2,#0d1628)}
+body.th-bento .eff-body{border-radius:22px;background:rgba(18,25,42,.92);margin-top:0}
+.eff-x{font-size:12.5px;color:var(--t2);line-height:1.55;margin-bottom:12px}.eff-x b{color:var(--t1)}
+.eff-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.eff-s{min-width:0}.eff-h{font-size:10.5px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.eff-l{display:flex;flex-wrap:wrap;gap:6px}
+.eff-c{--cc:#9aa7b8;display:inline-flex;align-items:baseline;gap:5px;font-size:12px;color:var(--t2);padding:5px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cc) 45%,transparent);background:color-mix(in srgb,var(--cc) 12%,transparent)}
+.eff-c b{font-size:14px;color:var(--cc)}.eff-c i{font-style:normal;color:var(--t3);font-size:11px}
+.eff-c[onclick]{cursor:pointer}.eff-c[onclick]:hover{background:color-mix(in srgb,var(--cc) 24%,transparent)}
+.eff-n{font-size:10.5px;color:var(--t4);margin-top:5px;line-height:1.4}
+body:not(.th-bento) .eff-c{border-radius:6px}
+body.th-bento .eff-bar{display:none}
 /* ═══ Onglet Intérimaires ═══ */
 .int-cnt{display:none;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:10.5px;font-weight:900;line-height:18px;text-align:center}
 .int-cnt.on{display:inline-block}
@@ -4211,6 +4230,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#7fd4ff">👥 Effectif actif expliqué</strong> — dans Personnel, « ▾ détail » (Bento, sur la case Effectif actif) ou la barre « Effectif actif » (Cockpit) déroule un bandeau : par contrat (embauchés CDI / CDD / alternance, intérimaires, prestataires), qui est en production ou absent aujourd'hui, qui compte dans la capacité Part 145, ce qui n'est pas compté (intérimaires hors production, archivés), et les catégories (clic = filtre). À la voix : « montre-moi le détail de l'effectif ».<br>
         • <strong style="color:#c084fc">⏱ Onglet Intérimaires</strong> — le tableau des intérimaires en production (prolongations, rappel, Excel, PDF récap RH) et la liste hors production ont leur propre onglet, à côté de Certifying Staff : plus besoin de descendre tout en bas de Personnel. Une pastille rouge sur l'onglet donne le nombre d'intérimaires à prolonger. À la voix : « ouvre le tableau des intérimaires ».<br>
         • <strong style="color:#ff9a3c">🪪 Personnel : nouvelles cartes « badge »</strong> — bandeau de couleur vive selon la catégorie, avec le statut du jour (en prod, congé, maladie…), les habilitations, et 3 compteurs en bas : formations à jour, alertes (expirées ou bientôt), fin de contrat en J-x. Pour les intérimaires, le bouton « ✅ En production » est toujours là pour les passer hors production.<br>
         • <strong style="color:#f5c518">🤝 Semaine par semaine : colonne Prestataires</strong> — entre Dispo et Besoin, le nombre de prestataires présents chaque semaine, en équivalent temps plein (absences retirées, comme la dispo). Au clic : leurs noms, la société et leurs jours. Pour info : ils ne comptent pas dans l'écart. À la voix : « combien de prestataires la semaine prochaine ».<br>
@@ -17688,6 +17708,7 @@ function _persBadge(emp){
 function renderPersonnel(){
   try{ _paintPersTabs(); }catch(_){}
   try{ if(document.getElementById('pg-interim')?.classList.contains('on')) renderInterimPage(); else _intNotif(); }catch(_){}
+  try{ setTimeout(_effBanner,0); }catch(_){}
   const q=(document.getElementById('staff-search')?.value||'').toLowerCase().trim();
   let emps=sfilt==='all'?S.personnel:S.personnel.filter(p=>p.categorie===sfilt);
   if(q) emps=emps.filter(p=>
@@ -27970,7 +27991,7 @@ function _bnPsToday(p){ const ds=fmt(new Date()); const am=S.planning[`${p.id}_$
 function _bnPsEnd(p){ return p.dateFin||p.finContrat||''; }
 function _bnPsMatch(p,q){
   if(!q) return true; const t=_bnPsToday(p);
-  if(q==='prod') return t==='travail';
+  if(q==='prod'){ const ds=fmt(new Date()); return t==='travail'||(!t&&!isHol(ds)&&![0,6].includes(new Date().getDay())); }
   if(q==='abs') return _BN_ABSSET.has(t);
   if(q==='fin'){ const e=_bnPsEnd(p); if(!e) return false; const d=(parseLocal(e)-new Date())/864e5; return d>=-1&&d<=30; }
   if(q==='form'){ const c=_bnCompl(p.id); return c.warn+c.exp>0; }
@@ -27978,15 +27999,56 @@ function _bnPsMatch(p,q){
 }
 function _bnPsKpi(){
   const pg=document.getElementById('pg-personnel'); if(!pg) return;
-  let box=document.getElementById('bn-ps-kpi'); if(!box){ box=document.createElement('div'); box.id='bn-ps-kpi'; box.className='bn-kpis bn-only'; pg.insertBefore(box,document.getElementById('persTabs')); }
+  let box=document.getElementById('bn-ps-kpi'); if(!box){ box=document.createElement('div'); box.id='bn-ps-kpi'; box.className='bn-kpis bn-only'; pg.insertBefore(box,document.getElementById('eff-banner')||document.getElementById('persTabs')); }
   let qb=document.getElementById('bn-ps-q'); if(!qb){ qb=document.createElement('div'); qb.id='bn-ps-q'; qb.className='bn-qrow bn-only'; pg.insertBefore(qb,document.getElementById('staffGrid')); }
   const act=(S.personnel||[]).filter(p=>p.actif!==false&&!p.archived); const cnt={}; act.forEach(p=>{ const c=p.categorie||'autre'; cnt[c]=(cnt[c]||0)+1; });
   const order=Object.keys(CATS).filter(c=>cnt[c]); const cur=(typeof sfilt!=='undefined')?sfilt:'all';
-  const html=`<div class="bn-tile lav${cur==='all'?' on':''}" onclick="_bnPsCat('all')" style="cursor:pointer"><div class="bn-tl">👥 Effectif actif</div><div class="bn-tv">${act.length}${cnt.interimaire?` <small>· ${cnt.interimaire} intérim</small>`:''}</div></div>`+order.map(c=>`<div class="bn-tile bn-cat${cur===c?' on':''}" style="cursor:pointer;--cc:${_ncolCol(c)}" onclick="_bnPsCat('${c}')"><div class="bn-tl"><i class="bn-dot"></i>${_bfEsc(_dayExtractCatLbl(c))}</div><div class="bn-tv">${cnt[c]}</div></div>`).join('');
+  const html=`<div class="bn-tile lav${cur==='all'?' on':''}" onclick="_bnPsCat('all')" style="cursor:pointer;position:relative"><div class="bn-tl">👥 Effectif actif</div><div class="bn-tv">${act.length}${cnt.interimaire?` <small>dont ${cnt.interimaire} intérim${cnt.prestataire?` · ${cnt.prestataire} presta.`:''}</small>`:''}</div><button type="button" class="eff-chev${_effOpen()?' on':''}" onclick="event.stopPropagation();_effToggle()" title="Voir le détail de l'effectif">${_effOpen()?'▴ Masquer':'▾ Détail'}</button></div>`+order.map(c=>`<div class="bn-tile bn-cat${cur===c?' on':''}" style="cursor:pointer;--cc:${_ncolCol(c)}" onclick="_bnPsCat('${c}')"><div class="bn-tl"><i class="bn-dot"></i>${_bfEsc(_dayExtractCatLbl(c))}</div><div class="bn-tv">${cnt[c]}</div></div>`).join('');
   _bnSetHtml(box,html);
   const n=k=>act.filter(p=>_bnPsMatch(p,k)).length; const Q=window._bnPsQ;
   const qh=[['','Tous'],['prod','✓ En production'],['abs',"Absents aujourd'hui"],['fin','Fin de contrat < 30 j'],['form','Formations / autorisations à renouveler']].map(([k,l])=>`<button type="button" class="bn-q${Q===k?' on':''}${k==='fin'||k==='form'?' alert':''}${k==='abs'?' warn':''}${k==='prod'?' ok':''}" onclick="_bnPsSetQ('${k}')">${l}${k?` · ${n(k)}`:''}</button>`).join('');
   _bnSetHtml(qb,qh);
+}
+// ═══ 👥 Bandeau déroulant « Effectif actif » : de quoi est fait le chiffre (Bento : ▾ sur la case · Cockpit : barre au-dessus des filtres) ═══
+function _effOpen(){ try{ return localStorage.getItem('mard_eff_open')==='1'; }catch(_){ return !!window._effO; } }
+function _effToggle(force){ const o=force===undefined?!_effOpen():!!force; window._effO=o; try{ localStorage.setItem('mard_eff_open',o?'1':'0'); }catch(_){} _effBanner(); try{ if(document.body.classList.contains('th-bento')) _bnPsKpi(); }catch(_){} }
+function _effBanner(){
+  const pg=document.getElementById('pg-personnel'), tabs=document.getElementById('persTabs'); if(!pg||!tabs) return;
+  let box=document.getElementById('eff-banner'); if(!box){ box=document.createElement('div'); box.id='eff-banner'; pg.insertBefore(box,tabs); }
+  { const k=document.getElementById('bn-ps-kpi'); if(k&&k.parentElement===pg&&k.nextElementSibling!==box) k.after(box); }
+  const all=(S.personnel||[]).filter(p=>!p.archived), act=all.filter(p=>p.actif!==false), open=_effOpen(), bento=document.body.classList.contains('th-bento');
+  // intérimaires, prestataires, stagiaires : par catégorie (comme les cases) ; les autres : par contrat
+  const C={}, AUT={}; let nInt=0,nPre=0,nSta=0;
+  act.forEach(p=>{ if(p.categorie==='interimaire') nInt++; else if(p.categorie==='prestataire') nPre++; else if(p.categorie==='stagiaire') nSta++; else { const c=p.contrat||_contratDefault(p.categorie); if(['CDI','CDD','Alternance'].includes(c)) C[c]=(C[c]||0)+1; else AUT[c]=(AUT[c]||0)+1; } });
+  const emb=(C.CDI||0)+(C.CDD||0)+(C.Alternance||0), nAut=Object.values(AUT).reduce((a,b)=>a+b,0);
+  const horsInt=all.filter(p=>p.categorie==='interimaire'&&p.actif===false).length, arch=(S.personnel||[]).filter(p=>p.archived).length;
+  const p145=act.filter(p=>['technicien','interimaire','sheetmetal'].includes(p.categorie)&&!_isHorsP145(p)).length, h145=act.filter(p=>_isHorsP145(p)).length;
+  const ABL={conge:'congé',maladie:'maladie',formation:'formation',formation_int:'form. interne',ecole:'école',absence:'absence',deplacement:'déplacement'};
+  const dsT=fmt(new Date()), off=isHol(dsT)||[0,6].includes(new Date().getDay());
+  const T={}; let prod=0, rep=0; act.forEach(p=>{ const t=_bnPsToday(p); if(ABL[t]) T[t]=(T[t]||0)+1; else if(!off&&(!t||t==='travail')) prod++; else rep++; });
+  const nAbs=Object.values(T).reduce((a,b)=>a+b,0);
+  const cnt={}; act.forEach(p=>{ cnt[p.categorie]=(cnt[p.categorie]||0)+1; });
+  const cats=Object.keys(CATS).filter(c=>cnt[c]);
+  const chip=(n,l,col,on)=>`<span class="eff-c"${col?` style="--cc:${col}"`:''}${on?` onclick="${on}"`:''}><b>${n}</b> ${l}</span>`;
+  const head=bento?'':`<button type="button" class="eff-bar" onclick="_effToggle()"><span>👥 <b>Effectif actif : ${act.length}</b> personnes${nInt?` · dont ${nInt} intérimaires`:''}${nPre?` · ${nPre} prestataires`:''}</span><em>${open?'▴ Masquer le détail':'▾ Voir le détail'}</em></button>`;
+  box.className='eff-wrap'+(open?' on':'');
+  box.innerHTML=head+(open?`<div class="eff-body">
+    <div class="eff-x"><b>${act.length} personnes actives</b> : toutes celles qui ne sont ni archivées ni passées hors production, quel que soit leur contrat. C'est la liste des cartes ci-dessous.</div>
+    <div class="eff-g">
+      <div class="eff-s"><div class="eff-h">📄 Par contrat</div><div class="eff-l">
+        ${chip(emb,`embauchés <i>(${[C.CDI?C.CDI+' CDI':'',C.CDD?C.CDD+' CDD':'',C.Alternance?C.Alternance+' alternance':''].filter(Boolean).join(' · ')})</i>`,'#5ef0b0')}
+        ${nInt?chip(nInt,nInt>1?'intérimaires':'intérimaire','#c084fc',"goTab('interim')"):''}${nPre?chip(nPre,nPre>1?'prestataires':'prestataire','#f5c518'):''}${nSta?chip(nSta,nSta>1?'stagiaires':'stagiaire','#9aa7b8'):''}${nAut?chip(nAut,`autre contrat <i>(${Object.entries(AUT).map(([c,n])=>n+' '+_bfEsc(c)).join(' · ')})</i>`,'#9aa7b8'):''}</div></div>
+      <div class="eff-s"><div class="eff-h">☀️ Aujourd'hui</div><div class="eff-l">
+        ${chip(prod,'en production','#5ef0b0')}${nAbs?chip(nAbs,`absents <i>(${Object.entries(T).map(([t,n])=>n+' '+ABL[t]).join(' · ')})</i>`,'#ff9a3c'):''}${rep?chip(rep,off?"en repos (week-end ou férié)":'en repos','#9aa7b8'):''}</div></div>
+      <div class="eff-s"><div class="eff-h">⚖️ Capacité Part 145</div><div class="eff-l">
+        ${chip(p145,'comptés dans la capacité <i>(techniciens, intérimaires, sheet metal)</i>','#7fd4ff')}${h145?chip(h145,'hors Part 145 <i>(Part 21, IQ, recyclage)</i>','#9aa7b8'):''}</div>
+        <div class="eff-n">Chefs d'équipe, responsables, experts, prestataires… ne sont pas comptés dans la capacité.</div></div>
+      <div class="eff-s"><div class="eff-h">🚫 Pas comptés dans les ${act.length}</div><div class="eff-l">
+        ${chip(horsInt,'intérimaires hors production','#9aa7b8',horsInt?"goTab('interim')":'')}${chip(arch,'archivés','#9aa7b8')}</div></div>
+    </div>
+    <div class="eff-s" style="margin-top:10px"><div class="eff-h">🗂 Par catégorie <span class="eff-n" style="display:inline">· clique pour filtrer les cartes</span></div><div class="eff-l">
+      ${cats.map(c=>chip(cnt[c],_bfEsc(_dayExtractCatLbl(c)),_ncolCol(c),`_bnPsCat('${c}')`)).join('')}</div></div>
+  </div>`:'');
 }
 function _bnPsCat(c){ const b=[...document.querySelectorAll('#persTabs .ftab')].find(x=>(x.getAttribute('onclick')||'').includes(`'${c}'`)); if(b) filterStaff(c,b); }
 function _bnPsSetQ(k){ window._bnPsQ=k; renderPersonnel(); }
@@ -29519,6 +29581,7 @@ const _MD_SCREENS=[
   ['recycling',/ recyclage/,'A/C Recyclage'],
   ['airbus',/ (activite )?airbus/,'Airbus activité'],
   ['certif',/ certifying/,'Certifying Staff'],
+  ['eff',/ (detail|details|explique|composition|repartition) (de |du |d )?(l )?(effectif|effectifs)/,'Détail de l\'effectif'],
   ['interim',/ (tableau|onglet|page|liste) (des |d )?interimaires?| interimaires? (a prolonger|en production|hors production)/,'Intérimaires'],
   ['formations',/ formations?( |$)/,'Formations'],
   ['autorisations',/ autorisations?( |$)/,'Autorisations'],
@@ -29633,6 +29696,7 @@ function _mdNavRun(P){
   else if(scr==='sfreg'){ _sfRegOpen(); say="J'ouvre le registre sécurité."; }
   else if(scr==='omhist'){ _omHistOpen(); say="J'ouvre l'historique des ordres de mission."; }
   else if(scr==='capa'){ _capaGo(/ semaine /.test(' '+String(P.n||P.nn||P.raw||'')+' ')?'wk-capa-pop':''); say="J'ouvre Charge / Capacité techniciens."; }
+  else if(scr==='eff'){ goTab('personnel'); _effToggle(true); setTimeout(()=>{ const b=document.getElementById('eff-banner'); if(b){ b.scrollIntoView({block:'start',behavior:'smooth'}); try{ _mdFlash(b); }catch(_){} } },150); const a=(S.personnel||[]).filter(p=>p.actif!==false&&!p.archived); say=`Voici le détail de l'effectif actif : ${a.length} personnes.`; }
   else if(scr==='interim'){ goTab('interim'); const A=_intAlerts(); say=`Voici les intérimaires${A.prol?` : ${A.prol} à prolonger`:''}${A.att?`${A.prol?',':' :'} ${A.att} en attente de validation`:''}.`; setTimeout(()=>{ try{ _mdFlash(document.getElementById('interimGrid')); }catch(_){} },80); }
   else if(scr==='bak'){ _bakOpen(); say="J'ouvre les copies de secours de cet appareil."; }
   else if(scr==='briefw'){ openBriefWeek(fmt(P.date||new Date())); say=`Voici le brief de la semaine ${wkN(P.date||new Date())}.`; }
@@ -31465,7 +31529,7 @@ function _mdBenchCases(){
       ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
-      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
+      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
     ["Fais moi apparaître l'écran des chiffres clés ?",nav('kpi')],['balance moi les stats',nav('kpi')],["Remonte moi à la vue d'ensemble du mois de février.",nav('master',p=>p.month&&p.month.m===1)],
