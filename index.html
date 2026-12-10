@@ -2701,13 +2701,16 @@ body.th-bento .eff-bar{display:none}
 /* ═══ Brief de la semaine : chefs d'équipe modifiables ═══ */
 .bs-chefs{margin:8px 0 10px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-1);padding:0 12px}
 .bs-chefs summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:800;color:var(--t1)}.bs-chefs summary small{font-weight:500;color:var(--t3)}.bs-chefs .bs-ovn{color:#ffb340}
-.bs-chr{display:grid;grid-template-columns:8px minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--glass-border)}
+.bs-chk{width:20px;height:20px;padding:0;border-radius:6px;border:2px solid var(--t4);background:transparent;color:#03121a;font:900 12px/1 sans-serif;cursor:pointer;display:grid;place-items:center}
+.bs-chk.on{background:var(--cyan);border-color:var(--cyan)}
+.bs-chr.off .bs-cht,.bs-chr.off .bs-chd{opacity:.4}.bs-chr.off input[type=text]{opacity:.4}.bs-chefs .bs-hidn{color:#ff8fa3}
+.bs-chr{display:grid;grid-template-columns:20px 8px minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--glass-border)}
 .bs-chd{width:8px;height:30px;border-radius:4px}.bs-cht{min-width:0}.bs-cht b{display:block;font-size:13px;color:var(--t1)}.bs-cht small{display:block;font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bs-chr input{height:34px;border-radius:9px;border:1px solid var(--glass-border);background:var(--bg1);color:var(--t1);font:inherit;font-size:13px;padding:0 10px;min-width:0;width:100%;box-sizing:border-box}
 .bs-chr input:focus{outline:none;border-color:var(--cyan)}
 .bs-chn{font-size:11px;color:var(--t4);padding:6px 0 10px}
 body.th-bento .bs-chefs{border-radius:18px}
-@media(max-width:600px){.bs-chr{grid-template-columns:8px 1fr auto}.bs-chr input{grid-column:2/4}}
+@media(max-width:600px){.bs-chr{grid-template-columns:20px 8px 1fr auto}.bs-chr input[type=text]{grid-column:3/5}}
 /* ═══ Onglet Intérimaires ═══ */
 .int-cnt{display:none;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:10.5px;font-weight:900;line-height:18px;text-align:center}
 .int-cnt.on{display:inline-block}
@@ -4240,7 +4243,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
-        • <strong style="color:#ffd060">🗓 Brief de la semaine : chefs d'équipe modifiables, textes en entier</strong> — « 👷 Chefs d'équipe sur le brief » permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
+        • <strong style="color:#ffd060">🗓 Brief de la semaine : chantiers au choix, chefs d'équipe modifiables, textes en entier</strong> — « ✈️ Chantiers et chefs d'équipe sur le brief » : décoche un chantier pour le retirer du brief de la semaine (à la voix : « enlève Airbus du brief », « remets le 33973 sur le brief »). Le détail des cartes ne répète plus le client, l'avion et le MSN. Le même encadré permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
         • <strong style="color:#7fd4ff">👥 Effectif actif expliqué</strong> — dans Personnel, « ▾ détail » (Bento, sur la case Effectif actif) ou la barre « Effectif actif » (Cockpit) déroule un bandeau : par contrat (embauchés CDI / CDD / alternance, intérimaires, prestataires), qui est en production ou absent aujourd'hui, qui compte dans la capacité Part 145, ce qui n'est pas compté (intérimaires hors production, archivés), et les catégories (clic = filtre). À la voix : « montre-moi le détail de l'effectif ».<br>
         • <strong style="color:#c084fc">⏱ Onglet Intérimaires</strong> — le tableau des intérimaires en production (prolongations, rappel, Excel, PDF récap RH) et la liste hors production ont leur propre onglet, à côté de Certifying Staff : plus besoin de descendre tout en bas de Personnel. Une pastille rouge sur l'onglet donne le nombre d'intérimaires à prolonger. À la voix : « ouvre le tableau des intérimaires ».<br>
         • <strong style="color:#ff9a3c">🪪 Personnel : nouvelles cartes « badge »</strong> — bandeau de couleur vive selon la catégorie, avec le statut du jour (en prod, congé, maladie…), les habilitations, et 3 compteurs en bas : formations à jour, alertes (expirées ou bientôt), fin de contrat en J-x. Pour les intérimaires, le bouton « ✅ En production » est toujours là pour les passer hors production.<br>
@@ -5173,7 +5176,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
   </div>
   <label class="bs-lbl">📣 Infos de la réunion de production <small>(consignes, sécurité, infos de la semaine — gardées pour cette semaine)</small></label>
   <div class="bs-msgrow"><textarea id="bs-msg" rows="3" placeholder="Ex : Rappel sécurité : port des EPI obligatoire en zone hangar…" oninput="_bsMsgInput(this.value)"></textarea><button class="btn btn-ghost btn-sm" onclick="_bsMsgPrev()" title="Reprendre le message de la semaine précédente">↺ Reprendre</button></div>
-  <details id="bs-chefs" class="bs-chefs"><summary>👷 Chefs d'équipe sur le brief <small>— modifiables pour cette semaine (remplaçant, back-up…), sans rien changer dans l'appli</small></summary><div id="bs-chefs-l"></div><datalist id="bs-chef-dl"></datalist></details>
+  <details id="bs-chefs" class="bs-chefs"><summary>✈️ Chantiers et chefs d'équipe sur le brief <small>— choisis les chantiers affichés et change le chef (remplaçant, back-up…) pour cette semaine, sans rien changer dans l'appli</small></summary><div id="bs-chefs-l"></div><datalist id="bs-chef-dl"></datalist></details>
   <div id="bs-prev" class="bs-prev"></div>
   <div class="mfooter">
     <button class="btn btn-ghost" onclick="closeM('m-bsem')">Fermer</button>
@@ -29205,10 +29208,16 @@ const _BS_J=['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'], _BS_J1=['L','M',
 const _BS_MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function _bsNm(p){ return `${(p.nom||'').toUpperCase()} ${p.prenom||''}`.trim(); }
 function _bsRng(days,idx){ if(!idx.length) return ''; const out=[]; let a=idx[0],b=idx[0]; const d=i=>`${_BS_J[i]} ${parseLocal(days[i]).getDate()}`; for(let k=1;k<=idx.length;k++){ if(idx[k]===b+1){ b=idx[k]; continue; } out.push(a===b?d(a):`${d(a)} → ${d(b)}`); a=b=idx[k]; } return out.join(', '); }
+// Ce que le nom du chantier ajoute au client, au type d'avion et au MSN (« AIR FRANCE — A320 CEO — MSN1924 » n'ajoute rien)
+function _bsNomExtra(nom,parts){ let r=' '+String(nom||'').replace(/[—–\-·|,:/()]+/g,' ')+' ';
+  parts.filter(Boolean).forEach(x=>{ String(x).split(/\s+/).filter(Boolean).forEach(w=>{ r=r.replace(new RegExp(' '+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' ','ig'),' '); }); });
+  (parts[2]?[String(parts[2])]:[]).forEach(m=>{ r=r.replace(new RegExp(' (msn|n°|no)?\\s*'+m+' ','ig'),' '); });
+  r=r.replace(/ (msn|n°|no) /ig,' ').replace(/\s+/g,' ').trim(); return r.length>=3?r:''; }
 // Libellé d'un chantier / d'une activité pour la carte
 function _bsChLbl(cid){
   const c=(S.chantiers||[]).find(x=>x.id===cid);
-  if(c) return {t:(c.client||c.nom||'Chantier').trim(), s:[c.avion||c.type||'',c.msn?'MSN '+c.msn:'',c.client&&c.nom&&c.nom!==c.client?c.nom:''].filter(Boolean).join(' · ')};
+  if(c){ const av=c.avion||c.type||'', extra=_bsNomExtra(c.nom,[c.client,av,c.msn]);
+    return {t:(c.client||c.nom||'Chantier').trim(), s:[av,c.msn?'MSN '+c.msn:'',extra].filter(Boolean).join(' · ')}; }
   const av=(arr,id)=>(arr||[]).find(a=>a.id===id);
   if(cid==='STO') return {t:'Stockage',s:'maintenance stockage'};
   if(cid==='REC') return {t:'Recyclage',s:''};
@@ -29230,7 +29239,7 @@ function _bsData(mon){
     if(cid==='STO'||cid.startsWith('STO_')) return S.stockage?.config?.chef||''; if(cid==='REC'||cid.startsWith('REC_')) return S.recycling?.config?.chef||''; if(cid==='AIRBUS') return S.airbus?.config?.chef||''; return ''; };
   const chantiers=Object.entries(CH).map(([cid,c])=>{ const fc=byId(_bsChefFiche(cid)); const t=Object.entries(c.chefs).sort((a,b)=>b[1]-a[1]); const chefs=fc?[fc]:t.length?t.filter(([,v])=>v>=t[0][1]*0.4).slice(0,2).map(([id])=>byId(id)).filter(Boolean):[];
     const auto=chefs.map(_bsNm), ov=((S.briefChefs||{})[fmt(mon)]||{})[cid];
-    return {cid,col:_chColor(cid),...(_bsChLbl(cid)),n:c.n.size,chefs,auto,chefTxt:ov!=null&&String(ov).trim()?String(ov).split(/\s*[\/;+]\s*/).map(x=>x.trim()).filter(Boolean):auto,ov:ov!=null&&String(ov).trim()?String(ov):''}; }).sort((a,b)=>b.n-a.n);
+    return {cid,col:_chColor(cid),...(_bsChLbl(cid)),n:c.n.size,chefs,auto,hid:(((S.briefHide||{})[fmt(mon)])||[]).includes(cid),chefTxt:ov!=null&&String(ov).trim()?String(ov).split(/\s*[\/;+]\s*/).map(x=>x.trim()).filter(Boolean):auto,ov:ov!=null&&String(ov).trim()?String(ov):''}; }).sort((a,b)=>b.n-a.n);
   // Formations (externes + internes), regroupées par intitulé
   const F={};
   P.forEach(p=>days.forEach((ds,i)=>['AM','PM'].forEach(h=>{ const e=cell(p,ds,h); if(!e||(e.type!=='formation'&&e.type!=='formation_int')) return;
@@ -29342,7 +29351,7 @@ function _bsSvg(mon){
   y+=Math.max(ph,tH)+12;
   // Chantiers de la semaine + chef d'équipe
   g+=_bsT(M,y+11,'✈️ Chantiers de la semaine',12,800)+_bsT(M+_bsW('✈️ Chantiers de la semaine',12,800)+6,y+11,"— adresse-toi au chef d'équipe du chantier",10.5,600,'#8094ad'); y+=18;
-  const CHs=D.chantiers.slice(0,12);
+  const CHs=D.chantiers.filter(c=>!c.hid).slice(0,12);
   if(!CHs.length){ g+=_bsT(M,y+12,'Aucun chantier planifié cette semaine',11,400,'#b8c4d6','',' font-style="italic"'); y+=22; }
   else { const cols=Math.min(CHs.length,6), rows=Math.ceil(CHs.length/cols), gap=7, cw=(W-2*M-gap*(cols-1))/cols, cs=rows>1?.9:1;
     // sous-titre : jusqu'à 2 lignes, sans « … »
@@ -29382,14 +29391,17 @@ function _bsRender(){
 function _bsChefRows(force){
   const box=document.getElementById('bs-chefs-l'); if(!box) return;
   if(!force&&box.contains(document.activeElement)) return;   // pas pendant la saisie
-  const D=_bsData(_bsMon), CHs=D.chantiers.slice(0,12);
+  const D=_bsData(_bsMon), CHs=D.chantiers;
   const dl=document.getElementById('bs-chef-dl'); if(dl&&!dl.childElementCount) dl.innerHTML=(S.personnel||[]).filter(p=>!p.archived&&p.actif!==false).map(_bsNm).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>`<option value="${_bsE(n)}">`).join('');
   const ovN=CHs.filter(c=>c.ov).length, sm=document.querySelector('#bs-chefs summary');
   if(sm){ let b=sm.querySelector('.bs-ovn'); if(!b){ b=document.createElement('b'); b.className='bs-ovn'; sm.appendChild(b); } b.textContent=ovN?` · ${ovN} modifié${ovN>1?'s':''}`:''; }
-  box.innerHTML=CHs.length?CHs.map(c=>`<div class="bs-chr"><span class="bs-chd" style="background:${c.col}"></span><div class="bs-cht"><b>${_bsE(c.t)}</b>${c.s?`<small>${_bsE(c.s)}</small>`:''}</div>
+  const nHid=CHs.filter(c=>c.hid).length; if(sm){ let h=sm.querySelector('.bs-hidn'); if(!h){ h=document.createElement('b'); h.className='bs-hidn'; sm.appendChild(h); } h.textContent=nHid?` · ${nHid} masqué${nHid>1?'s':''}`:''; }
+  box.innerHTML=CHs.length?CHs.map(c=>`<div class="bs-chr${c.hid?' off':''}"><button type="button" class="bs-chk${c.hid?'':' on'}" title="${c.hid?'Masqué sur le brief : clique pour l\'afficher':'Affiché sur le brief : clique pour le retirer'}" onclick="_bsHide('${_bsE(c.cid)}',${c.hid?'false':'true'})">${c.hid?'':'✓'}</button><span class="bs-chd" style="background:${c.col}"></span><div class="bs-cht"><b>${_bsE(c.t)}</b>${c.s?`<small>${_bsE(c.s)}</small>`:''}</div>
     <input type="text" list="bs-chef-dl" value="${_bsE(c.ov||c.auto.join(' / '))}" placeholder="${_bsE(c.auto.join(' / ')||"chef d'équipe non renseigné")}" data-cid="${_bsE(c.cid)}" oninput="_bsChefSet(this.dataset.cid,this.value)" title="Plusieurs noms : sépare-les par /">
-    <button type="button" class="btn btn-ghost btn-xs" ${c.ov?'':'disabled'} title="Revenir au chef d'équipe de l'appli" onclick="_bsChefSet('${_bsE(c.cid)}','',true)">↺</button></div>`).join('')+`<div class="bs-chn">Choisis dans la liste ou écris un nom. Plusieurs noms : sépare-les par « / ». Le changement ne vaut que pour le brief de cette semaine.</div>`:'<div class="bs-chn">Aucun chantier planifié cette semaine.</div>';
+    <button type="button" class="btn btn-ghost btn-xs" ${c.ov?'':'disabled'} title="Revenir au chef d'équipe de l'appli" onclick="_bsChefSet('${_bsE(c.cid)}','',true)">↺</button></div>`).join('')+`<div class="bs-chn">Décoche (✓) un chantier pour le retirer du brief. Pour le chef d'équipe : choisis dans la liste ou écris un nom (plusieurs noms : sépare-les par « / »). Tout ne vaut que pour le brief de cette semaine.${CHs.filter(c=>!c.hid).length>12?' <b style="color:#ffb340">Le brief affiche 12 chantiers au plus : décoche ceux qui ne sont pas utiles.</b>':''}</div>`:'<div class="bs-chn">Aucun chantier planifié cette semaine.</div>';
 }
+function _bsHide(cid,hide){ if(!S.briefHide) S.briefHide={}; const k=fmt(_bsMon); let L=(S.briefHide[k]||[]).filter(x=>x!==cid); if(hide) L.push(cid); if(L.length) S.briefHide[k]=L; else delete S.briefHide[k];
+  try{ save(); }catch(_){} const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon); _bsChefRows(true); }
 let _bsChefT=null;
 function _bsChefSet(cid,v,now){ if(!S.briefChefs) S.briefChefs={}; const k=fmt(_bsMon), W=S.briefChefs[k]=S.briefChefs[k]||{};
   const auto=((_bsData(_bsMon).chantiers.find(c=>c.cid===cid)||{}).auto||[]).join(' / ');
@@ -29686,7 +29698,7 @@ function _mdParse(raw){
   if(ppl.length&&!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sera|seront|sont) (malade|malades|en conges?|en vacances|absent|absente|absents|en arret|en deplacement|a l ecole) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&A.a==='abs') return Object.assign(P,{kind:'act',A}); }
   { const C=_mdMlCmd(P,raw)||_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))){ const O=_mdOmParse(P); if(O) return Object.assign(P,{kind:'act',A:O}); }
-  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
+  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['bs_hide','bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
   if(!/\?/.test(raw)&&!/^(qui|quand|combien|quel|quelle|quels|est ce|y a t il|c est quand|ou|depuis)( |$)/.test(T.join(' '))&&(/ (accident|s est (blesse|blessee|coupe|coupee|brule|brulee|tordu|tordue|cogne|cognee|pince|pincee|ecrase|ecrasee|pique|piquee|fait mal|entaille|entaillee)|est tombe|est tombee|il y a eu|on a eu) /.test(nn)||/^(accident|soin benin|petit accident) /.test(T.join(' '))||/^(ferme|fermer|clos|clore|cloture|cloturer|signale|signaler|classe|solde) /.test(T.join(' ')))){ P.raw=raw; const A=_mdSfParse(P,raw); if(A) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&(msn.length&&/ (sort|sortira|sortent|rentre|rentrera) /.test(nn)||/^(nouveau|nouvel|nouvelle|une nouvelle|un nouveau) /.test(T.join(' '))||ppl.length&&/ (a|ont) (repasse|renouvele|revalide|passe son|passe sa|passe ses|refait) /.test(nn))){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['slot_out','slot_set','pers_new','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sont|a ete|ont ete) (faite?s?|terminee?s?|finie?s?|reglee?s?|renouvelee?s?|revalidee?s?|repassee?s?) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['todo_done','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
@@ -30951,7 +30963,7 @@ Object.assign(_MDA_LBL,{ch_new:'créer un chantier',ch_upd:'modifier un chantier
   conge_ok:'valider des congés',conge_ko:'refuser des congés',cl_add:'ajouter à la check-list',cl_done:'cocher la check-list',cl_del:'retirer de la check-list',
   nt_done:'cocher une note',nt_del:'supprimer une note',form_done:'formation faite',aut_add:'ajouter une autorisation',aut_del:'supprimer une autorisation',
   sf_start:'départ des compteurs sécurité',sf_act_add:'ajouter une action sécurité',sf_act_done:'action sécurité faite',
-  bs_chef:'chef d\'équipe du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
+  bs_chef:'chef d\'équipe du brief',bs_hide:'chantiers du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
   sto_new:'entrer un avion en stockage',sto_out:'départ d\'un avion',sto_rec:'stockage vers recyclage',rec_new:'entrer un avion au recyclage',ab_new:'ajouter un MSN Airbus',gas_pull:'récupérer depuis le Drive'});
 Object.assign(_MDQ_LBL,{pushback:'qui a le pushback',stock:'avions en stockage, recyclage, Airbus',crs:'qui peut signer le CRS',cl_today:'check-list du jour',conge_req:'demandes de congé'});
 // ── Outils ──
@@ -31001,6 +31013,7 @@ function _mdV2Parse(P,raw){
   if(has(/ (recupere|recuperer|rapatrie|telecharge|recharge|restaure|reprends) /)&&has(/ drive /)) return {a:'gas_pull'};
   if(has(/ (jour ferie|jours feries|ferie) /)) return {a:del?'hol_del':'hol_add'};
   if(has(/ brief /)&&has(/ (chef|chefs|chef d equipe|responsable|back up|backup|remplacant|remplace) /)) return {a:'bs_chef'};
+  if(has(/ brief /)&&has(/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher|remets|remettre|affiche|afficher|rajoute|rajouter|ajoute|ajouter) /)) return {a:'bs_hide'};
   if(has(/ (copie|copier|recopie|recopier|duplique|dupliquer|reprends|reporte|reporter) /)&&has(/ semaine /)&&!has(/ (to ?do|tache) /)) return {a:'week_copy'};
   // Sécurité : compteurs, actions correctives
   if(has(/ compteurs? /)&&has(/ (depart|demarre|demarrer|debut|a zero|a 0|remise a zero|remise a 0|reinitialise|reinitialiser|reset|redemarre|repart) /)) return {a:'sf_start'};
@@ -31212,6 +31225,16 @@ Object.assign(_MDA_BUILD,{
     const after=_mdaCp(x.e); after.actions=after.actions.map(a=>a.id===x.a.id?Object.assign({},a,{done:true,doneDate:fmt(new Date())}):a);
     return {changes:[],objs:[{coll:'safety',id:x.e.id,before:_mdaCp(x.e),after}],view:'sf',sfId:x.e.id,lines:[`Action : <b>${_V2_E(x.a.txt)}</b>${x.a.resp?' · '+_V2_E(x.a.resp):''}`,`Événement du ${disp(x.e.date)} · ${_V2_E(_sfName(x.e))}`],say:`Je note l'action « ${x.a.txt} » comme faite.`}; },
   // ─── Jours fériés, semaine ───
+  bs_hide(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), L=_bsData(mon).chantiers; if(!L.length) return {err:`Aucun chantier planifié la semaine ${wkN(mon)}.`};
+    const hide=/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher) /.test(nn), ms=(P.msn&&P.msn[0]&&String(P.msn[0].msn||P.msn[0]))||(nn.match(/ (\d{3,5}) /)||[])[1];
+    let C=ms?L.filter(x=>String(x.s||'').includes('MSN '+ms)):[];
+    if(!C.length){ const sc=L.map(x=>({x,n:_v2Toks(x.t+' '+(x.s||'')).filter(t=>t.length>2&&!/^(msn|ceo|neo)$/.test(t)&&nn.includes(' '+t+' ')).length})).filter(o=>o.n); const mx=Math.max(0,...sc.map(o=>o.n)); C=sc.filter(o=>o.n===mx).map(o=>o.x); }
+    if(!C.length) return {err:`Quel chantier ? Dis-moi le MSN ou le client (${L.slice(0,5).map(x=>x.t).join(', ')}…).`};
+    const k=fmt(mon);
+    return {changes:[],mut:()=>{ if(!S.briefHide) S.briefHide={}; let H=(S.briefHide[k]||[]).filter(x=>!C.some(c=>c.cid===x)); if(hide) H=H.concat(C.map(c=>c.cid)); if(H.length) S.briefHide[k]=H; else delete S.briefHide[k]; },
+      viewObj:{l:'Voir le brief',fn:()=>{ openBriefWeek(k); setTimeout(()=>{ const d=document.getElementById('bs-chefs'); if(d) d.open=true; },100); }},
+      lines:C.map(c=>`${hide?'🚫':'✅'} ${_V2_E(c.t)}${c.s?' <span class="bv-mut">'+_V2_E(c.s)+'</span>':''}`).concat([`<span class="bv-mut">Brief de la semaine ${wkN(mon)} seulement.</span>`]),
+      say:`${hide?'Je retire':'Je remets'} ${C.length>1?C.length+' chantiers':C[0].t} ${hide?'du':'sur le'} brief de la semaine ${wkN(mon)}.`}; },
   bs_chef(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), D=_bsData(mon), L=D.chantiers.slice(0,12);
     if(!L.length) return {err:`Aucun chantier planifié la semaine ${wkN(mon)}.`};
     const ms=(P.msn&&P.msn[0]&&String(P.msn[0].msn||P.msn[0]))||(nn.match(/ (\d{3,5}) /)||[])[1];
@@ -31585,7 +31608,7 @@ function _mdBenchCases(){
       [`archive ${c.nom}, démission`,act('pers_arch')],[`passe ${b.nom} hors production`,act('pers_hp')],[`le numéro de ${b.nom} c'est 06 12 34 56 78`,act('pers_upd')],[`valide les congés de ${a.nom}`,act('conge_ok')],[`refuse la demande de congé de ${b.nom}`,act('conge_ko')],
       ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],["supprime mon pense-bête où j'avais écrit rendez-vous médical demain à 18h00",act('nt_del')],['rajoute dans mon pense-bête appeler Larbi',act('note')],
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
-      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
+      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['enlève Airbus du brief',act('bs_hide')],['remets le 33973 sur le brief',act('bs_hide')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
       [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
