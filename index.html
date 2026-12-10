@@ -2698,6 +2698,16 @@ body.th-bento .eff-body{border-radius:22px;background:rgba(18,25,42,.92);margin-
 .eff-n{font-size:10.5px;color:var(--t4);margin-top:5px;line-height:1.4}
 body:not(.th-bento) .eff-c{border-radius:6px}
 body.th-bento .eff-bar{display:none}
+/* ═══ Brief de la semaine : chefs d'équipe modifiables ═══ */
+.bs-chefs{margin:8px 0 10px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-1);padding:0 12px}
+.bs-chefs summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:800;color:var(--t1)}.bs-chefs summary small{font-weight:500;color:var(--t3)}.bs-chefs .bs-ovn{color:#ffb340}
+.bs-chr{display:grid;grid-template-columns:8px minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--glass-border)}
+.bs-chd{width:8px;height:30px;border-radius:4px}.bs-cht{min-width:0}.bs-cht b{display:block;font-size:13px;color:var(--t1)}.bs-cht small{display:block;font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-chr input{height:34px;border-radius:9px;border:1px solid var(--glass-border);background:var(--bg1);color:var(--t1);font:inherit;font-size:13px;padding:0 10px;min-width:0;width:100%;box-sizing:border-box}
+.bs-chr input:focus{outline:none;border-color:var(--cyan)}
+.bs-chn{font-size:11px;color:var(--t4);padding:6px 0 10px}
+body.th-bento .bs-chefs{border-radius:18px}
+@media(max-width:600px){.bs-chr{grid-template-columns:8px 1fr auto}.bs-chr input{grid-column:2/4}}
 /* ═══ Onglet Intérimaires ═══ */
 .int-cnt{display:none;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:10.5px;font-weight:900;line-height:18px;text-align:center}
 .int-cnt.on{display:inline-block}
@@ -4230,6 +4240,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ffd060">🗓 Brief de la semaine : chefs d'équipe modifiables, textes en entier</strong> — « 👷 Chefs d'équipe sur le brief » permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
         • <strong style="color:#7fd4ff">👥 Effectif actif expliqué</strong> — dans Personnel, « ▾ détail » (Bento, sur la case Effectif actif) ou la barre « Effectif actif » (Cockpit) déroule un bandeau : par contrat (embauchés CDI / CDD / alternance, intérimaires, prestataires), qui est en production ou absent aujourd'hui, qui compte dans la capacité Part 145, ce qui n'est pas compté (intérimaires hors production, archivés), et les catégories (clic = filtre). À la voix : « montre-moi le détail de l'effectif ».<br>
         • <strong style="color:#c084fc">⏱ Onglet Intérimaires</strong> — le tableau des intérimaires en production (prolongations, rappel, Excel, PDF récap RH) et la liste hors production ont leur propre onglet, à côté de Certifying Staff : plus besoin de descendre tout en bas de Personnel. Une pastille rouge sur l'onglet donne le nombre d'intérimaires à prolonger. À la voix : « ouvre le tableau des intérimaires ».<br>
         • <strong style="color:#ff9a3c">🪪 Personnel : nouvelles cartes « badge »</strong> — bandeau de couleur vive selon la catégorie, avec le statut du jour (en prod, congé, maladie…), les habilitations, et 3 compteurs en bas : formations à jour, alertes (expirées ou bientôt), fin de contrat en J-x. Pour les intérimaires, le bouton « ✅ En production » est toujours là pour les passer hors production.<br>
@@ -5162,6 +5173,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
   </div>
   <label class="bs-lbl">📣 Infos de la réunion de production <small>(consignes, sécurité, infos de la semaine — gardées pour cette semaine)</small></label>
   <div class="bs-msgrow"><textarea id="bs-msg" rows="3" placeholder="Ex : Rappel sécurité : port des EPI obligatoire en zone hangar…" oninput="_bsMsgInput(this.value)"></textarea><button class="btn btn-ghost btn-sm" onclick="_bsMsgPrev()" title="Reprendre le message de la semaine précédente">↺ Reprendre</button></div>
+  <details id="bs-chefs" class="bs-chefs"><summary>👷 Chefs d'équipe sur le brief <small>— modifiables pour cette semaine (remplaçant, back-up…), sans rien changer dans l'appli</small></summary><div id="bs-chefs-l"></div><datalist id="bs-chef-dl"></datalist></details>
   <div id="bs-prev" class="bs-prev"></div>
   <div class="mfooter">
     <button class="btn btn-ghost" onclick="closeM('m-bsem')">Fermer</button>
@@ -29181,10 +29193,14 @@ try{ if(typeof _CK_ACTIONS!=='undefined') _CK_ACTIONS.push(['🧩','Affectations
 let _bsMon=null, _bsMsgT=null, _bsCtx=null;
 const _BS_F='Segoe UI,Roboto,Helvetica Neue,Helvetica,Arial,sans-serif';
 const _bsE=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function _bsW(t,sz,wt){ if(!_bsCtx) _bsCtx=document.createElement('canvas').getContext('2d'); _bsCtx.font=`${wt||400} ${sz}px ${_BS_F}`; return _bsCtx.measureText(String(t)).width; }
-function _bsFit(t,sz,wt,max){ t=String(t||''); if(_bsW(t,sz,wt)<=max) return t; while(t.length>1&&_bsW(t+'…',sz,wt)>max) t=t.slice(0,-1); return t.trim()+'…'; }
+function _bsW(t,sz,wt){ t=String(t??''); if(t.charCodeAt(0)===1){ const m=t.match(/^\u0001([\d.]+)\u0002/); if(m) return +m[1]; } if(!_bsCtx) _bsCtx=document.createElement('canvas').getContext('2d'); _bsCtx.font=`${wt||400} ${sz}px ${_BS_F}`; return _bsCtx.measureText(t).width; }
+// Texte trop long : on ne coupe plus avec « … ». Le texte entier est gardé et marqué avec sa largeur maximale ; _bsT le rétrécit pour qu'il tienne.
+function _bsFit(t,sz,wt,max){ t=String(t||''); if(_bsW(t,sz,wt)<=max) return t; return '\u0001'+max.toFixed(1)+'\u0002'+t; }
 function _bsWrap(t,sz,wt,max){ const out=[]; String(t||'').split('\n').forEach(par=>{ let cur=''; par.split(/\s+/).filter(Boolean).forEach(x=>{ const n=cur?cur+' '+x:x; if(_bsW(n,sz,wt)<=max) cur=n; else { if(cur) out.push(cur); cur=_bsW(x,sz,wt)<=max?x:_bsFit(x,sz,wt,max); } }); out.push(cur); }); while(out.length&&!out[out.length-1]) out.pop(); return out; }
-function _bsT(x,y,t,sz,wt,fill,anchor,extra){ return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${_BS_F}" font-size="${sz.toFixed(2)}" font-weight="${wt||400}" fill="${fill||'#0f1e3d'}"${anchor?` text-anchor="${anchor}"`:''}${extra||''}>${_bsE(t)}</text>`; }
+function _bsT(x,y,t,sz,wt,fill,anchor,extra){ t=String(t??''); let fit='';
+  const m=t.charCodeAt(0)===1&&t.match(/^\u0001([\d.]+)\u0002/);
+  if(m){ const max=+m[1]; t=t.slice(m[0].length); const w=_bsW(t,sz,wt); if(w>max){ const s2=Math.max(sz*0.78,sz*max/w); sz=s2; if(_bsW(t,s2,wt)>max) fit=` textLength="${max.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`; } }
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${_BS_F}" font-size="${sz.toFixed(2)}" font-weight="${wt||400}" fill="${fill||'#0f1e3d'}"${anchor?` text-anchor="${anchor}"`:''}${fit}${extra||''}>${_bsE(t)}</text>`; }
 const _BS_J=['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'], _BS_J1=['L','M','M','J','V','S','D'], _BS_J3=['LUN','MAR','MER','JEU','VEN','SAM','DIM'];
 const _BS_MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function _bsNm(p){ return `${(p.nom||'').toUpperCase()} ${p.prenom||''}`.trim(); }
@@ -29213,7 +29229,8 @@ function _bsData(mon){
   const _bsChefFiche=cid=>{ const c=(S.chantiers||[]).find(x=>x.id===cid); if(c) return c.chef||'';
     if(cid==='STO'||cid.startsWith('STO_')) return S.stockage?.config?.chef||''; if(cid==='REC'||cid.startsWith('REC_')) return S.recycling?.config?.chef||''; if(cid==='AIRBUS') return S.airbus?.config?.chef||''; return ''; };
   const chantiers=Object.entries(CH).map(([cid,c])=>{ const fc=byId(_bsChefFiche(cid)); const t=Object.entries(c.chefs).sort((a,b)=>b[1]-a[1]); const chefs=fc?[fc]:t.length?t.filter(([,v])=>v>=t[0][1]*0.4).slice(0,2).map(([id])=>byId(id)).filter(Boolean):[];
-    return {cid,col:_chColor(cid),...(_bsChLbl(cid)),n:c.n.size,chefs}; }).sort((a,b)=>b.n-a.n);
+    const auto=chefs.map(_bsNm), ov=((S.briefChefs||{})[fmt(mon)]||{})[cid];
+    return {cid,col:_chColor(cid),...(_bsChLbl(cid)),n:c.n.size,chefs,auto,chefTxt:ov!=null&&String(ov).trim()?String(ov).split(/\s*[\/;+]\s*/).map(x=>x.trim()).filter(Boolean):auto,ov:ov!=null&&String(ov).trim()?String(ov):''}; }).sort((a,b)=>b.n-a.n);
   // Formations (externes + internes), regroupées par intitulé
   const F={};
   P.forEach(p=>days.forEach((ds,i)=>['AM','PM'].forEach(h=>{ const e=cell(p,ds,h); if(!e||(e.type!=='formation'&&e.type!=='formation_int')) return;
@@ -29300,9 +29317,10 @@ function _bsSvg(mon){
   g+=`<rect x="${M}" y="${y}" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,y+15,kb,10.5,800,'#fff','',' letter-spacing=".4"');
   g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — ${per}`,20,800); y+=34;
   // Infos de la réunion
-  if(D.msg){ const L=_bsWrap(D.msg,12,400,W-2*M-28).slice(0,4); const h=26+L.length*16;
+  if(D.msg){ let fs=12, L=_bsWrap(D.msg,fs,400,W-2*M-28); if(L.length>4){ fs=10.5; L=_bsWrap(D.msg,fs,400,W-2*M-28); } if(L.length>6){ fs=9.5; L=_bsWrap(D.msg,fs,400,W-2*M-28); }
+    const lh=fs+4, h=26+L.length*lh;
     g+=`<rect x="${M}" y="${y}" width="${W-2*M}" height="${h}" rx="8" fill="#fff8e1"/><rect x="${M}" y="${y}" width="4" height="${h}" rx="2" fill="#f5b400"/>`+_bsT(M+14,y+16,'📣 INFOS PRODUCTION',10,800,'#a87400','',' letter-spacing=".5"');
-    L.forEach((l,i)=>{ g+=_bsT(M+14,y+32+i*16,l,12,400,'#2b2f38'); }); y+=h+10; }
+    L.forEach((l,i)=>{ g+=_bsT(M+14,y+32+i*lh,l,fs,400,'#2b2f38'); }); y+=h+10; }
   // Hangar : schéma (disposition du lundi) + positions du lundi au dimanche (sans mouvements)
   const hp=_hgPlan(days[0],days), pw=290, ph=pw*(hp.bottom-hp.top+12)/592;
   hp.g=hp.g.replace(/\sfilter="url\(#hgSh\)"/g,'').replace(/id="hg/g,'id="bshg').replace(/url\(#hg/g,'url(#bshg');
@@ -29327,13 +29345,15 @@ function _bsSvg(mon){
   const CHs=D.chantiers.slice(0,12);
   if(!CHs.length){ g+=_bsT(M,y+12,'Aucun chantier planifié cette semaine',11,400,'#b8c4d6','',' font-style="italic"'); y+=22; }
   else { const cols=Math.min(CHs.length,6), rows=Math.ceil(CHs.length/cols), gap=7, cw=(W-2*M-gap*(cols-1))/cols, cs=rows>1?.9:1;
-    const nl=Math.max(1,...CHs.map(c=>c.chefs.length||1)), anySub=CHs.some(c=>c.s), chh=(8+13+(anySub?12:0)+nl*14+4)*cs;
+    // sous-titre : jusqu'à 2 lignes, sans « … »
+    const subL=c=>{ if(!c.s) return []; const L=_bsWrap(c.s,9.5*cs,500,cw-20); return L.length<=3?L:L.slice(0,2).concat([_bsFit(L.slice(2).join(' '),9.5*cs,500,cw-20)]); };   // jusqu'à 3 lignes, en entier
+    const nl=Math.max(1,...CHs.map(c=>c.chefTxt.length||1)), ns=Math.max(0,...CHs.map(c=>subL(c).length)), chh=(8+13+ns*11+(ns?2:0)+nl*14+4)*cs;
     CHs.forEach((c,k)=>{ const x=M+(k%cols)*(cw+gap), yy=y+Math.floor(k/cols)*(chh+gap);
       g+=`<rect x="${x}" y="${yy}" width="${cw}" height="${chh}" rx="8" fill="#fff" stroke="#dfe6ef"/><rect x="${x}" y="${yy}" width="5" height="${chh}" rx="2" fill="${c.col}"/>`;
       let ly=yy+17*cs; g+=_bsT(x+13,ly,_bsFit(c.t,12*cs,800,cw-20),12*cs,800); ly+=13*cs;
-      if(anySub){ if(c.s) g+=_bsT(x+13,ly-1,_bsFit(c.s,9.5*cs,500,cw-20),9.5*cs,500,'#5a6b85'); ly+=12*cs; }
-      if(c.chefs.length) c.chefs.forEach(ch=>{ g+=_bsT(x+13,ly+1,'👷',10*cs,400)+_bsT(x+30,ly+1,_bsFit(_bsNm(ch),10.5*cs,700,cw-38),10.5*cs,700); ly+=14*cs; });
-      else g+=_bsT(x+13,ly+1,"👷 chef d'équipe non renseigné",10*cs,500,'#8094ad'); });
+      if(ns){ subL(c).forEach((l,i)=>{ g+=_bsT(x+13,ly-1+i*11*cs,l,9.5*cs,500,'#5a6b85'); }); ly+=(ns*11+2)*cs; }
+      if(c.chefTxt.length) c.chefTxt.forEach(nm=>{ g+=_bsT(x+13,ly+1,'👷',10*cs,400)+_bsT(x+30,ly+1,_bsFit(nm,10.5*cs,700,cw-38),10.5*cs,700); ly+=14*cs; });
+      else g+=_bsT(x+13,ly+1,_bsFit("👷 chef d'équipe non renseigné",10*cs,500,cw-20),10*cs,500,'#8094ad'); });
     y+=rows*chh+(rows-1)*gap; }
   y+=12;
   // Les 4 blocs
@@ -29356,7 +29376,26 @@ function _bsRender(){
   const t=document.getElementById('bs-title'); if(t) t.textContent=`Semaine ${wkN(_bsMon)}`;
   const ta=document.getElementById('bs-msg'); if(ta&&document.activeElement!==ta) ta.value=(S.briefWeek||{})[fmt(_bsMon)]||'';
   const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon);
+  _bsChefRows();
 }
+// ── Chefs d'équipe du brief : un champ par chantier, prérempli avec le chef trouvé ; on peut écrire n'importe quel nom ──
+function _bsChefRows(force){
+  const box=document.getElementById('bs-chefs-l'); if(!box) return;
+  if(!force&&box.contains(document.activeElement)) return;   // pas pendant la saisie
+  const D=_bsData(_bsMon), CHs=D.chantiers.slice(0,12);
+  const dl=document.getElementById('bs-chef-dl'); if(dl&&!dl.childElementCount) dl.innerHTML=(S.personnel||[]).filter(p=>!p.archived&&p.actif!==false).map(_bsNm).sort((a,b)=>a.localeCompare(b,'fr')).map(n=>`<option value="${_bsE(n)}">`).join('');
+  const ovN=CHs.filter(c=>c.ov).length, sm=document.querySelector('#bs-chefs summary');
+  if(sm){ let b=sm.querySelector('.bs-ovn'); if(!b){ b=document.createElement('b'); b.className='bs-ovn'; sm.appendChild(b); } b.textContent=ovN?` · ${ovN} modifié${ovN>1?'s':''}`:''; }
+  box.innerHTML=CHs.length?CHs.map(c=>`<div class="bs-chr"><span class="bs-chd" style="background:${c.col}"></span><div class="bs-cht"><b>${_bsE(c.t)}</b>${c.s?`<small>${_bsE(c.s)}</small>`:''}</div>
+    <input type="text" list="bs-chef-dl" value="${_bsE(c.ov||c.auto.join(' / '))}" placeholder="${_bsE(c.auto.join(' / ')||"chef d'équipe non renseigné")}" data-cid="${_bsE(c.cid)}" oninput="_bsChefSet(this.dataset.cid,this.value)" title="Plusieurs noms : sépare-les par /">
+    <button type="button" class="btn btn-ghost btn-xs" ${c.ov?'':'disabled'} title="Revenir au chef d'équipe de l'appli" onclick="_bsChefSet('${_bsE(c.cid)}','',true)">↺</button></div>`).join('')+`<div class="bs-chn">Choisis dans la liste ou écris un nom. Plusieurs noms : sépare-les par « / ». Le changement ne vaut que pour le brief de cette semaine.</div>`:'<div class="bs-chn">Aucun chantier planifié cette semaine.</div>';
+}
+let _bsChefT=null;
+function _bsChefSet(cid,v,now){ if(!S.briefChefs) S.briefChefs={}; const k=fmt(_bsMon), W=S.briefChefs[k]=S.briefChefs[k]||{};
+  const auto=((_bsData(_bsMon).chantiers.find(c=>c.cid===cid)||{}).auto||[]).join(' / ');
+  v=String(v||'').trim(); if(!v||v===auto) delete W[cid]; else W[cid]=v; if(!Object.keys(W).length) delete S.briefChefs[k];
+  clearTimeout(_bsChefT); const go=()=>{ try{ save(); }catch(_){} const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon); if(now) _bsChefRows(true); else { const inp=document.querySelector(`#bs-chefs-l input[data-cid="${cid}"]`); if(inp&&inp.nextElementSibling) inp.nextElementSibling.disabled=!W[cid]; const sm=document.querySelector('#bs-chefs .bs-ovn'); const n=Object.keys((S.briefChefs||{})[k]||{}).length; if(sm) sm.textContent=n?` · ${n} modifié${n>1?'s':''}`:''; } };
+  if(now) go(); else _bsChefT=setTimeout(go,350); }
 function _bsMsgInput(v){ if(!S.briefWeek) S.briefWeek={}; const k=fmt(_bsMon); if((v||'').trim()) S.briefWeek[k]=v; else delete S.briefWeek[k];
   clearTimeout(_bsMsgT); _bsMsgT=setTimeout(()=>{ try{save();}catch(_){} _bsRender(); },350); }
 function _bsMsgPrev(){ const ks=Object.keys(S.briefWeek||{}).filter(k=>k<fmt(_bsMon)).sort(); if(!ks.length){ toast('Aucun message d\'une semaine précédente'); return; } const v=S.briefWeek[ks[ks.length-1]]; const ta=document.getElementById('bs-msg'); if(ta) ta.value=v; _bsMsgInput(v); }
@@ -29647,7 +29686,7 @@ function _mdParse(raw){
   if(ppl.length&&!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sera|seront|sont) (malade|malades|en conges?|en vacances|absent|absente|absents|en arret|en deplacement|a l ecole) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&A.a==='abs') return Object.assign(P,{kind:'act',A}); }
   { const C=_mdMlCmd(P,raw)||_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))){ const O=_mdOmParse(P); if(O) return Object.assign(P,{kind:'act',A:O}); }
-  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
+  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
   if(!/\?/.test(raw)&&!/^(qui|quand|combien|quel|quelle|quels|est ce|y a t il|c est quand|ou|depuis)( |$)/.test(T.join(' '))&&(/ (accident|s est (blesse|blessee|coupe|coupee|brule|brulee|tordu|tordue|cogne|cognee|pince|pincee|ecrase|ecrasee|pique|piquee|fait mal|entaille|entaillee)|est tombe|est tombee|il y a eu|on a eu) /.test(nn)||/^(accident|soin benin|petit accident) /.test(T.join(' '))||/^(ferme|fermer|clos|clore|cloture|cloturer|signale|signaler|classe|solde) /.test(T.join(' ')))){ P.raw=raw; const A=_mdSfParse(P,raw); if(A) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&(msn.length&&/ (sort|sortira|sortent|rentre|rentrera) /.test(nn)||/^(nouveau|nouvel|nouvelle|une nouvelle|un nouveau) /.test(T.join(' '))||ppl.length&&/ (a|ont) (repasse|renouvele|revalide|passe son|passe sa|passe ses|refait) /.test(nn))){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['slot_out','slot_set','pers_new','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sont|a ete|ont ete) (faite?s?|terminee?s?|finie?s?|reglee?s?|renouvelee?s?|revalidee?s?|repassee?s?) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['todo_done','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
@@ -30519,6 +30558,7 @@ function _mdaRepl(changes){ // ce qui sera écrasé
 const _MDA_BUILD={
   note(P,text,how,A,nn,tm){ if(!A.text||A.text.length<2) return _mdaAsk(text,how,'Qu\'est-ce que je note ?','Qu\'est-ce que je note ?');
     const t=A.text.charAt(0).toUpperCase()+A.text.slice(1), due=tm.day?fmt(tm.day.d):(tm.range?fmt(tm.range.from):'');
+    { const k=_mdNorm(t).trim(), dup=_ntAll().find(x=>!x.done&&_mdNorm(String(x.t||'')).trim()===k&&(x.due||'')===due); if(dup) return {err:`Cette note est déjà sur ton pense-bête : « ${_bfEsc(dup.t)} »${due?` (rappel le ${disp(due)})`:''}. Je ne la rajoute pas une deuxième fois.`}; }
     const fut=due&&due>fmt(new Date());
     return {changes:[],note:{t,due},say:`Je note sur ton pense-bête : « ${t} »${due?`, avec un rappel ${_mdqDayLbl(parseLocal(due))==="aujourd'hui"?"aujourd'hui":'le '+_mdDayTxt(parseLocal(due))}`:''}.${fut?` Elle s'affichera sur le pense-bête ce jour-là ; d'ici là, elle est dans « Voir les rappels à venir ».`:''}`}; },
   vm(P,text,how,A,nn,tm){ const E=_mdaPeople(P,text,how); if(!E) return null; if(E.length>1) return {err:'Une visite médicale à la fois, s\'il te plaît : dis-la pour une seule personne.'};
@@ -30911,7 +30951,7 @@ Object.assign(_MDA_LBL,{ch_new:'créer un chantier',ch_upd:'modifier un chantier
   conge_ok:'valider des congés',conge_ko:'refuser des congés',cl_add:'ajouter à la check-list',cl_done:'cocher la check-list',cl_del:'retirer de la check-list',
   nt_done:'cocher une note',nt_del:'supprimer une note',form_done:'formation faite',aut_add:'ajouter une autorisation',aut_del:'supprimer une autorisation',
   sf_start:'départ des compteurs sécurité',sf_act_add:'ajouter une action sécurité',sf_act_done:'action sécurité faite',
-  hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
+  bs_chef:'chef d\'équipe du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
   sto_new:'entrer un avion en stockage',sto_out:'départ d\'un avion',sto_rec:'stockage vers recyclage',rec_new:'entrer un avion au recyclage',ab_new:'ajouter un MSN Airbus',gas_pull:'récupérer depuis le Drive'});
 Object.assign(_MDQ_LBL,{pushback:'qui a le pushback',stock:'avions en stockage, recyclage, Airbus',crs:'qui peut signer le CRS',cl_today:'check-list du jour',conge_req:'demandes de congé'});
 // ── Outils ──
@@ -30960,6 +31000,7 @@ function _mdV2Parse(P,raw){
   // Drive / jours fériés / semaine
   if(has(/ (recupere|recuperer|rapatrie|telecharge|recharge|restaure|reprends) /)&&has(/ drive /)) return {a:'gas_pull'};
   if(has(/ (jour ferie|jours feries|ferie) /)) return {a:del?'hol_del':'hol_add'};
+  if(has(/ brief /)&&has(/ (chef|chefs|chef d equipe|responsable|back up|backup|remplacant|remplace) /)) return {a:'bs_chef'};
   if(has(/ (copie|copier|recopie|recopier|duplique|dupliquer|reprends|reporte|reporter) /)&&has(/ semaine /)&&!has(/ (to ?do|tache) /)) return {a:'week_copy'};
   // Sécurité : compteurs, actions correctives
   if(has(/ compteurs? /)&&has(/ (depart|demarre|demarrer|debut|a zero|a 0|remise a zero|remise a 0|reinitialise|reinitialiser|reset|redemarre|repart) /)) return {a:'sf_start'};
@@ -30969,6 +31010,7 @@ function _mdV2Parse(P,raw){
   // Check-list
   if(has(/ check ?list | checklist /)){ if(del) return {a:'cl_del'}; if(has(/ (coche|cocher|fait|faite|valide|valider|termine|terminee|ok) /)&&!has(/ (ajoute|ajouter|rajoute|cree|mets|nouvelle|nouveau) /)) return {a:'cl_done'}; if(has(/ (ajoute|ajouter|rajoute|cree|creer|mets|nouvelle|nouveau|note|programme|prevois) /)) return {a:'cl_add'}; }
   // Notes du pense-bête
+  if(del&&has(/ (pense bete|pense betes|mon pense|ma note|mes notes|les notes|cette note|ces notes) /)&&!has(/ (rajoute|ajoute|note dans|mets moi|marque dans|ecris) /)) return {a:'nt_del'};
   if(has(/ (la note|le post it|le postit|la note du pense bete|post it) /)&&!has(/ (note dans|note sur|note que|note de |mets moi une note|ajoute une note|nouvelle note) /)){ if(del) return {a:'nt_del'}; if(has(/ (faite|fait|cochee|coche|cocher|terminee|traitee|ok|reglee|validee|valide) /)) return {a:'nt_done'}; }
   // Congés
   if(has(/ (conge|conges|demande de conge|demandes de conge|demandes de conges|demande|demandes) /)&&has(/ (valide|valider|valides|accepte|accepter|ok pour|refuse|refuser|rejette|rejeter|decline) /)&&!has(/ (tache|to ?do) /)) return {a:has(/ (refuse|refuser|rejette|rejeter|decline) /)?'conge_ko':'conge_ok'};
@@ -31118,8 +31160,12 @@ Object.assign(_MDA_BUILD,{
   // ─── Pense-bête ───
   nt_done(P,t,h,A,nn,tm){ return _MDA_BUILD._nt(P,t,h,A,nn,tm,true); },
   nt_del(P,t,h,A,nn,tm){ return _MDA_BUILD._nt(P,t,h,A,nn,tm,false); },
-  _nt(P,text,how,A,nn,tm,done){ const q=String(P.raw||text).replace(/\b(la note|le post-?it|pense-?b[eê]te|note|supprime|supprimer|efface|effacer|enl[eè]ve|retire|coche|cocher|faite?|termin[ée]e|trait[ée]e|est|du|de|sur|mon|ma)\b/ig,' ');
+  _nt(P,text,how,A,nn,tm,done){ const q=String(P.raw||text).replace(/\b(la note|les notes|mes notes|le post-?it|pense-?b[eê]tes?|notes?|supprimes?|supprimer|efface|effacer|enl[eè]ve|retire|coche|cocher|faite?|termin[ée]e|trait[ée]e|est|du|de|sur|mon|ma|mes|dans|o[uù]|j'?avais|avais|j'?ai|ai|[ée]crit|not[ée]|marqu[ée]|mis|demain|aujourd'?hui|[àa] \d{1,2} ?h ?\d{0,2}|\d{1,2} ?h ?\d{0,2})\b/ig,' ');
     const L=_ntAll().filter(n=>!done||!n.done); const n=_v2Best(L,q,x=>x.t); if(!n) return {err:'Je ne trouve pas cette note sur le pense-bête.'};
+    // doublons : la même note écrite plusieurs fois est traitée en une fois
+    const key=x=>_mdNorm(String(x.t||'')).trim(), same=L.filter(x=>x!==n&&key(x)===key(n));
+    if(same.length){ const all=[n].concat(same), objs=all.map(x=>({coll:'notes',id:x.id,before:_mdaCp(x),after:done?Object.assign(_mdaCp(x),{done:1,doneDs:fmt(new Date()),doneBy:_ntMe().login}):null}));
+      return {changes:[],objs,viewObj:{l:'Voir le pense-bête',fn:()=>{ goTab('dashboard'); setTimeout(()=>_mdFlash(document.getElementById('notesWidget')),150); }},lines:[`Note : « ${_V2_E(String(n.t).slice(0,90))} » <span class="bv-mut">· écrite ${all.length} fois</span>`],say:done?`Je coche les ${all.length} notes « ${String(n.t).slice(0,60)} ».`:`Je supprime les ${all.length} notes « ${String(n.t).slice(0,60)} » : c'était la même note écrite ${all.length} fois.`}; }
     const after=done?Object.assign(_mdaCp(n),{done:1,doneDs:fmt(new Date()),doneBy:_ntMe().login}):null;
     return {changes:[],objs:[{coll:'notes',id:n.id,before:_mdaCp(n),after}],viewObj:{l:'Voir le pense-bête',fn:()=>{ goTab('dashboard'); setTimeout(()=>_mdFlash(document.getElementById('notesWidget')),150); }},lines:[`Note : « ${_V2_E(String(n.t).slice(0,90))} »`],say:done?`Je coche la note « ${String(n.t).slice(0,50)} ».`:`Je supprime la note « ${String(n.t).slice(0,50)} ».`}; },
   // ─── Formations / autorisations ───
@@ -31166,6 +31212,19 @@ Object.assign(_MDA_BUILD,{
     const after=_mdaCp(x.e); after.actions=after.actions.map(a=>a.id===x.a.id?Object.assign({},a,{done:true,doneDate:fmt(new Date())}):a);
     return {changes:[],objs:[{coll:'safety',id:x.e.id,before:_mdaCp(x.e),after}],view:'sf',sfId:x.e.id,lines:[`Action : <b>${_V2_E(x.a.txt)}</b>${x.a.resp?' · '+_V2_E(x.a.resp):''}`,`Événement du ${disp(x.e.date)} · ${_V2_E(_sfName(x.e))}`],say:`Je note l'action « ${x.a.txt} » comme faite.`}; },
   // ─── Jours fériés, semaine ───
+  bs_chef(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), D=_bsData(mon), L=D.chantiers.slice(0,12);
+    if(!L.length) return {err:`Aucun chantier planifié la semaine ${wkN(mon)}.`};
+    const ms=(P.msn&&P.msn[0]&&String(P.msn[0].msn||P.msn[0]))||(nn.match(/ (\d{3,5}) /)||[])[1];
+    let c=ms?L.find(x=>String(x.s||'').includes('MSN '+ms)):null;
+    if(!c){ const sc=L.map(x=>({x,n:_v2Toks(x.t+' '+(x.s||'')).filter(t=>t.length>2&&nn.includes(' '+t+' ')).length})).sort((a,b)=>b.n-a.n); if(sc[0]&&sc[0].n&&!(sc[1]&&sc[1].n===sc[0].n)) c=sc[0].x; }
+    if(!c) return {err:`Sur quel chantier ? Dis-moi le MSN ou le client (${L.slice(0,4).map(x=>x.t).join(', ')}…).`};
+    const reset=/ (remets|remettre|reprends|par defaut|d origine|automatique) /.test(nn)&&!(P.ppl&&P.ppl.length);
+    const E=reset?[]:(P.ppl||[]).map(h=>byId(h.ids[0])).filter(Boolean); if(!reset&&!E.length) return {err:'Quel nom je mets comme chef d\'équipe sur le brief ?'};
+    const k=fmt(mon), val=E.map(_bsNm).join(' / ');
+    return {changes:[],mut:()=>{ if(!S.briefChefs) S.briefChefs={}; const W=S.briefChefs[k]=S.briefChefs[k]||{}; if(reset||val===c.auto.join(' / ')) delete W[c.cid]; else W[c.cid]=val; if(!Object.keys(W).length) delete S.briefChefs[k]; },
+      viewObj:{l:'Voir le brief',fn:()=>{ openBriefWeek(k); setTimeout(()=>{ const d=document.getElementById('bs-chefs'); if(d) d.open=true; },100); }},
+      lines:[`🗓 Brief semaine ${wkN(mon)} · ${_V2_E(c.t)}${c.s?' <span class="bv-mut">'+_V2_E(c.s)+'</span>':''}`,`👷 ${reset?'Chef de l\'appli : '+_V2_E(c.auto.join(' / ')||'non renseigné'):_V2_E(val)}`,'<span class="bv-mut">Seulement sur le brief : rien ne change dans l\'appli.</span>'],
+      say:reset?`Je remets le chef d'équipe de l'appli sur ${c.t} dans le brief.`:`Sur le brief de la semaine ${wkN(mon)}, je mets ${E.map(_mdPName).join(' et ')} comme chef d'équipe de ${c.t}.`}; },
   hol_add(P,text,how,A,nn,tm){ const d=tm.day?fmt(tm.day.d):null; if(!d) return {err:'Quelle date pour le jour férié ?'}; if((S.holidays||[]).some(h=>h.date===d)) return {empty:`Le ${disp(d)} est déjà un jour férié.`,changes:[]};
     const nm=(String(P.raw||text).match(/(?:pour|:|nommé|appelé)\s+(?:la |le |l')?([^,.]+)$/i)||[])[1]||'Jour férié';
     return {changes:[],mut:()=>{ if(!S.holidays) S.holidays=[]; S.holidays.push({date:d,name:_sfCap(nm.trim())}); S.holidays.sort((a,b)=>a.date.localeCompare(b.date)); },viewObj:{l:'Voir le planning',fn:()=>{ S.weekStart=getMon(parseLocal(d)); goTab('weekly'); }},lines:[`${_V2_E(_mdDayTxt(parseLocal(d)))} : ${_V2_E(_sfCap(nm.trim()))}`,'Ce jour ne sera plus compté comme travaillé.'],say:`J'ajoute un jour férié le ${_mdDayTxt(parseLocal(d))}.`}; },
@@ -31524,9 +31583,9 @@ function _mdBenchCases(){
     ...(()=>{ const act=x=>p=>p.kind==='act'&&p.A.a===x, cmd=x=>p=>p.kind==='cmd'&&p.cmd===x, q=x=>p=>p.kind==='q'&&p.q.i===x; const ch=(S.chantiers||[]).find(x=>x.msn&&x.statut==='encours'); const M=ch?ch.msn:'2341'; return [
       ['crée un nouveau chantier MSN 9412 ATR 72 pour Air France du 4 au 18 janvier',act('ch_new')],[`mets ${a.nom} chef d'équipe sur le ${M}`,act('ch_upd')],[`le ${M} finit le 20 décembre`,act('ch_upd')],['le 1505 en recyclage finit le 15 janvier',act('ch_upd')],['change les dates du 1505 au recyclage : du 1er au 29 décembre',act('ch_upd')],[`clôture le chantier ${M}`,act('ch_close')],[`supprime le chantier ${M}`,act('ch_del')],
       [`archive ${c.nom}, démission`,act('pers_arch')],[`passe ${b.nom} hors production`,act('pers_hp')],[`le numéro de ${b.nom} c'est 06 12 34 56 78`,act('pers_upd')],[`valide les congés de ${a.nom}`,act('conge_ok')],[`refuse la demande de congé de ${b.nom}`,act('conge_ko')],
-      ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],
+      ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],["supprime mon pense-bête où j'avais écrit rendez-vous médical demain à 18h00",act('nt_del')],['rajoute dans mon pense-bête appeler Larbi',act('note')],
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
-      ['ajoute un jour férié le 26 décembre',act('hol_add')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
+      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
       [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
