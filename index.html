@@ -2698,6 +2698,59 @@ body.th-bento .eff-body{border-radius:22px;background:rgba(18,25,42,.92);margin-
 .eff-n{font-size:10.5px;color:var(--t4);margin-top:5px;line-height:1.4}
 body:not(.th-bento) .eff-c{border-radius:6px}
 body.th-bento .eff-bar{display:none}
+
+/* ═══ 📒 Carnet de suivi ═══ */
+.pb-cn{margin-left:auto;font:inherit;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.06);color:var(--t2);cursor:pointer;white-space:nowrap}
+.pb-cn:hover{background:rgba(255,255,255,.16);color:var(--t1)}.pb-tg+.pb-cn{margin-left:6px}
+body:not(.th-bento) .pb-cn{border-radius:5px}
+.cn-modal{max-width:1180px;width:96vw}
+.cn-mut{color:var(--t3);font-size:12px}
+.cn-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cn-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;flex-shrink:0}
+body:not(.th-bento) .cn-av{border-radius:10px}
+.cn-who{flex:1;min-width:200px}.cn-ttl{font-size:17px;font-weight:900;color:var(--t1)}
+.cn-yrs{display:flex;gap:4px}
+.cn-pill{font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04);color:var(--t2);cursor:pointer;white-space:nowrap}
+.cn-pill.on{background:var(--cyan);color:#03121a;border-color:var(--cyan)}
+body.th-bento .cn-pill.on{background:#e8ecff;color:#0a0e19;border-color:#e8ecff}
+body:not(.th-bento) .cn-pill{border-radius:6px}
+.cn-add{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:14px;border:1px dashed var(--glass-border);background:rgba(255,255,255,.03);margin-bottom:12px}
+.cn-add.edit{border-color:#ffb340;border-style:solid}
+.cn-tone{width:36px;height:36px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;font-size:16px;cursor:pointer}
+.cn-tone.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.cn-add .cn-date{width:150px!important;flex:0 0 150px!important;min-width:0}.cn-add select{width:auto!important;flex:0 0 auto!important}.cn-add .cn-in{width:auto!important}
+.cn-date{height:36px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg1);color:var(--t1);font:inherit;font-size:12.5px;padding:0 8px}
+.cn-in{flex:1;min-width:220px;height:36px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg1);color:var(--t1);font:inherit;font-size:13.5px;padding:0 12px}
+.cn-in:focus{outline:none;border-color:var(--cyan)}
+.cn-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.cn-grid{grid-template-columns:1fr}}
+.cn-fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cn-mon{font-size:11px;font-weight:900;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin:14px 0 4px}
+.cn-ev{display:grid;grid-template-columns:46px 24px minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.cn-d{font-size:11.5px;color:var(--t3);font-family:'JetBrains Mono',monospace;padding-top:3px}
+.cn-ic{--c:#9aa7b8;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.cn-tx{font-size:13px;color:var(--t2);line-height:1.45}.cn-ev.man .cn-tx{color:var(--t1)}.cn-tx b{color:var(--t1)}
+.cn-tg{--c:#9aa7b8;display:inline-block;font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.cn-act{display:flex;gap:2px;opacity:.35}.cn-ev:hover .cn-act{opacity:1}
+.cn-act button{border:0;background:transparent;cursor:pointer;font-size:13px;padding:2px 4px}
+@media(hover:none){.cn-act{opacity:.8}}
+.cn-empty{padding:18px 4px;color:var(--t3);font-size:13px}
+.cn-box{background:rgba(255,255,255,.035);border:1px solid var(--glass-border);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.cn-h{font-size:10.5px;font-weight:900;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.cn-cnt{display:flex;gap:6px}.cn-cnt div{--c:#9aa7b8;flex:1;text-align:center;padding:7px 4px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,transparent);font-size:10.5px;color:var(--t3)}.cn-cnt b{display:block;font-size:21px;color:var(--c)}
+.cn-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cn-k div{text-align:center;font-size:10.5px;color:var(--t3)}.cn-k b{display:block;font-size:18px;color:var(--t1)}
+.cn-bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.cn-bar span{color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-bar span i{font-style:normal;color:var(--t4);font-size:10.5px}
+.cn-bar em{display:block;height:8px;border-radius:8px}.cn-bar b{font-size:11px;color:var(--t3);font-weight:700}
+.cn-foot{margin-top:10px;font-size:11px}
+body.th-bento .cn-add,body.th-bento .cn-box{border-radius:20px}
+body:not(.th-bento) .cn-box,body:not(.th-bento) .cn-add{border-radius:8px}
+.cn-entbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.cn-paper{background:#fff;border-radius:10px;padding:18px 20px;max-height:52vh;overflow:auto}
+.cn-conc{margin-top:12px}.cn-conc .ml-row{margin:8px 0}
+.cn-rem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;margin-bottom:12px;border-radius:14px;border:1px solid rgba(255,208,96,.35);background:rgba(255,208,96,.08);font-size:13px;color:var(--t2)}
+.cn-rem span{flex:1;min-width:200px}.cn-rem b{color:var(--t1)}
+body.th-bento .cn-rem{border-radius:20px}
 /* ═══ Brief de la semaine : chefs d'équipe modifiables ═══ */
 .bs-chefs{margin:8px 0 10px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-1);padding:0 12px}
 .bs-chefs summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:800;color:var(--t1)}.bs-chefs summary small{font-weight:500;color:var(--t3)}.bs-chefs .bs-ovn{color:#ffb340}
@@ -2970,6 +3023,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
     </div>
   </div>
   <div class="stats" id="statsGrid"></div>
+  <div id="cnRemindWrap"></div>
   <div id="notesWidget"></div>
   <div id="docWidget"></div>
   <div id="ratioWidget"></div>
@@ -4243,6 +4297,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ff9a3c">👷 Brief de la semaine : intérimaires hors production retirés</strong> — un intérimaire que tu as passé <b>hors production</b> à la main n'apparaît plus dans les arrivées / départs du brief, ni dans les réponses de Mardam (« quels intérimaires finissent ce mois-ci ? »). Ceux passés hors production tout seuls en fin de contrat restent suivis, puisqu'ils reviennent tout seuls s'ils sont prolongés.<br>
+        • <strong style="color:#7fd4ff">📒 Carnet de suivi des personnes</strong> — bouton 📒 sur chaque carte de Personnel (et dans la fiche) : les faits marquants de l'année (👍 positif, ⚠️ à améliorer, ℹ️ neutre, avec un thème), écrits ou dictés, et l'historique automatique (formations et autorisations obtenues, périodes de formation et de déplacement, registre sécurité, jours par chantier, présence). « 📋 Préparer l'entretien » : synthèse de l'année, résumé par l'IA en option (noms masqués), conclusions, promotion, objectifs, et PDF. Rappel discret sur le tableau de bord en début de mois. À la voix : « note pour Durand : très bon dépannage sur le 1924 », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Réservé à l'administrateur.<br>
         • <strong style="color:#ffd060">🗓 Brief de la semaine : chantiers au choix, chefs d'équipe modifiables, textes en entier</strong> — « ✈️ Chantiers et chefs d'équipe sur le brief » : décoche un chantier pour le retirer du brief de la semaine (à la voix : « enlève Airbus du brief », « remets le 33973 sur le brief »). Le détail des cartes ne répète plus le client, l'avion et le MSN. Le même encadré permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
         • <strong style="color:#7fd4ff">👥 Effectif actif expliqué</strong> — dans Personnel, « ▾ détail » (Bento, sur la case Effectif actif) ou la barre « Effectif actif » (Cockpit) déroule un bandeau : par contrat (embauchés CDI / CDD / alternance, intérimaires, prestataires), qui est en production ou absent aujourd'hui, qui compte dans la capacité Part 145, ce qui n'est pas compté (intérimaires hors production, archivés), et les catégories (clic = filtre). À la voix : « montre-moi le détail de l'effectif ».<br>
         • <strong style="color:#c084fc">⏱ Onglet Intérimaires</strong> — le tableau des intérimaires en production (prolongations, rappel, Excel, PDF récap RH) et la liste hors production ont leur propre onglet, à côté de Certifying Staff : plus besoin de descendre tout en bas de Personnel. Une pastille rouge sur l'onglet donne le nombre d'intérimaires à prolonger. À la voix : « ouvre le tableau des intérimaires ».<br>
@@ -4341,6 +4397,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Ratio charge/capacité</strong> — aperçu de la semaine en cours<br>
         • <strong style="color:#ffd060">Chantiers en cours</strong> — statut rapide<br>
         • <strong style="color:#ffd060">🎨 Fond d'écran</strong> — bouton en haut de l'app pour choisir l'ambiance (couleurs, nébuleuse, blueprint, réacteur, turbine, ATR, 737… ou aucun)
+        • <strong style="color:#ffd060">🗓 Brief de la semaine</strong> — page A4 pour le personnel après la réunion de production (PDF ou image). L'encadré « ✈️ Chantiers et chefs d'équipe sur le brief » permet de <b>décocher un chantier</b> pour le retirer et de <b>changer le chef d'équipe affiché</b> (un back-up, un remplaçant), seulement pour cette semaine ; ↺ remet celui de l'appli. Les textes sont toujours écrits en entier, sans « … ».<br>
+        • <strong style="color:#ffd060">📒 Rappel du carnet de suivi</strong> — du 1er au 10 du mois, un bandeau discret compte les personnes sans fait marquant noté depuis 3 mois ; « Voir » les liste (les plus anciennes en premier), « Plus tard » le masque jusqu'au mois suivant.<br>
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,210,255,0.05);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Se met à jour automatiquement à chaque ouverture.</div>
       </div>
     </div>
@@ -4449,7 +4507,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <strong style="color:#ff9a3c">Ajouter un avion :</strong> bouton + Avion → type, MSN, client, dates début/fin<br>
         • <strong style="color:#ffd060">Mode Nombre fixe</strong> — nb de techs requis par semaine directement<br>
-        • <strong style="color:#ffd060">Mode Calcul auto</strong> — nb pièces total + dates → distribution hebdo automatique<br><br>
+        • <strong style="color:#ffd060">Mode Calcul auto</strong> — nb pièces total + dates → distribution hebdo automatique<br>
+        • <strong style="color:#ffd060">Dates du chantier</strong> — « Début du chantier » et « Fin prévue » sont toujours dans la fiche, quel que soit le mode, et restent enregistrées. À la voix : « le 1505 finit le 15 janvier »<br><br>
         <strong style="color:#ff9a3c">Suivi d'avancement :</strong><br>
         • <strong style="color:#ffd060">Pcs théoriques</strong> — techs du jour × pcs/j/tech (auto)<br>
         • <strong style="color:#ffd060">Pcs réelles</strong> — saisie manuelle instantanée<br>
@@ -4469,13 +4528,20 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Niveau</strong> — pour Technicien et Intérimaire, un menu (Meca Niveau 1/2/3, Tech Niveau 1/2/3/4) à côté du téléphone ; affiché sur la fiche profil<br>
         • <strong style="color:#ffd060">Actif/Inactif</strong> — les inactifs n'apparaissent pas dans les plannings<br>
         • <strong style="color:#ffd060">Trigramme</strong> — identifiant court dans les plannings (ex: DCA)<br>
-        • <strong style="color:#ffd060">Import Excel</strong> — importer une liste depuis un .xlsx
+        • <strong style="color:#ffd060">Import Excel</strong> — importer une liste depuis un .xlsx<br>
+        • <strong style="color:#ffd060">🪪 Cartes « badge »</strong> — bandeau de couleur vive selon la catégorie, statut du jour (en prod, congé, maladie…), habilitations, et 3 compteurs : formations à jour, alertes (expirées ou bientôt), fin de contrat en J-x. Le bouton <b>📒</b> ouvre le carnet de suivi de la personne<br>
+        • <strong style="color:#ffd060">👥 Effectif actif détaillé</strong> — « ▾ détail » (Bento, sur la case Effectif actif) ou la barre « Effectif actif » (Cockpit) déroule un bandeau : par contrat, en production / absents aujourd'hui, qui compte dans la capacité Part 145, ce qui n'est pas compté, et les catégories (clic = filtre)
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,160,255,0.06);border-left:3px solid #00a0ff;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">🎯 <strong>Activité principale des intérimaires</strong> — à la sélection de la catégorie Intérimaire, choisis son rattachement : <strong>🔧 Chantier</strong>, <strong>🅿️ Stockage</strong>, <strong>♻️ Recyclage</strong>, <strong>✈️ Part 21</strong>, <strong>🔍 IQ</strong> ou <strong>🔩 Sheet Metal</strong>. Ce rattachement pilote les calculs :<br>
         &nbsp;&nbsp;— <strong>Recyclage / Part 21 / IQ</strong> : hors Part 145 → l'intérimaire <strong>sort</strong> du ratio et de la capacité chantiers, et <strong>alimente</strong> la dispo correspondante (Recyclage, ou DISPO&nbsp;P21 / DISPO&nbsp;IQ de la table Capacité Part 21).<br>
         &nbsp;&nbsp;— <strong>Chantier / Stockage / Sheet Metal</strong> : production Part 145 → l'intérimaire <strong>reste</strong> compté dans le ratio et la capacité chantiers.</div>
         <div style="margin-top:8px;padding:8px 12px;background:rgba(109,143,176,0.08);border-left:3px solid #6d8fb0;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">🏷️ <strong>Marqueurs d'appartenance dans les plannings</strong> — un pictogramme après le nom rappelle le rattachement stable d'une personne, dans le Master, le Hebdo, les Gantt <strong>et les exports PDF/Excel</strong> : <strong>✈️ Part 21</strong> · <strong>🔍 IQ</strong> · <strong>♻️ Recyclage</strong> · <strong>🅿️ Stockage</strong> · <strong>🔩 Sheet Metal</strong>. Il s'applique aux CDI de ces catégories et aux intérimaires selon leur activité. Les CDI des autres catégories (chef, expert, responsable…) sont déjà distingués par leur <strong>couleur</strong> et n'ont pas de marqueur.</div>
-        <div style="margin-top:10px;padding:8px 12px;background:rgba(0,210,255,0.06);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">👷 <strong>Suivi des intérimaires en production</strong> (tableau en bas de l'onglet Personnel) — colonnes Nom, Agence, Niveau, Début, Taux, Fin de contrat, Statut. <strong>Barre de recherche</strong>, <strong>filtre « 🟡 En attente »</strong> (uniquement les demandes de prolongation non validées) et <strong>tri</strong> (Nom A→Z ou Statut urgent d'abord). Seuil de rappel paramétrable, exports <strong>Excel</strong> et <strong>PDF récap RH</strong> (ce dernier ne liste que les demandes en attente, sans le taux, avec logo MARDAM).</div>
+        <div style="margin-top:10px;padding:8px 12px;background:rgba(0,210,255,0.06);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">👷 <strong>Suivi des intérimaires en production</strong> (sous-onglet <b>⏱ Intérimaires</b>, à côté de Certifying Staff ; une pastille rouge donne le nombre d'intérimaires à prolonger ; la liste hors production y est aussi) — colonnes Nom, Agence, Niveau, Début, Taux, Fin de contrat, Statut. <strong>Barre de recherche</strong>, <strong>filtre « 🟡 En attente »</strong> (uniquement les demandes de prolongation non validées) et <strong>tri</strong> (Nom A→Z ou Statut urgent d'abord). Seuil de rappel paramétrable, exports <strong>Excel</strong> et <strong>PDF récap RH</strong> (ce dernier ne liste que les demandes en attente, sans le taux, avec logo MARDAM).</div>
         <div style="margin-top:8px;padding:8px 12px;background:rgba(255,208,96,0.06);border-left:3px solid #ffd060;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">📝 <strong>Prolongations de contrat</strong> — bouton « + Prolong. » : saisis une nouvelle date de début et de fin (+ motif). La fin de contrat ne change qu'une fois la demande <strong>validée</strong> (bouton ✓ Valider sur la ligne ou dans la fenêtre). Plusieurs périodes <strong>s'enchaînent</strong> (la suivante part de la fin de la précédente, interruption/congé calculé automatiquement). Chaque ligne d'historique est <strong>modifiable (✎)</strong> ou <strong>supprimable (✕)</strong> en cas d'erreur ou de changement de dernière minute.</div>
+        <div style="margin-top:8px;padding:8px 12px;background:rgba(0,210,255,0.05);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">📒 <strong>Carnet de suivi (entretiens annuels)</strong> — bouton 📒 sur la carte ou « 📒 Carnet de suivi » dans la fiche. <b>Réservé à l'administrateur.</b><br>
+        &nbsp;&nbsp;— <strong>Faits marquants</strong> : 👍 positif, ⚠️ à améliorer ou ℹ️ neutre, un thème (Technique, Qualité, Sécurité, Comportement, Polyvalence, Initiative, Transmission, Ponctualité), la date et le texte, écrit ou dicté au 🎙. Le type et le thème sont devinés d'après le texte, tu peux les corriger. ✏️ modifie, 🗑 supprime.<br>
+        &nbsp;&nbsp;— <strong>Historique automatique</strong> (rien à saisir) : formations et autorisations obtenues, périodes de formation et de déplacement, événements du registre sécurité, jours par chantier et présence de l'année (jours travaillés, congés, autres absences).<br>
+        &nbsp;&nbsp;— <strong>📋 Préparer l'entretien</strong> : synthèse de l'année (points forts, axes d'amélioration, montée en compétences, chantiers), <b>🤖 résumé IA</b> en option (les noms sont masqués avant l'envoi, à relire), ta conclusion, la décision promotion / augmentation (oui, non, à revoir) et les objectifs de l'année suivante, puis <b>PDF</b>.<br>
+        &nbsp;&nbsp;— Écris des faits, comme si la personne pouvait les lire (elle peut en demander l'accès) ; pas de détail de santé ni de vie privée. Les nouveaux types Certifying Staff n'ont pas de date d'obtention : ils n'apparaissent pas dans l'historique automatique.</div>
         <div style="margin-top:8px;padding:8px 12px;background:rgba(0,210,255,0.05);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Commence toujours par créer ton équipe ici avant d'utiliser les plannings.</div>
       </div>
     </div>
@@ -4588,7 +4654,9 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Clic sur un besoin (ⓘ détail)</strong> — ouvre le détail de la semaine : chaque chantier, la ligne Stockage, la ligne Part 21, <strong>une ligne par avion en recyclage</strong> (en cours / à venir), et la <strong style="color:#a7c1de">ligne 🔩 Structure avec la liste des personnes affectées</strong> (nom + trigramme)<br>
         • <strong style="color:#ffd060">ÉCART</strong> — vert = suffisant, rouge = manque d'effectif<br>
         • <strong style="color:#ffd060">Gantt + sélecteur d'année</strong> — tous les chantiers visualisés sur l'année choisie (jusqu'à 2060)<br>
-        • <strong style="color:#ffd060">Colonne 📍 rouge</strong> — repère la semaine en cours
+        • <strong style="color:#ffd060">Colonne 📍 rouge</strong> — repère la semaine en cours<br>
+        • <strong style="color:#ffd060">⚖️ Charge / Capacité</strong> — case <b>Prestataires</b> (au clic : noms et société ; ils ne comptent pas dans la capacité) et case <b>Cette semaine</b> (écart de la semaine en cours ; au clic : dispo réelle, absents, besoin par activité, bouton vers les disponibles). « Semaines OK / en manque » portent sur l'année affichée<br>
+        • <strong style="color:#ffd060">Colonne Presta.</strong> — dans « Semaine par semaine », entre Dispo et Besoin : prestataires présents en équivalent temps plein (absences retirées). Au clic : noms, société et jours. Ils ne comptent pas dans l'écart
         <div style="margin-top:10px;padding:8px 12px;background:rgba(255,208,96,0.06);border-left:3px solid #ffd060;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">✏️ <strong>Tableau d'ajustement des besoins</strong> (en bas) — désormais sur toute l'année (janvier → décembre, scrollable) avec son propre sélecteur d'année (jusqu'à 2060, indépendant du Gantt). Modifie le besoin d'un chantier semaine par semaine sans toucher au besoin théorique. Les <strong style="color:#ff9a3c">avions en recyclage</strong> en cours / à venir y figurent aussi, dans une section <strong style="color:#ff9a3c">♻️ RECYCLAGE</strong> : chaque avion (Type — MSN) est une ligne éditable comme un chantier, avec son besoin théorique par défaut (techniciens recyclage affectés → nombre fixe → calcul par pièces). Le tableau intègre également une ligne <strong style="color:#82b1ff">🅿️ Stockage</strong> (MH ÷ 35), une ligne <strong style="color:#00a0ff">✈️ Airbus Part 21</strong> (techniciens P21 uniquement — l'IQ est un improductif, hors besoin productif) et une ligne <strong style="color:#a7c1de">🔩 Structure</strong> (Sheet Metal Workers affectés à l'activité Structure), éditables sur toutes les semaines. Toute valeur saisie prime sur le calcul automatique dans le besoin total de la semaine. <strong>Tu pilotes ainsi 100 % des activités depuis ce seul tableau.</strong></div>
         <div style="margin-top:8px;padding:8px 12px;background:rgba(52,199,89,0.05);border-left:3px solid #34c759;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">✅ Les semaines en rouge permettent d'anticiper les renforts avant qu'elles arrivent. Détail du calcul → section 🧮 Méthodes de calcul.</div>
       </div>
@@ -4710,6 +4778,9 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Exports et outils</strong> — « exporte le planning de la semaine prochaine en PDF », « sors le master en Excel », « imprime le brief du jour », « exporte le registre sécurité », « propose-moi les équipes », « repère les oublis », « actualise la météo », « seuil des nacelles à 45 », « passe en thème Bento », « envoie tout sur le Drive », « fais une sauvegarde ».<br>
         • <strong style="color:#ffd060">Ordres de mission</strong> — « l'ODM de Yosmel pour Delta Leap est fait », « pas besoin d'ODM pour Julien », « quels ordres de mission sont à faire ? », « ouvre l'historique des ordres de mission ».<br>
         • <strong style="color:#ffd060">Questions en plus</strong> — « qui a le pushback ? », « combien d'avions en stockage ? », « qui peut signer le CRS demain ? », « qu'est-ce qu'il me reste dans la check-list ? », « des demandes de congé en attente ? ».<br>
+        • <strong style="color:#ffd060">Carnet de suivi</strong> — « note pour Durand : très bon dépannage sur le 1924 », « note pour Durand : arrivé en retard ce matin, c'est négatif », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». « Annule » retire la dernière note.<br>
+        • <strong style="color:#ffd060">Brief de la semaine</strong> — « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ».<br>
+        • <strong style="color:#ffd060">Effectif, intérim, capacité</strong> — « montre-moi le détail de l'effectif », « ouvre le tableau des intérimaires », « qui sont les prestataires », « combien de prestataires la semaine prochaine », « quel est l'écart cette semaine », « ouvre la charge capacité de cette semaine », « ouvre les copies de secours ».<br>
         • <strong style="color:#ffd060">Garde-fous</strong> — suppression définitive et récupération depuis le Drive : double confirmation (« je confirme »). Restaurer une sauvegarde, importer le fichier RH ou un pointage : Mardam ouvre le bouton pour choisir le fichier. Les comptes et les mots de passe ne se gèrent jamais à la voix. Une annulation de clôture, de création de chantier ou d'avion n'est possible que tant que l'application n'a pas été rechargée.
         <div style="margin-top:10px;padding:8px 12px;background:rgba(41,121,255,0.06);border-left:3px solid #34c759;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">🔒 <strong>Ce qui sort de l'application</strong> — uniquement ta phrase, envoyée à l'IA <b>seulement si l'app ne l'a pas comprise seule</b>, avec les noms des personnes et les MSN remplacés par des codes ([P1], [A1]). Aucun fichier, aucun planning, aucune liste du personnel. La dictée passe par le service vocal de l'appareil (Apple ou Microsoft). Les réponses sont toujours calculées par l'app sur tes données : l'IA n'invente rien et ne modifie rien.</div>
         <div style="margin-top:10px;padding:8px 12px;background:rgba(41,121,255,0.06);border-left:3px solid #ffd060;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💳 <strong>Compteur IA</strong> (onglet Mardam) — appels du mois, coût estimé et solde estimé à partir du montant que tu as chargé ; alerte sous un seuil ; bouton vers ta page Billing, qui fait foi. Si les crédits sont épuisés ou la clé refusée, Mardam te le dit. Brancher l'IA : compte API Claude à ton nom (crédits prépayés, rechargement automatique désactivé), clé API rangée dans les propriétés de ton script Google « Mardam relais », adresse /exec et jeton secret dans les Réglages, puis « Test complet ».</div>
@@ -4724,7 +4795,9 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         • <strong style="color:#ffd060">Automatique en local</strong> — chaque modification est sauvegardée immédiatement dans le navigateur<br>
         • <strong style="color:#ffd060">Synchro Google Drive bidirectionnelle ☁️</strong> — tes appareils (Windows, iPad, iPhone) se synchronisent tout seuls. Quand tu reviens sur l'app, elle récupère automatiquement la dernière version si un autre appareil a fait des modifications plus récentes (petit message "✓ Données mises à jour")<br>
-        • <strong style="color:#ffd060">Export / Import JSON 💾</strong> — sauvegarde ou recharge une copie complète des données<br><br>
+        • <strong style="color:#ffd060">Export / Import JSON 💾</strong> — sauvegarde ou recharge une copie complète des données<br>
+        • <strong style="color:#ffd060">Lecture du Drive d'abord</strong> — à chaque ouverture, l'appareil lit le Drive avant d'envoyer quoi que ce soit : un iPad ou un iPhone resté fermé longtemps prend la dernière version au lieu d'écraser le Drive. Hors ligne, rien ne part tant que le Drive n'a pas été lu (« Statut » dans la fenêtre Drive)<br>
+        • <strong style="color:#ffd060">🛟 Copies de secours</strong> — une copie par jour et une avant chaque récupération du Drive à l'ouverture, gardées <b>sur l'appareil</b> même si le Drive est écrasé. Fenêtre Drive › 🛟 Copies de secours, Ctrl + K, ou « ouvre les copies de secours » ; ↩️ Restaurer remet une copie<br><br>
 
         <strong style="color:var(--cyan)">💾 Jauge de stockage</strong><br>
         Une pastille dans l'en-tête affiche en permanence le volume utilisé : <strong style="color:#34c759">vert</strong>, <strong style="color:#ffd060">ambre à 80 %</strong>, <strong style="color:#ff4d6d">rouge à 90 %</strong>.
@@ -9432,6 +9505,7 @@ const GUIDE_DATA = {
     {t:"Slot Hangar — ordre de sortie", d:"La <b>position 3</b> (devant, au centre) sort librement ; la <b>position 2</b> ne peut sortir ou entrer que si la 3 est vide ; la <b>position 1</b> seulement si la 2 et la 3 sont vides. Quand un mouvement est prévu alors qu'un avion bloque le passage, l'<b>extrait semaine</b> et le <b>Brief du jour</b> affichent la manœuvre à faire (⚠ déplacer d'abord tel MSN, puis le rentrer). Un avion présent le vendredi et le lundi est considéré présent le week-end.", ill:null},
     {t:"Slot Hangar — extrait semaine", d:"Bouton <b>🖨 Extrait semaine</b> : une page A4 paysage avec le <b>plan du hangar vu de dessus</b> au lundi (position 2 à gauche, position 3 au centre et reculée, position 1 à droite : nez au niveau des ailes, dérive hors des portes ; silhouette réaliste selon le type d'avion, MSN et client sur le tarmac) et le <b>tableau du lundi au dimanche</b> avec les MSN par position et les mouvements de la semaine. ◀ ▶ pour changer de semaine, <b>🖨 PDF / Imprimer</b> ou <b>🖼 Image PNG</b> pour l'envoyer.", ill:null},
     {t:"Slot Hangar — copier/coller", d:"Dans <b>🏭 Slot Hangar</b> : <b>glisse</b> sur une ligne de position pour sélectionner une plage, puis <b>Copier</b> un MSN et <b>Coller</b> ailleurs (Ctrl+C / Ctrl+V). <b>Libérer</b> retire l'occupation.", ill:null},
+    {t:"Recyclage — dates du chantier", d:"Dans la fiche d'un avion au recyclage, <b>Début du chantier</b> et <b>Fin prévue</b> sont toujours visibles et enregistrées, en « Nombre fixe » comme en « Calcul automatique ». À la voix : « le 1505 finit le 15 janvier ».", ill:null},
   ]},
   "Formations & Autorisations": { icon:"📋", color:"#ffd060", steps:[
     {t:"Ajouter / mettre à jour", d:"Onglets <b>Formations</b> et <b>Autorisations</b> : ajoute une qualification à une personne avec sa <b>date d'expiration</b>. Les expirations proches sont signalées.", ill:null},
@@ -9446,12 +9520,12 @@ const GUIDE_DATA = {
   ]},
   "Jours fériés & Sauvegarde": { icon:"💾", color:"#6effc4", steps:[
     {t:"Jours fériés", d:"Les fériés français sont <b>générés automatiquement</b> pour toutes les années (jusqu'en 2060), Pâques/Ascension/Pentecôte inclus. Bouton <b>🎉 Jours fériés</b> pour les voir ou en ajouter.", ill:null},
-    {t:"Sauvegarde", d:"Les données sont enregistrées <b>localement</b> (dans le navigateur) et synchronisables sur <b>Google Drive</b>. Pense à faire un <b>Export JSON</b> de temps en temps comme copie de secours.", ill:null},
+    {t:"Sauvegarde", d:"Les données sont enregistrées <b>localement</b> (dans le navigateur) et synchronisables sur <b>Google Drive</b>. Pense à faire un <b>Export JSON</b> de temps en temps comme copie de secours. À chaque ouverture, l'appareil <b>lit d'abord le Drive</b> avant d'envoyer quoi que ce soit. <b>🛟 Copies de secours</b> (fenêtre Drive, Ctrl + K ou « ouvre les copies de secours ») : une copie par jour et une avant chaque récupération du Drive, gardées sur l'appareil, avec ↩️ Restaurer.", ill:null},
   ]},
   "Tableau de bord": { icon:"🏠", color:"#60b4ff", steps:[
     {t:"À quoi ça sert", d:"Le <b>Tableau de bord</b> est la page d'accueil : vue d'ensemble de l'activité du jour, raccourcis et <b>alertes</b> (expirations proches, chantiers en manque d'effectif, congés à valider).", ill:null},
     {t:"Naviguer", d:"Les <b>familles d'onglets</b> en haut (Pilotage, Planning, Avions, Personnel, Outils) regroupent les pages. Clique une famille puis le sous-onglet voulu.", ill:null},
-    {t:"Brief de la semaine", d:"Le bouton <b>🗓 Brief de la semaine</b> (tableau de bord, ou Ctrl + K) prépare une page A4 à envoyer au personnel de production : tes <b>infos de la réunion</b>, le schéma et les positions du hangar du lundi au dimanche, les <b>chantiers avec leur chef d'équipe</b>, les formations, les absences (la maladie reste « Absent »), les arrivées / départs d'intérimaires et les visites médicales. Sous le schéma, chaque position liste <b>tous les avions de la semaine avec leurs jours</b> (ex. MSN 4410 lun. → mar., puis MSN 9388 mer. → dim.) ; le chef d'équipe affiché est celui de la <b>fiche du chantier</b> (sinon le chef le plus présent au planning). ◀ ▶ pour changer de semaine ; <b>🖼 Image</b> pour WhatsApp, <b>📄 PDF</b> pour le mail."},
+    {t:"Brief de la semaine", d:"Le bouton <b>🗓 Brief de la semaine</b> (tableau de bord, ou Ctrl + K) prépare une page A4 à envoyer au personnel de production : tes <b>infos de la réunion</b>, le schéma et les positions du hangar du lundi au dimanche, les <b>chantiers avec leur chef d'équipe</b>, les formations, les absences (la maladie reste « Absent »), les arrivées / départs d'intérimaires et les visites médicales. Sous le schéma, chaque position liste <b>tous les avions de la semaine avec leurs jours</b> (ex. MSN 4410 lun. → mar., puis MSN 9388 mer. → dim.) ; le chef d'équipe affiché est celui de la <b>fiche du chantier</b> (sinon le chef le plus présent au planning). ◀ ▶ pour changer de semaine ; <b>🖼 Image</b> pour WhatsApp, <b>📄 PDF</b> pour le mail. L'encadré <b>✈️ Chantiers et chefs d'équipe sur le brief</b> permet de <b>décocher un chantier</b> et de <b>changer le chef d'équipe affiché</b> (un back-up…), pour cette semaine seulement ; ↺ remet celui de l'appli. Les textes sont écrits en entier, sans « … »."},
     {t:"Brief du jour", d:"Le bouton <b>☀️ Brief du jour</b> ouvre le point du jour : chiffres clés, <b>📣 message du brief</b> (consigne sécurité ou info du jour, enregistrée pour la date et imprimée), <b>chantiers en cartes</b> (chef d'équipe, équipe en trigrammes — inspecteurs en cyan —, effectif / besoin, avancement), présences & mouvements, formations et visites, <b>✈️ entrées / sorties d'avions</b> à 7 jours, échéances et tâches. Les rubriques vides sont masquées. Flèches pour changer de jour, <b>🖨 Imprimer / PDF</b> pour le partager.", ill:null},
     {t:"Météo et alertes", d:"Le brief affiche la <b>météo de Francazal</b> (modèles Météo-France via Open-Meteo) : conditions actuelles, 4 jours et le déroulé heure par heure. Des <b>bandeaux d'alerte</b> apparaissent en cas de <b>risque d'orage</b> ⛈️, <b>vent fort / coup de vent / tempête</b> 💨🌪️ (rafales ≥ 60 / 80 / 100 km/h), de rafales au-dessus du <b>seuil nacelles</b> (réglable, 45 km/h par défaut), de brouillard ou de gel — pour le jour du brief et le lendemain. Lien direct vers la <b>vigilance officielle Météo-France</b>. Connexion Internet nécessaire.", ill:null},
     {t:"Suivre les avions", d:"Dans le brief, rubrique <b>📡 Suivi des avions</b> : tape une <b>immatriculation</b> (F-HBNA, EC-NAZ…) ou un <b>n° de vol</b> (AFR1234…) puis <b>Entrée</b> — l'app reconnaît le type et ouvre l'avion ou le vol sur <b>Flightradar24</b>. Les recherches récentes restent en raccourcis (✕ pour les retirer). Le bouton <b>📡 Radar LFBF</b> ouvre Flightradar24 centré sur Francazal, et la carte <b>Trafic en direct</b> (▶ Afficher la carte) montre les avions en vol autour du site directement dans le brief. <b>⛶ Plein écran</b> agrandit le brief sur tout l'écran.", ill:null},
@@ -9476,6 +9550,11 @@ const GUIDE_DATA = {
     {t:"Intérimaires", d:"Pour un contrat <b>intérim</b>, indique les <b>dates de début et de fin</b>. L'app <b>bloque / alerte</b> si tu affectes la personne <b>avant le début</b> ou <b>après la fin</b> du contrat (saisie, période, copier-coller).", ill:null},
     {t:"Catégories", d:"Les catégories pilotent les <b>filtres</b> du planning, des exports et des <b>seuils de congés</b>. Garde-les cohérentes.", ill:null},
     {t:"Type de contrat", d:"Dans la fiche, choisis le <b>type de contrat</b> (CDI, CDD, Intérim, Alternance, Stage). Un <b>CDD</b> fait apparaître la date de fin de contrat. C'est la <b>catégorie</b> qui pilote les calculs (ratio, capacité, règles de formation).", ill:null},
+    {t:"Cartes « badge »", d:"Chaque personne a une carte avec un <b>bandeau de couleur vive</b> selon sa catégorie, son <b>statut du jour</b> (en prod, congé, maladie…), ses habilitations et 3 compteurs : <b>formations à jour</b>, <b>alertes</b> (expirées ou bientôt), <b>fin de contrat</b> en J-x. Le bouton <b>📒</b> ouvre son carnet de suivi.", ill:null},
+    {t:"Effectif actif détaillé", d:"« <b>▾ détail</b> » (Bento, sur la case Effectif actif) ou la barre <b>Effectif actif</b> (Cockpit) déroule un bandeau : par contrat (embauchés, intérimaires, prestataires), qui est en production ou absent aujourd'hui, qui compte dans la <b>capacité Part 145</b>, ce qui n'est pas compté, et les catégories (clic = filtre). À la voix : « montre-moi le détail de l'effectif ».", ill:null},
+    {t:"Sous-onglet Intérimaires", d:"<b>⏱ Intérimaires</b>, à côté de Certifying Staff : le suivi des intérimaires en production (prolongations, rappel, Excel, PDF récap RH) et la liste hors production. La <b>pastille rouge</b> donne le nombre d'intérimaires à prolonger. À la voix : « ouvre le tableau des intérimaires ».", ill:null},
+    {t:"Carnet de suivi", d:"Bouton <b>📒</b> sur la carte ou « 📒 Carnet de suivi » dans la fiche (administrateur seulement). Note les <b>faits marquants</b> de l'année au fil de l'eau : 👍 positif, ⚠️ à améliorer ou ℹ️ neutre, un thème, la date, le texte (écrit ou dicté au 🎙). Le carnet ajoute tout seul l'<b>historique automatique</b> : formations et autorisations obtenues, formations et déplacements, registre sécurité, jours par chantier, présence. À la voix : « note pour Durand : très bon dépannage sur le 1924 ».", ill:null},
+    {t:"Préparer l'entretien annuel", d:"Dans le carnet, <b>📋 Préparer l'entretien</b> (ou « prépare l'entretien de Durand ») : synthèse de l'année (points forts, axes d'amélioration, montée en compétences, chantiers), <b>🤖 résumé IA</b> en option (noms masqués avant l'envoi, à relire), ta conclusion, la décision promotion / augmentation et les objectifs de l'année suivante, puis <b>PDF</b>. Du 1er au 10 du mois, un bandeau du tableau de bord rappelle les personnes sans note depuis 3 mois.", ill:null},
   ]},
   "Certifying Staff": { icon:"🎖️", color:"#c792ff", steps:[
     {t:"À quoi ça sert", d:"L'onglet <b>Certifying Staff</b> recense le personnel <b>certifiant</b> et leurs habilitations (B1, B2, etc.) avec les <b>dates d'expiration</b>.", ill:null},
@@ -9491,6 +9570,8 @@ const GUIDE_DATA = {
     {t:"À quoi ça sert", d:"Le <b>Programme Activité</b> (famille Pilotage) donne la vue <b>prévisionnelle de la charge</b> : chantiers et avions planifiés sur la période.", ill:null},
     {t:"Lire le programme", d:"Repère les <b>arrivées / sorties</b> d'avions et les <b>pics d'activité</b> pour anticiper les besoins en personnel.", ill:null},
     {t:"Lien avec le planning", d:"Les chantiers créés alimentent cette vue : garde les <b>dates début/fin</b> à jour pour une prévision fiable.", ill:null},
+    {t:"Charge / Capacité", d:"Case <b>Prestataires</b> : leur nombre et, au clic, leurs noms avec la société (ils ne comptent pas dans la capacité). Case <b>Cette semaine</b> : l'écart de la semaine en cours ; au clic, la dispo réelle (absences retirées), les absents, le besoin par activité et un bouton vers les disponibles.", ill:null},
+    {t:"Colonne Presta.", d:"Dans <b>Semaine par semaine</b>, entre Dispo et Besoin : les prestataires présents en équivalent temps plein (absences retirées). Au clic : noms, société et jours. Ils ne comptent pas dans l'écart. À la voix : « combien de prestataires la semaine prochaine ».", ill:null},
   ]},
   "Tableau KPI": { icon:"📊", color:"#ffd060", steps:[
     {t:"À quoi ça sert", d:"Le <b>Tableau KPI</b> (famille Pilotage) regroupe les <b>indicateurs</b> : avions recyclés, en stockage, en maintenance, taux d'occupation, etc.", ill:null},
@@ -9520,6 +9601,7 @@ const GUIDE_DATA = {
     {t:"Check-list, notes, autorisations", d:"« Ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h », « coche les extincteurs », « la note Larbi est faite », « ajoute le pushback à Baou jusqu'au 30 juin », « Baou a fait sa formation EWIS ».", ill:null},
     {t:"Avions, planning, exports", d:"« Rentre le MSN 5566 ATR 72 en stockage », « le 4321 quitte le site », « copie cette semaine sur la semaine prochaine », « ajoute un jour férié le 26 décembre », « exporte le planning en PDF », « passe en thème Bento », « envoie tout sur le Drive ».", ill:null},
     {t:"Garde-fous", d:"Suppressions définitives et récupération depuis le Drive : double confirmation. Comptes et mots de passe : jamais à la voix. Les fichiers (sauvegarde, RH, pointage) se choisissent avec le bouton que Mardam affiche.", ill:null},
+    {t:"Carnet et brief", d:"« Note pour Durand : arrivé en retard ce matin, c'est négatif », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Brief de la semaine : « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ».", ill:null},
   ]},
   "Simulation": { icon:"🧪", color:"#60ffd0", steps:[
     {t:"À quoi ça sert", d:"La <b>Simulation</b> (famille Outils) permet de <b>tester un scénario</b> (charge, affectations) sans toucher au planning réel.", ill:null},
@@ -9534,7 +9616,7 @@ const GUIDE_TAB = {
   formations:"Formations & Autorisations", autorisations:"Formations & Autorisations",
   dashboard:"Tableau de bord", master:"Master Planning", personnel:"Personnel", certif:"Certifying Staff",
   todo:"To-Do / Tâches", programme:"Programme Activité", kpi:"Tableau KPI", airbus:"Airbus Activité",
-  ai:"Mardam", simulation:"Simulation"
+  ai:"Mardam", simulation:"Simulation", interim:"Personnel"
 };
 function openGuideForCurrentTab(){
   const cur=[...document.body.classList].find(c=>c.startsWith('tab-'))?.slice(4);
@@ -10223,6 +10305,7 @@ function renderDash(){
   try{ if(typeof _docRender==='function') _docRender(); }catch(_){}
   const T=new Date();
   document.getElementById('todayLbl').textContent=T.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  try{ const w=document.getElementById('cnRemindWrap'); if(w) w.innerHTML=_cnRemindHtml(); }catch(_){}
   const exp=S.formations.filter(f=>!_empHorsEffectif(f.empId)&&tSt(f.dateExpiration)==='expired').length;
   const warn=S.formations.filter(f=>!_empHorsEffectif(f.empId)&&tSt(f.dateExpiration)==='warning').length;
   const autoExp=S.autorisations.filter(a=>!_empHorsEffectif(a.empId)&&tSt(a.dateExpiration)==='expired').length;
@@ -12273,6 +12356,9 @@ function _contratSegs(emp){
   const last=segs[segs.length-1]; if(emp.dateFin&&last[1]&&emp.dateFin>last[1]) last[1]=emp.dateFin;
   return segs;
 }
+// Intérimaire à suivre (brief, arrivées / départs) : en production, ou passé hors production tout seul en fin de contrat (il revient tout seul s'il est prolongé).
+// Un intérimaire que tu as passé hors production à la main n'y figure pas.
+function _intSuivi(p){ return !!p&&p.categorie==='interimaire'&&!p.archived&&(p.actif!==false||!!p.horsProdAuto); }
 function _enContrat(emp,ds){ const S_=_contratSegs(emp); if(!S_.length) return true; return S_.some(([a,b])=>(!a||ds>=a)&&(!b||ds<=b)); }
 function _contratArrivee(emp){ const S_=_contratSegs(emp); return S_.length?S_[0][0]:''; }
 function _contratTxt(emp,ds){
@@ -17693,6 +17779,183 @@ function _paintPersTabs(){
     b.style.cssText=`background:linear-gradient(${hexRgba(col,on?0.3:0.14)},${hexRgba(col,on?0.3:0.14)}),#0b0f1a;border:1px solid ${hexRgba(col,on?0.95:0.45)};color:${txt};${on?`box-shadow:0 0 0 1px ${hexRgba(col,0.5)},0 0 12px ${hexRgba(col,0.35)};font-weight:800`:''}`;
   });
 }
+
+// ═══ 📒 CARNET DE SUIVI : faits marquants de l'année + historique automatique (admin seulement) ═══
+const _CN_TONE={pos:{i:'👍',l:'Positif',c:'#5ef0b0'},neg:{i:'⚠️',l:'À améliorer',c:'#ffb340'},neu:{i:'ℹ️',l:'Neutre',c:'#9aa7b8'}};
+const _CN_THEMES=['Technique','Qualité','Sécurité','Comportement','Polyvalence','Initiative','Transmission','Ponctualité','Autre'];
+window._CN=window._CN||{empId:null,y:new Date().getFullYear(),f:'all',tone:'pos',theme:'Technique',edit:null};
+function _cnAdmin(){ try{ return _mdIsAdmin(); }catch(_){ return false; } }
+function _cnAll(){ if(!Array.isArray(S.carnet)) S.carnet=[]; return S.carnet; }
+function _cnNotes(empId,y){ return _cnAll().filter(n=>n.empId===empId&&(!y||String(n.d||'').slice(0,4)===String(y))).sort((a,b)=>(b.d+(b.ts||'')).localeCompare(a.d+(a.ts||''))); }
+function _cnMe(){ try{ const a=(typeof _currentUser!=='undefined'&&_currentUser)||JSON.parse(sessionStorage.getItem('mard_auth')||'{}'); return {login:a.login||'',nom:a.nom||''}; }catch(_){ return {login:'',nom:''}; } }
+// Ton et thème devinés d'après le texte (on peut toujours les changer)
+function _cnTone(t){ const n=' '+_mdNorm(t)+' ';
+  if(/ (negatif|a ameliorer|recadre|recadrage|avertissement) /.test(n)) return 'neg';
+  if(/ (positif|bravo|felicit|merci|excellent|tres bien|tres bon|super|top|efficace|bon travail|bon boulot|reactif|autonome|a forme|en avance|impeccable) /.test(n)) return 'pos';
+  if(/ (retard|en retard|oubli|oublie|erreur|probleme|faute|pas respecte|non respect|absence injustifiee|manque|negligence|dispute|conflit|incident|a refuse|pas fait) /.test(n)) return 'neg';
+  return 'neu'; }
+function _cnTheme(t){ const n=' '+_mdNorm(t)+' ';
+  if(/ (securite|epi|accident|chute|harnais|danger) /.test(n)) return 'Sécurité';
+  if(/ (tracabilite|carte de travail|qualite|audit|documentation|tampon|signature) /.test(n)) return 'Qualité';
+  if(/ (retard|ponctuel|ponctualite|horaire|absence) /.test(n)) return 'Ponctualité';
+  if(/ (forme|formation des|tuteur|explique|transmet|transmission|accompagne) /.test(n)) return 'Transmission';
+  if(/ (polyvalent|polyvalence|autre type|nouveau type|plusieurs chantiers) /.test(n)) return 'Polyvalence';
+  if(/ (initiative|propose|amelioration|idee) /.test(n)) return 'Initiative';
+  if(/ (comportement|attitude|respect|equipe|collegue|esprit) /.test(n)) return 'Comportement';
+  if(/ (depannage|panne|reparation|remplacement|demontage|moteur|train|structure|technique|troubleshooting|check) /.test(n)) return 'Technique';
+  return 'Autre'; }
+
+// ── Historique automatique de l'année : ce que l'appli sait déjà ──
+function _cnAuto(emp,y){
+  const ev=[], st={work:0,conge:0,abs:0,form:0,depl:0,ch:{}}, today=fmt(new Date());
+  const end=String(y)<today.slice(0,4)?`${y}-12-31`:today, Y=String(y);
+  const SKIP=new Set(['we','ferie']), ABS=new Set(['maladie','absence']), CON=new Set(['conge','conge_prev']), FOR=new Set(['formation','formation_int','ecole']);
+  let runs={}; const flush=(k)=>{ const r=runs[k]; if(!r) return; ev.push(r.mk(r)); delete runs[k]; };
+  const prevWD=d=>{ let x=addD(d,-1); for(let i=0;i<10&&(x.getDay()===0||x.getDay()===6||isHol(fmt(x)));i++) x=addD(x,-1); return fmt(x); };
+  for(let d=new Date(+y,0,1); fmt(d)<=end; d=addD(d,1)){
+    const ds=fmt(d), wd=d.getDay(); if(wd===0||wd===6||isHol(ds)){ continue; }
+    if(typeof _presentSemaine==='function'&&!_presentSemaine(emp,d,d)){ flush('depl'); flush('form'); continue; }
+    let dep=false, fo=null;
+    ['AM','PM'].forEach(h=>{ const e=S.planning[`${emp.id}_${ds}_${h}`], t=e?e.type:'travail'; if(SKIP.has(t)) return;
+      if(t==='travail'){ st.work+=0.5; const cid=e&&e.chantierId&&!(typeof _isTache==='function'&&_isTache(e.chantierId))?e.chantierId:null; if(cid){ st.ch[cid]=(st.ch[cid]||0)+0.5; } }
+      else if(CON.has(t)) st.conge+=0.5; else if(ABS.has(t)) st.abs+=0.5;
+      else if(FOR.has(t)){ st.form+=0.5; fo=(e&&e.note)||fo||'Formation'; }
+      else if(t==='deplacement'){ st.depl+=0.5; dep=(e&&e.note)||true; }
+      else st.work+=0.5; });
+    // périodes de déplacement et de formation (jours consécutifs regroupés)
+    if(dep){ const r=runs.depl; if(r&&r.last===prevWD(d)){ r.last=ds; r.n++; } else { flush('depl'); runs.depl={from:ds,last:ds,n:1,note:dep===true?'':dep,mk:r=>({d:r.from,ic:'🚗',c:'#7fd4ff',auto:1,html:`Déplacement${r.note?' : <b>'+_bfEsc(r.note)+'</b>':''} <span class="cn-mut">(${r.n} j${r.from!==r.last?`, jusqu'au ${disp(r.last)}`:''})</span>`})}; } } else flush('depl');
+    if(fo){ const r=runs.form; if(r&&r.note===fo&&r.last===prevWD(d)){ r.last=ds; r.n++; } else { flush('form'); runs.form={from:ds,last:ds,n:1,note:fo,mk:r=>({d:r.from,ic:'🎓',c:'#c084fc',auto:1,html:`En formation : <b>${_bfEsc(r.note)}</b> <span class="cn-mut">(${r.n} j)</span>`})}; } } else flush('form');
+  }
+  flush('depl'); flush('form');
+  (S.formations||[]).filter(f=>f.empId===emp.id&&String(f.dateObtention||'').slice(0,4)===Y).forEach(f=>ev.push({d:f.dateObtention,ic:'📚',c:'#7fd4ff',auto:1,kind:'f',html:`Formation <b>${_bfEsc(f.type)}</b> validée${f.dateExpiration?` · valable jusqu'au ${disp(f.dateExpiration)}`:''}`}));
+  (S.autorisations||[]).filter(a=>a.empId===emp.id&&String(a.dateObtention||'').slice(0,4)===Y).forEach(a=>ev.push({d:a.dateObtention,ic:'🛡',c:'#5ef0b0',auto:1,kind:'a',html:`Autorisation <b>${_bfEsc(a.type)}</b> obtenue${a.dateExpiration?` · jusqu'au ${disp(a.dateExpiration)}`:''}`}));
+  try{ (_sfNorm().events||[]).filter(e=>e.empId===emp.id&&String(e.date||'').slice(0,4)===Y).forEach(e=>ev.push({d:e.date,ic:'🦺',c:'#ff6b88',auto:1,kind:'s',html:`Registre sécurité : <b>${e.type==='arret'?'accident avec arrêt':e.type==='sans'?'accident sans arrêt':_bfEsc(e.type||'événement')}</b>`})); }catch(_){}
+  const chL=Object.entries(st.ch).map(([cid,n])=>{ const L=_bsChLbl(cid); return {cid,l:L.t,s:L.s,n,col:_chColor(cid)}; }).sort((a,b)=>b.n-a.n);
+  const cli=new Set(chL.map(c=>c.l)), av=new Set(); chL.forEach(c=>{ const ch=(S.chantiers||[]).find(x=>x.id===c.cid); if(ch&&(ch.avion||ch.type)) av.add(String(ch.avion||ch.type).trim().toUpperCase()); });
+  return {ev,st,chL,nCli:cli.size,nAv:av.size,nF:ev.filter(e=>e.kind==='f').length,nA:ev.filter(e=>e.kind==='a').length,nS:ev.filter(e=>e.kind==='s').length};
+}
+const _cnNb=v=>String(Math.round(v*10)/10).replace('.',',');
+
+// ── Fenêtre du carnet ──
+function _cnEnsure(){ if(document.getElementById('m-carnet')) return; const d=document.createElement('div'); d.className='mbg'; d.id='m-carnet';
+  d.innerHTML=`<div class="modal sf-modal cn-modal"><div id="cn-body"></div></div>`; document.body.appendChild(d); }
+function _cnOpen(empId,y){ if(!_cnAdmin()){ toast('Le carnet de suivi est réservé à l\'administrateur'); return; } const e=byId(empId); if(!e) return;
+  Object.assign(window._CN,{empId,y:y||new Date().getFullYear(),f:'all',edit:null}); _cnEnsure(); _cnRender(); openM('m-carnet'); }
+function _cnRender(){ const C=window._CN, e=byId(C.empId), b=document.getElementById('cn-body'); if(!e||!b) return;
+  const y=C.y, N=_cnNotes(e.id,y), A=_cnAuto(e,y), cat=CATS[e.categorie]||{}, col=_ncolCol(e.categorie);
+  const years=[...new Set(_cnNotes(e.id).map(n=>+String(n.d).slice(0,4)).concat([new Date().getFullYear(),new Date().getFullYear()-1]))].sort();
+  const cnt={pos:N.filter(n=>n.tone==='pos').length,neg:N.filter(n=>n.tone==='neg').length,neu:N.filter(n=>n.tone==='neu').length};
+  let items=N.map(n=>({d:n.d,n})).concat(A.ev.map(x=>({d:x.d,a:x})));
+  if(C.f==='pos'||C.f==='neg') items=items.filter(i=>i.n&&i.n.tone===C.f); else if(C.f==='man') items=items.filter(i=>i.n); else if(C.f==='auto') items=items.filter(i=>i.a);
+  items.sort((a,b)=>b.d.localeCompare(a.d)||(a.n?-1:1));
+  const MO=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  let tl='', lastM=null; items.forEach(i=>{ const m=+i.d.slice(5,7)-1; if(m!==lastM){ tl+=`<div class="cn-mon">${MO[m]}</div>`; lastM=m; }
+    if(i.n){ const n=i.n, T=_CN_TONE[n.tone]||_CN_TONE.neu; tl+=`<div class="cn-ev man"><span class="cn-d">${disp(n.d).slice(0,5)}</span><span class="cn-ic" style="--c:${T.c}">${T.i}</span><span class="cn-tx">${_bfEsc(n.t)}${n.theme?`<span class="cn-tg" style="--c:${T.c}">${_bfEsc(n.theme)}</span>`:''}${n.by&&n.by!==_cnMe().login?` <span class="cn-mut">— noté par ${_bfEsc(n.byNom||n.by)}</span>`:''}</span><span class="cn-act"><button type="button" title="Modifier" onclick="_cnEdit('${n.id}')">✏️</button><button type="button" title="Supprimer" onclick="_cnDel('${n.id}')">🗑</button></span></div>`; }
+    else { const a=i.a; tl+=`<div class="cn-ev"><span class="cn-d">${disp(a.d).slice(0,5)}</span><span class="cn-ic" style="--c:${a.c}">${a.ic}</span><span class="cn-tx">${a.html}<span class="cn-tg" style="--c:${a.c}">auto</span></span></div>`; } });
+  if(!tl) tl=`<div class="cn-empty">${C.f==='all'?`Rien pour ${y} pour l'instant. Note ton premier fait marquant ci-dessus, ou dis à Mardam : « note pour ${_bfEsc(e.nom)} : … »`:'Rien dans ce filtre.'}</div>`;
+  const E=C.edit?_cnAll().find(n=>n.id===C.edit):null;
+  const fl=[['all','Tout'],['pos',`👍 Positif ${cnt.pos}`],['neg',`⚠️ À améliorer ${cnt.neg}`],['man','✍️ Mes notes'],['auto','🤖 Automatique']];
+  const maxN=Math.max(1,...A.chL.map(c=>c.n));
+  b.innerHTML=`<div class="cn-top"><div class="cn-av" style="background:${col};color:${_pbInk(col)}">${_bfEsc(((e.nom||'')[0]||'')+((e.prenom||'')[0]||''))}</div>
+    <div class="cn-who"><div class="cn-ttl">📒 Carnet de suivi — ${_bfEsc((e.nom||'').toUpperCase()+' '+(e.prenom||''))}</div><div class="cn-mut">${_bfEsc(cat.lbl||e.categorie||'')}${e.trigramme?' · '+_bfEsc(e.trigramme):''}${e.dateEntree?' · entré le '+disp(e.dateEntree):''}</div></div>
+    <div class="cn-yrs">${years.map(v=>`<button type="button" class="cn-pill${v===y?' on':''}" onclick="window._CN.y=${v};_cnRender()">${v}</button>`).join('')}</div>
+    <button type="button" class="btn btn-cyan btn-sm" onclick="_cnEnt('${e.id}',${y})">📋 Préparer l'entretien</button><button type="button" class="btn btn-ghost btn-sm" onclick="closeM('m-carnet')">✕</button></div>
+   <div class="cn-add${E?' edit':''}">${Object.entries(_CN_TONE).map(([k,T])=>`<button type="button" class="cn-tone${(E?E.tone:C.tone)===k?' on':''}" style="--c:${T.c}" title="${T.l}" onclick="window._CN.tone='${k}';_cnPaintAdd()">${T.i}</button>`).join('')}
+    <select id="cn-theme" class="sf-sel" onchange="window._CN.theme=this.value">${_CN_THEMES.map(t=>`<option${(E?E.theme:C.theme)===t?' selected':''}>${t}</option>`).join('')}</select>
+    <input type="date" id="cn-date" class="cn-date" value="${E?E.d:fmt(new Date())}">
+    <input id="cn-in" class="cn-in" placeholder="Fait marquant… ex. « très bon dépannage sur le train du 1924 »" value="${E?_bfEsc(E.t):''}" onkeydown="if(event.key==='Enter')_cnSave()" oninput="_cnGuess(this.value)">
+    <button type="button" class="md-mic sm" title="Dicter" onclick="_mdDictInto('cn-in')">${typeof _MD_MIC!=='undefined'?_MD_MIC:'🎤'}</button>
+    <button type="button" class="btn btn-cyan btn-sm" onclick="_cnSave()">${E?'💾 Enregistrer':'Ajouter'}</button>${E?`<button type="button" class="btn btn-ghost btn-sm" onclick="window._CN.edit=null;_cnRender()">Annuler</button>`:''}</div>
+   <div class="cn-grid"><div class="cn-left"><div class="cn-fl">${fl.map(([k,l])=>`<button type="button" class="cn-pill${C.f===k?' on':''}" onclick="window._CN.f='${k}';_cnRender()">${l}</button>`).join('')}</div>${tl}</div>
+    <div class="cn-right">
+     <div class="cn-box"><div class="cn-h">Faits marquants ${y}</div><div class="cn-cnt"><div style="--c:#5ef0b0"><b>${cnt.pos}</b>👍 positifs</div><div style="--c:#ffb340"><b>${cnt.neg}</b>⚠️ à améliorer</div><div style="--c:#9aa7b8"><b>${cnt.neu}</b>ℹ️ neutres</div></div></div>
+     <div class="cn-box"><div class="cn-h">Présence ${y}${y===new Date().getFullYear()?' (à ce jour)':''}</div><div class="cn-k"><div><b>${_cnNb(A.st.work)}</b>jours travaillés</div><div><b>${_cnNb(A.st.conge)}</b>congés</div><div><b>${_cnNb(A.st.abs)}</b>autres absences</div><div><b>${_cnNb(A.st.form)}</b>formation</div><div><b>${_cnNb(A.st.depl)}</b>déplacement</div></div></div>
+     <div class="cn-box"><div class="cn-h">Chantiers · polyvalence (jours)</div>${A.chL.length?A.chL.slice(0,8).map(c=>`<div class="cn-bar"><span title="${_bfEsc(c.l+(c.s?' · '+c.s:''))}">${_bfEsc(c.l)}${c.s?` <i>${_bfEsc(c.s)}</i>`:''}</span><em style="width:${Math.max(6,Math.round(c.n/maxN*100))}%;background:${c.col}"></em><b>${_cnNb(c.n)} j</b></div>`).join('')+(A.chL.length>8?`<div class="cn-mut">+ ${A.chL.length-8} autres chantiers</div>`:''):'<div class="cn-mut">Aucune affectation sur un chantier cette année.</div>'}
+      ${A.chL.length?`<div class="cn-mut" style="margin-top:6px">${A.nCli} chantier${A.nCli>1?'s':''} différent${A.nCli>1?'s':''} · ${A.nAv} type${A.nAv>1?'s':''} d'avion</div>`:''}</div>
+     <div class="cn-box"><div class="cn-h">Formations, autorisations, sécurité</div><div class="cn-mut" style="line-height:1.7;color:var(--t2)">📚 ${A.nF} formation${A.nF>1?'s':''} validée${A.nF>1?'s':''}<br>🛡 ${A.nA} autorisation${A.nA>1?'s':''} obtenue${A.nA>1?'s':''}<br>🦺 ${A.nS} événement${A.nS>1?'s':''} au registre sécurité</div></div>
+    </div></div>
+   <div class="cn-foot cn-mut">🔒 Visible par l'administrateur seulement. Écris des faits, comme si la personne pouvait les lire : elle a le droit d'en demander l'accès. Pas de détail de santé ni de vie privée.</div>`;
+}
+function _cnPaintAdd(){ document.querySelectorAll('#m-carnet .cn-tone').forEach(x=>x.classList.toggle('on',x.title===(_CN_TONE[window._CN.tone]||{}).l)); }
+let _cnGuessT=null;
+function _cnGuess(v){ clearTimeout(_cnGuessT); _cnGuessT=setTimeout(()=>{ if(window._CN.edit||String(v).length<6) return; const t=_cnTone(v); if(t!=='neu'){ window._CN.tone=t; _cnPaintAdd(); } const th=_cnTheme(v); if(th!=='Autre'){ window._CN.theme=th; const s=document.getElementById('cn-theme'); if(s) s.value=th; } },400); }
+function _cnSave(){ const C=window._CN, inp=document.getElementById('cn-in'), t=String(inp&&inp.value||'').trim(); if(!t){ toast('Écris le fait marquant'); return; }
+  const d=(document.getElementById('cn-date')||{}).value||fmt(new Date()), th=(document.getElementById('cn-theme')||{}).value||C.theme, me=_cnMe();
+  if(C.edit){ const n=_cnAll().find(x=>x.id===C.edit); if(n) Object.assign(n,{t,d,tone:C.tone,theme:th,upd:new Date().toISOString()}); C.edit=null; toast('✏️ Note modifiée'); }
+  else { _cnAll().push({id:uid(),empId:C.empId,d,tone:C.tone,theme:th,t,by:me.login,byNom:me.nom,ts:new Date().toISOString()}); toast(`${_CN_TONE[C.tone].i} Fait marquant ajouté`); }
+  if(String(d).slice(0,4)!==String(C.y)) C.y=+String(d).slice(0,4);
+  save(); _cnRender(); try{ if(document.getElementById('pg-personnel')?.classList.contains('on')) renderPersonnel(); }catch(_){} }
+function _cnEdit(id){ const n=_cnAll().find(x=>x.id===id); if(!n) return; Object.assign(window._CN,{edit:id,tone:n.tone,theme:n.theme||'Autre'}); _cnRender(); const i=document.getElementById('cn-in'); if(i){ i.focus(); } }
+function _cnDel(id){ const n=_cnAll().find(x=>x.id===id); if(!n) return; confirmDel('Supprimer ce fait marquant ?',`« ${_bfEsc(n.t)} »`,()=>{ S.carnet=_cnAll().filter(x=>x.id!==id); save(); _cnRender(); try{ if(document.getElementById('pg-personnel')?.classList.contains('on')) renderPersonnel(); }catch(_){} }); }
+
+// ── Préparer l'entretien : synthèse de l'année, résumé IA (optionnel), conclusions, PDF ──
+function _cnConc(empId,y){ if(!S.carnetConc) S.carnetConc={}; const P=S.carnetConc[empId]=S.carnetConc[empId]||{}; return P[y]=P[y]||{}; }
+function _cnEnsureEnt(){ if(document.getElementById('m-cnent')) return; const d=document.createElement('div'); d.className='mbg'; d.id='m-cnent';
+  d.innerHTML=`<div class="modal sf-modal cn-modal"><div class="sf-top"><div class="modal-title" id="cnent-t" style="margin:0;flex:1"></div><button class="btn btn-ghost btn-sm" onclick="closeM('m-cnent')">✕</button></div><div id="cnent-b"></div></div>`; document.body.appendChild(d); }
+function _cnEnt(empId,y){ if(!_cnAdmin()) return; const e=byId(empId); if(!e) return; y=y||new Date().getFullYear(); window._CNE={empId,y,busy:false,err:''}; _cnEnsureEnt(); _cnEntRender(); openM('m-cnent'); }
+function _cnDoc(e,y,forPdf){ const N=_cnNotes(e.id,y).slice().reverse(), A=_cnAuto(e,y), K=_cnConc(e.id,y), cat=CATS[e.categorie]||{};
+  const li=n=>`<li><b>${disp(n.d).slice(0,5)}</b> · ${_bfEsc(n.t)}${n.theme?` <span class="cd-tg">${_bfEsc(n.theme)}</span>`:''}${n.by&&n.by!==_cnMe().login?` <i>(${_bfEsc(n.byNom||n.by)})</i>`:''}</li>`;
+  const pos=N.filter(n=>n.tone==='pos'), neg=N.filter(n=>n.tone==='neg'), neu=N.filter(n=>n.tone==='neu');
+  const comp=A.ev.filter(x=>x.kind==='f'||x.kind==='a').sort((a,b)=>a.d.localeCompare(b.d));
+  const anc=e.dateEntree?Math.floor((new Date()-parseLocal(e.dateEntree))/(365.25*864e5)):null;
+  return `<div class="cd">
+   <div class="cd-sub">${_bfEsc(cat.lbl||e.categorie||'')}${e.trigramme?' · '+_bfEsc(e.trigramme):''}${anc!=null?` · ancienneté ${anc} an${anc>1?'s':''}`:''} · préparé le ${disp(fmt(new Date()))}</div>
+   <div class="cd-k"><div><b>${_cnNb(A.st.work)}</b>jours travaillés</div><div><b>${A.nCli}</b>chantiers</div><div><b>${A.nAv}</b>types d'avion</div><div><b>${A.nF+A.nA}</b>formations / autor.</div><div><b>${pos.length} · ${neg.length}</b>👍 positifs · ⚠️ à améliorer</div></div>
+   ${K.ia?`<div class="cd-s cd-ia"><h3>🤖 Résumé de l'année (IA, à relire)</h3><div style="white-space:pre-wrap">${_bfEsc(K.ia)}</div></div>`:''}
+   <div class="cd-2"><div class="cd-s"><h3>👍 Points forts (${pos.length})</h3>${pos.length?`<ul>${pos.map(li).join('')}</ul>`:'<div class="cd-m">Aucun fait noté.</div>'}</div>
+   <div class="cd-s"><h3>⚠️ Axes d'amélioration (${neg.length})</h3>${neg.length?`<ul>${neg.map(li).join('')}</ul>`:'<div class="cd-m">Aucun fait noté.</div>'}</div></div>
+   ${neu.length?`<div class="cd-s"><h3>ℹ️ Autres faits (${neu.length})</h3><ul>${neu.map(li).join('')}</ul></div>`:''}
+   <div class="cd-2"><div class="cd-s"><h3>📚 Montée en compétences</h3>${comp.length?`<ul>${comp.map(x=>`<li><b>${disp(x.d).slice(0,5)}</b> · ${x.html}</li>`).join('')}</ul>`:'<div class="cd-m">Aucune formation ni autorisation datée cette année.</div>'}</div>
+   <div class="cd-s"><h3>✈️ Chantiers (jours)</h3>${A.chL.length?A.chL.map(c=>`${_bfEsc(c.l)}${c.s?' <span class="cd-m">'+_bfEsc(c.s)+'</span>':''} : <b>${_cnNb(c.n)} j</b>`).join('<br>'):'<div class="cd-m">Aucune affectation.</div>'}
+    <div class="cd-m" style="margin-top:6px">Présence : ${_cnNb(A.st.work)} j travaillés · ${_cnNb(A.st.conge)} j de congés · ${_cnNb(A.st.abs)} j d'autres absences · ${_cnNb(A.st.form)} j de formation · ${_cnNb(A.st.depl)} j de déplacement${A.nS?` · ${A.nS} événement${A.nS>1?'s':''} au registre sécurité`:''}</div></div></div>
+   ${forPdf?`<div class="cd-s"><h3>✍️ Conclusions de l'entretien</h3>${K.conc?`<div style="white-space:pre-wrap">${_bfEsc(K.conc)}</div>`:'<div class="cd-line"></div><div class="cd-line"></div><div class="cd-line"></div>'}
+    <div style="margin-top:10px">Promotion / augmentation : ${['oui','non','revoir'].map(v=>`${K.promo===v?'☒':'☐'} ${v==='revoir'?'à revoir':v}`).join('&nbsp;&nbsp; ')}</div>
+    <div style="margin-top:8px">Objectifs ${+y+1} : ${K.obj?`<span style="white-space:pre-wrap">${_bfEsc(K.obj)}</span>`:'<div class="cd-line"></div><div class="cd-line"></div>'}</div></div>`:''}
+  </div>`; }
+const _CN_DOC_CSS=`.cd{font-size:12.5px;color:#14213d}.cd-sub{color:#5a6b85;font-size:12px;margin-bottom:12px}.cd-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;border:1px solid #e3e9f2;border-radius:8px;padding:10px;margin-bottom:12px}.cd-k b{display:block;font-size:17px;color:#0f1e3d}.cd-k div{font-size:10.5px;color:#5a6b85}
+ .cd-s{border:1px solid #e3e9f2;border-radius:8px;padding:10px 12px;margin-bottom:10px;break-inside:avoid}.cd-s h3{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 6px;color:#5a6b85}.cd-s ul{margin:0;padding-left:18px}.cd-s li{margin:3px 0}
+ .cd-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cd-ia{background:#f3f0ff;border-left:4px solid #7c5cff}.cd-m{color:#6b7a90}.cd-tg{font-size:9.5px;font-weight:700;color:#5a6b85;background:#eef2f8;border-radius:99px;padding:1px 6px}.cd-line{border-bottom:1px dashed #b8c4d8;height:22px}`;
+function _cnEntRender(){ const W=window._CNE, e=byId(W.empId), b=document.getElementById('cnent-b'); if(!e||!b) return; const y=W.y, K=_cnConc(e.id,y);
+  document.getElementById('cnent-t').textContent=`📋 Entretien annuel ${y} — ${(e.nom||'').toUpperCase()} ${e.prenom||''}`;
+  b.innerHTML=`<div class="cn-entbar"><button type="button" class="btn btn-ghost btn-sm" onclick="closeM('m-cnent');_cnOpen('${e.id}',${y})">📒 Carnet</button>
+     <button type="button" class="btn btn-ghost btn-sm" onclick="_cnIA()" ${W.busy?'disabled':''}>${W.busy?'⏳ Résumé en cours…':K.ia?'↻ Refaire le résumé IA':'🤖 Résumer l\'année avec l\'IA'}</button>
+     ${K.ia?`<button type="button" class="btn btn-ghost btn-sm" onclick="delete _cnConc('${e.id}',${y}).ia;save();_cnEntRender()">Retirer le résumé</button>`:''}
+     <span style="flex:1"></span><button type="button" class="btn btn-cyan btn-sm" onclick="_cnPdf()">📄 PDF</button></div>
+   ${W.err?`<div class="ml-err">⚠️ ${_bfEsc(W.err)}</div>`:''}
+   <div class="cn-paper"><style>${_CN_DOC_CSS}</style>${_cnDoc(e,y,false)}</div>
+   <div class="cn-conc"><div class="cn-h">✍️ Conclusions de l'entretien (gardées pour ${y})</div>
+    <textarea class="ml-ta" rows="3" placeholder="Ce que vous avez retenu ensemble…" oninput="_cnConc('${e.id}',${y}).conc=this.value;_cnSaveSoon()">${_bfEsc(K.conc||'')}</textarea>
+    <div class="ml-row"><span class="cn-mut">Promotion / augmentation :</span>${[['oui','✅ Oui'],['non','❌ Non'],['revoir','🔁 À revoir']].map(([v,l])=>`<button type="button" class="cn-pill${K.promo===v?' on':''}" onclick="const k=_cnConc('${e.id}',${y});k.promo=k.promo==='${v}'?'':'${v}';save();_cnEntRender()">${l}</button>`).join('')}</div>
+    <div class="cn-h" style="margin-top:8px">🎯 Objectifs ${+y+1}</div><textarea class="ml-ta" rows="2" placeholder="Objectifs pour l'année prochaine…" oninput="_cnConc('${e.id}',${y}).obj=this.value;_cnSaveSoon()">${_bfEsc(K.obj||'')}</textarea></div>`; }
+let _cnST=null; function _cnSaveSoon(){ clearTimeout(_cnST); _cnST=setTimeout(()=>{ try{ save(); }catch(_){} },600); }
+function _cnPdf(){ const W=window._CNE, e=byId(W.empId); if(!e) return; const html=pdfBase(`Entretien annuel ${W.y}`,`${(e.nom||'').toUpperCase()} ${e.prenom||''}`,'portrait',`<style>${_CN_DOC_CSS}</style>`+_cnDoc(e,W.y,true)); openPrintView(html,`Entretien ${W.y} — ${e.nom}`); }
+// Résumé par l'IA : les noms sont remplacés avant l'envoi, puis remis dans la réponse
+async function _cnIA(){ const W=window._CNE, e=byId(W.empId); if(!e||W.busy) return; const y=W.y, N=_cnNotes(e.id,y).slice().reverse(), A=_cnAuto(e,y);
+  if(!N.length&&!A.ev.length){ W.err="Rien à résumer : aucun fait marquant ni événement cette année."; _cnEntRender(); return; }
+  const map={}; let k=0; const mask=t=>{ let s=String(t||''); (S.personnel||[]).forEach(p=>{ [p.nom,p.prenom].filter(x=>x&&x.length>=3).forEach(w=>{ const re=new RegExp('(^|[^\\p{L}])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\p{L}])','giu'); s=s.replace(re,(m0,a,b2)=>{ const key=p.id===e.id?'[PERSONNE]':(Object.keys(map).find(x=>map[x]===`${p.prenom||''} ${p.nom||''}`.trim())||`[COLLEGUE${++k}]`); if(p.id!==e.id) map[key]=`${p.prenom||''} ${p.nom||''}`.trim(); return a+key; }); }); }); return _mlMask(s).s; };
+  const facts=[`Poste : ${(CATS[e.categorie]||{}).lbl||e.categorie}`,`Année ${y} : ${_cnNb(A.st.work)} jours travaillés, ${A.nCli} chantiers différents, ${A.nAv} types d'avion, ${_cnNb(A.st.form)} jours de formation, ${_cnNb(A.st.depl)} jours de déplacement.`,
+    'Chantiers (jours) : '+A.chL.map(c=>`${c.l} ${c.s||''} ${_cnNb(c.n)} j`).join(' ; '),
+    'Formations et autorisations obtenues : '+(A.ev.filter(x=>x.kind==='f'||x.kind==='a').map(x=>x.html.replace(/<[^>]+>/g,'')).join(' ; ')||'aucune'),
+    A.nS?`Registre sécurité : ${A.nS} événement(s).`:'',
+    'Faits marquants notés par le responsable :'].concat(N.map(n=>`- ${disp(n.d)} [${(_CN_TONE[n.tone]||{}).l}${n.theme?' · '+n.theme:''}] ${n.t}`)).filter(Boolean).join('\n');
+  const sys="Tu aides un responsable de production en maintenance aéronautique à préparer l'entretien annuel d'un salarié, désigné par [PERSONNE]. Les codes [COLLEGUE1]… remplacent d'autres salariés : recopie-les tels quels. À partir des seuls faits fournis, rédige en français un résumé factuel et équilibré de 5 à 7 phrases : points forts, axes d'amélioration, montée en compétences, polyvalence. N'invente rien, ne porte pas de jugement sur la personne, ne parle ni de santé ni de vie privée. Ton professionnel et bienveillant. Réponds uniquement par le texte du résumé, sans titre.";
+  W.busy=true; W.err=''; _cnEntRender();
+  try{ let t=await _mlCall(sys,mask(facts)); t=String(t||'').trim(); Object.entries(map).forEach(([kk,v])=>{ t=t.split(kk).join(v); }); t=t.split('[PERSONNE]').join(e.prenom||e.nom||''); _cnConc(e.id,y).ia=t; save(); }
+  catch(err){ W.err=err.message||String(err); }
+  W.busy=false; _cnEntRender(); }
+
+// ── Rappel mensuel discret (tableau de bord, 10 premiers jours du mois) ──
+function _cnStale(){ const lim=fmt(addD(new Date(),-90)), last={}; _cnAll().forEach(n=>{ if(!last[n.empId]||n.d>last[n.empId]) last[n.empId]=n.d; });
+  return (S.personnel||[]).filter(p=>!p.archived&&p.actif!==false&&p.categorie!=='prestataire').filter(p=>!last[p.id]||last[p.id]<lim).map(p=>({p,last:last[p.id]||''})); }
+function _cnRemindHtml(){ if(!_cnAdmin()) return ''; const t=new Date(); if(t.getDate()>10) return ''; const mk=fmt(t).slice(0,7);
+  try{ if(localStorage.getItem('mard_cn_rem')===mk) return ''; }catch(_){}
+  const L=_cnStale(); if(!L.length) return '';
+  return `<div class="cn-rem" id="cnRemind"><span>📒 <b>Carnet de suivi</b> : ${L.length} personne${L.length>1?'s':''} sans fait marquant depuis 3 mois.</span><button type="button" class="btn btn-ghost btn-xs" onclick="_cnStaleOpen()">Voir</button><button type="button" class="btn btn-ghost btn-xs" onclick="try{localStorage.setItem('mard_cn_rem','${mk}')}catch(_){};document.getElementById('cnRemind').remove()">Plus tard</button></div>`; }
+function _cnStaleOpen(){ if(!document.getElementById('m-cnst')){ const d=document.createElement('div'); d.className='mbg'; d.id='m-cnst'; d.innerHTML=`<div class="modal sf-modal" style="max-width:560px;width:94vw"><div class="sf-top"><div class="modal-title" style="margin:0;flex:1">📒 Sans fait marquant depuis 3 mois</div><button class="btn btn-ghost btn-sm" onclick="closeM('m-cnst')">✕</button></div><div id="cnst-b"></div></div>`; document.body.appendChild(d); }
+  const L=_cnStale().sort((a,b)=>(a.last||'').localeCompare(b.last||'')||(a.p.nom||'').localeCompare(b.p.nom||'','fr'));
+  document.getElementById('cnst-b').innerHTML=`<div class="cn-mut" style="margin-bottom:8px">${L.length} personne${L.length>1?'s':''} · les plus anciennes en premier.</div><div style="max-height:60vh;overflow:auto">${L.map(x=>`<div class="bak-r"><div class="bak-i"><b>${_bfEsc((x.p.nom||'').toUpperCase())}</b> ${_bfEsc(x.p.prenom||'')} <span class="cn-mut">· ${_bfEsc((CATS[x.p.categorie]||{}).lbl||'')}</span><div class="cn-mut">${x.last?'dernière note le '+disp(x.last):'aucune note'}</div></div><button type="button" class="btn btn-ghost btn-xs" onclick="closeM('m-cnst');_cnOpen('${x.p.id}')">📒 Ouvrir</button></div>`).join('')}</div>`;
+  openM('m-cnst'); }
+
 // ═══ Carte « badge d'accès » de l'onglet Personnel (Bento et Cockpit) ═══
 // Bandeau de couleur vive = catégorie · statut du jour · habilitations · 3 compteurs : formations, alertes, contrat
 function _pbInk(col){ const m=String(col||'').replace('#','').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i); if(!m) return '#0a0e19'; const [r,g,b]=m.slice(1).map(h=>parseInt(h,16)); return (0.299*r+0.587*g+0.114*b)>140?'#0a0e19':'#ffffff'; }
@@ -17716,7 +17979,7 @@ function _persBadge(emp){
   return `<div class="sc pb ${emp.categorie}" style="--cat:${col};--ink:${ink}" onclick="openPanel('${emp.id}')">
     <div class="pb-top"><span title="${_bfEsc(cat.lbl||'')}">${_bfEsc(_PB_LBL[emp.categorie]||cat.lbl||emp.categorie||'')}</span><span class="pb-st" title="Aujourd'hui">${st}</span></div>
     <div class="pb-mid"><div class="pb-av">${_bfEsc(ini.toUpperCase())}</div><div class="pb-id"><b>${_bfEsc((emp.nom||'')+' '+(emp.prenom||''))}</b><span>${sub}</span></div></div>
-    ${tags||tog?`<div class="pb-tags">${tags}${tog}</div>`:'<div class="pb-tags"></div>'}
+    <div class="pb-tags">${tags}${tog}${_cnAdmin()?(()=>{ const n=_cnNotes(emp.id,new Date().getFullYear()).length; return `<button type="button" class="pb-cn" onclick="event.stopPropagation();_cnOpen('${emp.id}')" title="Carnet de suivi : faits marquants de l'année">📒${n?` ${n}`:''}</button>`; })():''}</div>
     <div class="pb-foot"><div title="Formations et autorisations à jour"><b class="${fCls}">${c.tot?c.ok+'/'+c.tot:'—'}</b>formations</div><div>${aHtml}</div><div>${kHtml}</div></div>
   </div>`;
 }
@@ -18313,6 +18576,7 @@ function openPanel(id){
     ${mC.map(c=>`<div style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)"><div style="display:flex;align-items:center;gap:7px"><div style="width:8px;height:8px;border-radius:50%;background:${c.color||'var(--t4)'}"></div><div style="font-size:12px;font-weight:700;color:var(--t1)">${_chMsnLabel(c.id)}</div></div><div style="font-size:10px;color:var(--t3);margin-top:2px;padding-left:15px">${c.debut?disp(c.debut)+(c.fin?' → '+disp(c.fin):''):''}</div></div>`).join('')}`:''}
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--glass-border)">
       <button class="btn btn-cyan btn-sm" onclick="editPersonnel('${id}')">✏ Modifier</button>
+      ${_cnAdmin()?`<button class="btn btn-ghost btn-sm" onclick="closePanel();_cnOpen('${id}')">📒 Carnet de suivi</button>`:''}
       <button class="btn btn-ghost btn-sm" onclick="closePanel();openFormModal();document.getElementById('f-emp').value='${id}'">+ Formation</button>
       ${emp.archived?`<button class="btn btn-ghost btn-sm" onclick="reintegrerPersonnel('${id}')">♻️ Réintégrer</button>`:`<button class="btn btn-ghost btn-sm" onclick="openArchive('${id}')">📦 Archiver</button>`}
       <button class="btn btn-rose btn-sm" onclick="delPersonnel('${id}')">🗑 Supprimer</button>
@@ -25810,6 +26074,8 @@ function openPrintView(html, label){
   try{ html=_bnPrintHtml(html); }catch(_){}
   // strip auto-print script éventuel (le bouton gère l'impression)
   try{ html = html.replace(/window\.onload\s*=\s*\(\)\s*=>\s*setTimeout\(\(\)\s*=>\s*window\.print\(\)\s*,\s*\d+\)/g, '0'); }catch(e){}
+  // balise d'impression mal formée laissée par certains exports (affichait un « 0 » en bas du PDF)
+  try{ html = html.replace(/<sc"\+"ript>[\s\S]*?<\/script>/g, ''); }catch(e){}
   var old=document.getElementById('print-overlay');
   if(old) old.remove();
   var ov=document.createElement('div');
@@ -29253,7 +29519,7 @@ function _bsData(mon){
   absences.sort((a,b)=>a.first-b.first||_bsNm(a.p).localeCompare(_bsNm(b.p)));
   // Intérimaires : arrivées / départs (avec les reprises après interruption)
   const arr=[], dep=[];
-  P.filter(p=>p.categorie==='interimaire').forEach(p=>{ const sg=_contratSegs(p);
+  P.filter(_intSuivi).forEach(p=>{ const sg=_contratSegs(p);
     sg.forEach((s,i)=>{ const prev=sg[i-1], next=sg[i+1];
       if(s[0]&&s[0]>=days[0]&&s[0]<=days[6]&&!(prev&&prev[1]&&fmt(addD(parseLocal(prev[1]),1))>=s[0])) arr.push({p,ds:s[0],re:!!prev});
       if(s[1]&&s[1]>=days[0]&&s[1]<=days[6]&&!(next&&next[0]&&fmt(addD(parseLocal(s[1]),1))>=next[0])) dep.push({p,ds:s[1],re:!!next}); }); });
@@ -29633,6 +29899,8 @@ const _MD_SCREENS=[
   ['airbus',/ (activite )?airbus/,'Airbus activité'],
   ['certif',/ certifying/,'Certifying Staff'],
   ['eff',/ (detail|details|explique|composition|repartition) (de |du |d )?(l )?(effectif|effectifs)/,'Détail de l\'effectif'],
+  ['cnent',/ (prepare|preparer|prepa|preparation) (l |de l )?entretien| entretien (annuel|individuel)/,'Préparer l\'entretien'],
+  ['carnet',/ carnet( de suivi)?| faits marquants/,'Carnet de suivi'],
   ['interim',/ (tableau|onglet|page|liste) (des |d )?interimaires?| interimaires? (a prolonger|en production|hors production)/,'Intérimaires'],
   ['formations',/ formations?( |$)/,'Formations'],
   ['autorisations',/ autorisations?( |$)/,'Autorisations'],
@@ -29690,7 +29958,7 @@ function _mdParse(raw){
   // Filtre de catégories (« affiche seulement les techniciens », « affiche tout le monde »)
   if((/ (seulement|que|uniquement) les /.test(nn)||/ (seulement|uniquement) $/.test(nn))&&/ (affiche|montre|garde|filtre|laisse|voir)/.test(nn)&&!(_mdTime(T).week||_mdTime(T).range||_mdTime(T).day||_mdTime(T).month)){ const cats=_MD_CATW.filter(([k,re])=>re.test(nn)).map(([k])=>k); if(cats.length) return Object.assign(P,{kind:'filter',cats}); }
   if(/ (affiche|montre|remets|mets)( moi| nous)? (de nouveau |a nouveau )?(tout le monde|toutes les categories|tous les gens|tout le personnel) /.test(nn)) return Object.assign(P,{kind:'filter',cats:'all'});
-  const isNav=_MD_NAVV.test(nn)||/^(le |la |l |les |mon |ma )?(planning|master|brief|slot|hangar|stockage|recyclage|kpi|programme|chantiers|formations|autorisations|to ?do|check ?list|personnel|tableau de bord|accueil|notice|prevision|affectations|mode tv|aeromargin|fiche)( |$)/.test(T.join(' '));
+  const isNav=_MD_NAVV.test(nn)||/ (prepare|preparer) (l |de l )?entretien /.test(nn)||/^(le |la |l |les |mon |ma )?(carnet|planning|master|brief|slot|hangar|stockage|recyclage|kpi|programme|chantiers|formations|autorisations|to ?do|check ?list|personnel|tableau de bord|accueil|notice|prevision|affectations|mode tv|aeromargin|fiche)( |$)/.test(T.join(' '));
   const isAct=(_MD_ACTV.test(T.join(' '))||/^(fais|faut|il faut|tu peux|peux tu|tu pourrais|pourrais tu|j aimerais que tu|je veux que tu|il faudrait)( me| moi| nous)? (virer|sortir|mettre|affecter|inscrire|ajouter|rajouter|supprimer|retirer|enlever|deplacer|prolonger|creer|cocher|noter|poser|placer|caler|caser|coller|bouger|renouveler|programmer|passer)( |$)/.test(T.join(' ')))&&!/^(passe en mode|mets moi sur|lance)/.test(T.join(' '));
   const isQ=_MD_QW.test(T.join(' '))||/\?/.test(raw);
   // Questions et actions : reconnues, livrées aux étapes suivantes
@@ -29698,7 +29966,7 @@ function _mdParse(raw){
   if(ppl.length&&!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sera|seront|sont) (malade|malades|en conges?|en vacances|absent|absente|absents|en arret|en deplacement|a l ecole) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&A.a==='abs') return Object.assign(P,{kind:'act',A}); }
   { const C=_mdMlCmd(P,raw)||_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))){ const O=_mdOmParse(P); if(O) return Object.assign(P,{kind:'act',A:O}); }
-  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['bs_hide','bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
+  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['cn_add','bs_hide','bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
   if(!/\?/.test(raw)&&!/^(qui|quand|combien|quel|quelle|quels|est ce|y a t il|c est quand|ou|depuis)( |$)/.test(T.join(' '))&&(/ (accident|s est (blesse|blessee|coupe|coupee|brule|brulee|tordu|tordue|cogne|cognee|pince|pincee|ecrase|ecrasee|pique|piquee|fait mal|entaille|entaillee)|est tombe|est tombee|il y a eu|on a eu) /.test(nn)||/^(accident|soin benin|petit accident) /.test(T.join(' '))||/^(ferme|fermer|clos|clore|cloture|cloturer|signale|signaler|classe|solde) /.test(T.join(' ')))){ P.raw=raw; const A=_mdSfParse(P,raw); if(A) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&(msn.length&&/ (sort|sortira|sortent|rentre|rentrera) /.test(nn)||/^(nouveau|nouvel|nouvelle|une nouvelle|un nouveau) /.test(T.join(' '))||ppl.length&&/ (a|ont) (repasse|renouvele|revalide|passe son|passe sa|passe ses|refait) /.test(nn))){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['slot_out','slot_set','pers_new','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sont|a ete|ont ete) (faite?s?|terminee?s?|finie?s?|reglee?s?|renouvelee?s?|revalidee?s?|repassee?s?) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['todo_done','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
@@ -29747,6 +30015,10 @@ function _mdNavRun(P){
   else if(scr==='sfreg'){ _sfRegOpen(); say="J'ouvre le registre sécurité."; }
   else if(scr==='omhist'){ _omHistOpen(); say="J'ouvre l'historique des ordres de mission."; }
   else if(scr==='capa'){ _capaGo(/ semaine /.test(' '+String(P.n||P.nn||P.raw||'')+' ')?'wk-capa-pop':''); say="J'ouvre Charge / Capacité techniciens."; }
+  else if(scr==='carnet'||scr==='cnent'){ const ids=P.ppl&&P.ppl[0]&&P.ppl[0].ids||[]; const e=ids.length===1?byId(ids[0]):null;
+    if(!_cnAdmin()) say="Le carnet de suivi est réservé à l'administrateur.";
+    else if(!e){ if(ids.length>1){ MD.pending={label:'choix personne',choices:ids.slice(0,5).map(id=>({l:_bfEsc(_mdPName(byId(id))),fn:()=>{ MD.pending=null; scr==='cnent'?_cnEnt(id):_cnOpen(id); }}))}; say='De qui parles-tu ?'; } else { goTab('personnel'); say='Dis-moi de qui : par exemple « ouvre le carnet de Durand ».'; } }
+    else { const y=(P.n||'').match(/ (20\d\d) /); if(scr==='cnent'){ _cnEnt(e.id,y?+y[1]:undefined); say=`Voici la préparation de l'entretien de ${_mdPName(e)}.`; } else { _cnOpen(e.id,y?+y[1]:undefined); const n=_cnNotes(e.id,y?+y[1]:new Date().getFullYear()); say=`Voici le carnet de ${_mdPName(e)} : ${n.length?(n.length>1?n.length+' faits marquants':'1 fait marquant')+' cette année':'aucun fait marquant noté cette année'}.`; } } }
   else if(scr==='eff'){ goTab('personnel'); _effToggle(true); setTimeout(()=>{ const b=document.getElementById('eff-banner'); if(b){ b.scrollIntoView({block:'start',behavior:'smooth'}); try{ _mdFlash(b); }catch(_){} } },150); const a=(S.personnel||[]).filter(p=>p.actif!==false&&!p.archived); say=`Voici le détail de l'effectif actif : ${a.length} personnes.`; }
   else if(scr==='interim'){ goTab('interim'); const A=_intAlerts(); say=`Voici les intérimaires${A.prol?` : ${A.prol} à prolonger`:''}${A.att?`${A.prol?',':' :'} ${A.att} en attente de validation`:''}.`; setTimeout(()=>{ try{ _mdFlash(document.getElementById('interimGrid')); }catch(_){} },80); }
   else if(scr==='bak'){ _bakOpen(); say="J'ouvre les copies de secours de cet appareil."; }
@@ -29859,7 +30131,7 @@ function _mdExec(P,text,how){
     if(a==='mute'){ const c=_mdCfg(); c.mute=true; try{save();}catch(_){} try{ speechSynthesis.cancel(); }catch(_){} _mdMuteBtn(); _mdReply('Voix coupée. Je continue à te répondre par écrit.',''); }
     else if(a==='unmute'){ const c=_mdCfg(); c.mute=false; try{save();}catch(_){} _mdMuteBtn(); _mdReply('Voix remise.'); }
     else if(a==='detail'){ _mdDetail(); }
-    else if(a==='help') _mdReply(`Je sais <b>répondre à tes questions</b> (« qui est absent cette semaine ? », « quand est la prochaine formation EWIS ? », « qui est sur le 55304 demain ? », « le contrat de Dupont finit quand ? », « qu'est-ce qu'il y a en position 2 jeudi ? », « est-ce que je suis en sous-effectif la semaine prochaine ? »), dis « le détail » pour que je lise les noms. Je sais <b>modifier le planning</b> après ton « oui » (« affecte Baou sur le 55304 demain », « mets Léo en visite médicale vendredi à 8h20 », « inscris Guérin à la formation EWIS mardi », « Baou est malade demain ») et <b>ton pense-bête</b> (« rappelle-moi d'appeler Larbi demain »), le <b>hangar</b> (« mets le 55283 en position 2 jeudi et vendredi », « sors le 9388 vendredi »), ta <b>to-do</b>, les <b>prolongations</b>, les <b>formations renouvelées</b>, les <b>nouveaux profils</b> et la <b>sécurité</b> (« déclare un accident sans arrêt pour Baou ce matin, coupure à la main », « combien de jours sans accident ? ») : s'il manque des informations pour le registre, je te pose les questions une par une. Je sais aussi <b>ouvrir tous les écrans</b> (« ouvre le planning de la semaine prochaine », « montre-moi le master de janvier », « ouvre la fiche de Dupont », « ouvre le brief de la semaine »…) et <b>filtrer les catégories</b> (« affiche seulement les techniciens »). Et tout le reste de l'application : <b>chantiers</b> (créer, modifier, clôturer), <b>personnel</b> (catégorie, téléphone, archiver, réintégrer), <b>congés</b> à valider, <b>check-list</b>, <b>notes</b>, <b>autorisations</b>, <b>stockage, recyclage, Airbus</b>, <b>jours fériés</b>, recopier une semaine, <b>exports PDF et Excel</b>, thème, Drive et sauvegarde. Le détail est dans la Notice, onglet Mardam.`,"Je sais répondre à tes questions, ouvrir les écrans, et piloter toute l'application : planning, chantiers, personnel, congés, check-list, sécurité, avions, exports et réglages. Je te demande toujours confirmation avant de modifier.");
+    else if(a==='help') _mdReply(`Je sais <b>répondre à tes questions</b> (« qui est absent cette semaine ? », « quand est la prochaine formation EWIS ? », « qui est sur le 55304 demain ? », « le contrat de Dupont finit quand ? », « qu'est-ce qu'il y a en position 2 jeudi ? », « est-ce que je suis en sous-effectif la semaine prochaine ? »), dis « le détail » pour que je lise les noms. Je sais <b>modifier le planning</b> après ton « oui » (« affecte Baou sur le 55304 demain », « mets Léo en visite médicale vendredi à 8h20 », « inscris Guérin à la formation EWIS mardi », « Baou est malade demain ») et <b>ton pense-bête</b> (« rappelle-moi d'appeler Larbi demain »), le <b>hangar</b> (« mets le 55283 en position 2 jeudi et vendredi », « sors le 9388 vendredi »), ta <b>to-do</b>, les <b>prolongations</b>, les <b>formations renouvelées</b>, les <b>nouveaux profils</b> et la <b>sécurité</b> (« déclare un accident sans arrêt pour Baou ce matin, coupure à la main », « combien de jours sans accident ? ») : s'il manque des informations pour le registre, je te pose les questions une par une. Je sais aussi <b>ouvrir tous les écrans</b> (« ouvre le planning de la semaine prochaine », « montre-moi le master de janvier », « ouvre la fiche de Dupont », « ouvre le brief de la semaine »…) et <b>filtrer les catégories</b> (« affiche seulement les techniciens »). Et tout le reste de l'application : <b>chantiers</b> (créer, modifier, clôturer), <b>personnel</b> (catégorie, téléphone, archiver, réintégrer), <b>congés</b> à valider, <b>check-list</b>, <b>notes</b>, <b>autorisations</b>, <b>stockage, recyclage, Airbus</b>, <b>jours fériés</b>, recopier une semaine, <b>exports PDF et Excel</b>, thème, Drive et sauvegarde. Et le <b>carnet de suivi</b> (« note pour Durand : très bon dépannage sur le 1924 », « prépare l'entretien de Durand ») et le <b>brief de la semaine</b> (« sur le brief, mets Walid chef d'équipe d'Air France », « enlève Airbus du brief »). Le détail est dans la Notice, onglet Mardam.`,"Je sais répondre à tes questions, ouvrir les écrans, et piloter toute l'application : planning, chantiers, personnel, carnet de suivi, congés, check-list, sécurité, avions, exports et réglages. Je te demande toujours confirmation avant de modifier.");
     else if(a==='reset'){ MD.ctx={last:null,at:0}; MD.pending=null; _mdReply('C\'est noté, on repart de zéro.'); }
     else if(a==='journal'){ const L=(S.mardam?.journal||[]).filter(j=>new Date(j.at).toDateString()===new Date().toDateString()); _mdReply(L.length?`Aujourd'hui j'ai traité <b>${L.length}</b> demande${L.length>1?'s':''} : `+L.slice(0,5).map(j=>_bfEsc(j.label||j.said)).join(', ')+(L.length>5?'…':'')+'. Le détail est dans mon journal.':"Je n'ai encore rien fait aujourd'hui.",null,[{l:'Voir le journal',fn:()=>{ goTab('ai'); }}]); }
     else if(a==='undo'){ _mdaUndo(); }
@@ -30228,13 +30500,13 @@ const _MDQ_RUN={
     else s=`Le contrat de ${nm} s'est terminé le ${_mdDayTxt(parseLocal(lastS[1]))}.`;
     _mdAns({say:s,html:s,view:_mdqVFiche(e)}); return 'ok'; },
   int_end(P){ const per=_mdqPer(P.tm,'month',P.n), a=fmt(per.from), b=fmt(per.to), L=[];
-    (S.personnel||[]).filter(p=>!p.archived&&p.categorie==='interimaire').forEach(p=>{ const sg=_contratSegs(p); sg.forEach((s,i)=>{ const nx=sg[i+1]; if(s[1]&&s[1]>=a&&s[1]<=b&&!(nx&&nx[0]&&fmt(addD(parseLocal(s[1]),1))>=nx[0])) L.push({p,ds:s[1]}); }); });
+    (S.personnel||[]).filter(_intSuivi).forEach(p=>{ const sg=_contratSegs(p); sg.forEach((s,i)=>{ const nx=sg[i+1]; if(s[1]&&s[1]>=a&&s[1]<=b&&!(nx&&nx[0]&&fmt(addD(parseLocal(s[1]),1))>=nx[0])) L.push({p,ds:s[1]}); }); });
     L.sort((x,y)=>x.ds.localeCompare(y.ds)); const s=L.length?`${_mdqPl(L.length,'intérimaire')} ${L.length>1?'terminent':'termine'} ${per.lbl}.`:`Aucun intérimaire ne termine ${per.lbl}.`;
-    _mdAns({say:s,html:`<b>${s}</b>`,items:L.map(x=>`${_bfEsc(_mdPName(x.p))} — dernier jour ${_mdqSh(parseLocal(x.ds))}`),title:"Fins d'intérim",view:_mdqVTab('personnel','Voir le personnel')}); return 'ok'; },
+    _mdAns({say:s,html:`<b>${s}</b>`,items:L.map(x=>`${_bfEsc(_mdPName(x.p))} — dernier jour ${_mdqSh(parseLocal(x.ds))}`),title:"Fins d'intérim",view:_mdqVTab('interim','Voir les intérimaires')}); return 'ok'; },
   int_start(P){ const per=_mdqPer(P.tm,'month',P.n), a=fmt(per.from), b=fmt(per.to), L=[];
-    (S.personnel||[]).filter(p=>!p.archived&&p.categorie==='interimaire').forEach(p=>{ const sg=_contratSegs(p); sg.forEach((s,i)=>{ const pv=sg[i-1]; if(s[0]&&s[0]>=a&&s[0]<=b&&!(pv&&pv[1]&&fmt(addD(parseLocal(pv[1]),1))>=s[0])) L.push({p,ds:s[0],re:!!pv}); }); });
+    (S.personnel||[]).filter(_intSuivi).forEach(p=>{ const sg=_contratSegs(p); sg.forEach((s,i)=>{ const pv=sg[i-1]; if(s[0]&&s[0]>=a&&s[0]<=b&&!(pv&&pv[1]&&fmt(addD(parseLocal(pv[1]),1))>=s[0])) L.push({p,ds:s[0],re:!!pv}); }); });
     L.sort((x,y)=>x.ds.localeCompare(y.ds)); const s=L.length?`${_mdqPl(L.length,'intérimaire')} ${L.length>1?'arrivent':'arrive'} ${per.lbl}.`:`Aucune arrivée d'intérimaire ${per.lbl}.`;
-    _mdAns({say:s,html:`<b>${s}</b>`,items:L.map(x=>`${_bfEsc(_mdPName(x.p))} — ${x.re?'reprise':'arrivée'} le ${_mdqSh(parseLocal(x.ds))}`),title:"Arrivées d'intérimaires",view:_mdqVTab('personnel','Voir le personnel')}); return 'ok'; },
+    _mdAns({say:s,html:`<b>${s}</b>`,items:L.map(x=>`${_bfEsc(_mdPName(x.p))} — ${x.re?'reprise':'arrivée'} le ${_mdqSh(parseLocal(x.ds))}`),title:"Arrivées d'intérimaires",view:_mdqVTab('interim','Voir les intérimaires')}); return 'ok'; },
   pos(P){ const per=_mdqPer(P.tm,'day',P.n), pos=P.q.pos; const days=_mdqDays(per.from,per.to,true); const segs=[];
     days.forEach(d=>{ const inf=_hgInfo(_hgAtX(pos,fmt(d))); const k=inf?inf.msn:''; const l=segs[segs.length-1]; if(l&&l.k===k) l.to=d; else segs.push({k,inf,from:d,to:d}); });
     const one=segs.length===1, sg=segs[0], txt=x=>x.inf?`le ${x.inf.type} MSN ${x.inf.msn}${x.inf.client?' ('+x.inf.client+')':''}`:'rien (libre)';
@@ -30963,7 +31235,7 @@ Object.assign(_MDA_LBL,{ch_new:'créer un chantier',ch_upd:'modifier un chantier
   conge_ok:'valider des congés',conge_ko:'refuser des congés',cl_add:'ajouter à la check-list',cl_done:'cocher la check-list',cl_del:'retirer de la check-list',
   nt_done:'cocher une note',nt_del:'supprimer une note',form_done:'formation faite',aut_add:'ajouter une autorisation',aut_del:'supprimer une autorisation',
   sf_start:'départ des compteurs sécurité',sf_act_add:'ajouter une action sécurité',sf_act_done:'action sécurité faite',
-  bs_chef:'chef d\'équipe du brief',bs_hide:'chantiers du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
+  cn_add:'fait marquant au carnet',bs_chef:'chef d\'équipe du brief',bs_hide:'chantiers du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
   sto_new:'entrer un avion en stockage',sto_out:'départ d\'un avion',sto_rec:'stockage vers recyclage',rec_new:'entrer un avion au recyclage',ab_new:'ajouter un MSN Airbus',gas_pull:'récupérer depuis le Drive'});
 Object.assign(_MDQ_LBL,{pushback:'qui a le pushback',stock:'avions en stockage, recyclage, Airbus',crs:'qui peut signer le CRS',cl_today:'check-list du jour',conge_req:'demandes de congé'});
 // ── Outils ──
@@ -31013,6 +31285,7 @@ function _mdV2Parse(P,raw){
   if(has(/ (recupere|recuperer|rapatrie|telecharge|recharge|restaure|reprends) /)&&has(/ drive /)) return {a:'gas_pull'};
   if(has(/ (jour ferie|jours feries|ferie) /)) return {a:del?'hol_del':'hol_add'};
   if(has(/ brief /)&&has(/ (chef|chefs|chef d equipe|responsable|back up|backup|remplacant|remplace) /)) return {a:'bs_chef'};
+  if(per&&!del&&(has(/ (carnet de suivi|carnet|fait marquant|faits marquants) /)||/^ (mardam )?(note|notes|ecris|marque) pour /.test(nn))&&!has(/ (ouvre|ouvrir|montre|affiche|prepare|preparer|voir) /)) return {a:'cn_add'};
   if(has(/ brief /)&&has(/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher|remets|remettre|affiche|afficher|rajoute|rajouter|ajoute|ajouter) /)) return {a:'bs_hide'};
   if(has(/ (copie|copier|recopie|recopier|duplique|dupliquer|reprends|reporte|reporter) /)&&has(/ semaine /)&&!has(/ (to ?do|tache) /)) return {a:'week_copy'};
   // Sécurité : compteurs, actions correctives
@@ -31225,6 +31498,20 @@ Object.assign(_MDA_BUILD,{
     const after=_mdaCp(x.e); after.actions=after.actions.map(a=>a.id===x.a.id?Object.assign({},a,{done:true,doneDate:fmt(new Date())}):a);
     return {changes:[],objs:[{coll:'safety',id:x.e.id,before:_mdaCp(x.e),after}],view:'sf',sfId:x.e.id,lines:[`Action : <b>${_V2_E(x.a.txt)}</b>${x.a.resp?' · '+_V2_E(x.a.resp):''}`,`Événement du ${disp(x.e.date)} · ${_V2_E(_sfName(x.e))}`],say:`Je note l'action « ${x.a.txt} » comme faite.`}; },
   // ─── Jours fériés, semaine ───
+  cn_add(P,text,how,A,nn,tm){ if(!_cnAdmin()) return {err:'Le carnet de suivi est réservé à l\'administrateur.'};
+    const E=_mdaPeople(P,text,how); if(!E) return null; if(E.length>1) return {err:'Un fait marquant à la fois : dis-le pour une seule personne.'}; const e=E[0];
+    let t=String(P.raw||text); const ci=t.indexOf(':'); if(ci>=0) t=t.slice(ci+1);
+    else { t=t.replace(/^\s*(mardam[ ,]*)?(note|notes|écris|ecris|marque|ajoute|rajoute)?\s*(un |une )?(fait marquant|note)?\s*(pour|à|a|sur|dans le carnet de|au carnet de|dans son carnet)?\s*/i,'');
+      for(let k=0;k<3;k++) [e.nom,e.prenom].filter(Boolean).forEach(w=>{ t=t.replace(new RegExp('^\\s*'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[ ,:]*','i'),''); });
+      t=t.replace(/^\s*(dans (le|son) carnet( de suivi)?|au carnet|fait marquant)\s*[:,]?\s*/i,''); }
+    t=t.replace(/\b(c'?est|en) (positif|négatif|negatif|neutre)\b[.!]?/ig,'').replace(/^[\s,:;-]+|[\s.;]+$/g,'').trim();
+    if(t.length<3) return _mdaAsk(text,how,`Qu'est-ce que je note pour ${_bfEsc(_mdPName(e))} ?`,`Qu'est-ce que je note pour ${_mdPName(e)} ?`);
+    t=t.charAt(0).toUpperCase()+t.slice(1);
+    const n0=' '+_mdNorm(String(P.raw||text))+' ', tone=/ (negatif|a ameliorer) /.test(n0)?'neg':/ positif /.test(n0)?'pos':/ neutre /.test(n0)?'neu':_cnTone(t), th=_cnTheme(t), d=tm.day?fmt(tm.day.d):fmt(new Date()), me=_cnMe();
+    const note={id:uid(),empId:e.id,d,tone,theme:th==='Autre'?'Autre':th,t,by:me.login,byNom:me.nom,ts:new Date().toISOString()}, T=_CN_TONE[tone];
+    return {changes:[],mut:()=>{ _cnAll().push(note); },viewObj:{l:'Voir le carnet',fn:()=>_cnOpen(e.id,+d.slice(0,4))},
+      lines:[`📒 Carnet de ${_V2_E(_mdPName(e))} · ${disp(d)}`,`${T.i} <b>${T.l}</b> · ${_V2_E(note.theme)}`,`« ${_V2_E(t)} »`,'<span class="bv-mut">Si le ton n\'est pas le bon, dis « non » puis redis la phrase avec « c\'est positif », « c\'est négatif » ou « c\'est neutre ».</span>'],
+      say:`Je note dans le carnet de ${_mdPName(e)}, ${tone==='pos'?'en positif':tone==='neg'?'en point à améliorer':'en neutre'} : ${t}.`}; },
   bs_hide(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), L=_bsData(mon).chantiers; if(!L.length) return {err:`Aucun chantier planifié la semaine ${wkN(mon)}.`};
     const hide=/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher) /.test(nn), ms=(P.msn&&P.msn[0]&&String(P.msn[0].msn||P.msn[0]))||(nn.match(/ (\d{3,5}) /)||[])[1];
     let C=ms?L.filter(x=>String(x.s||'').includes('MSN '+ms)):[];
@@ -31608,10 +31895,10 @@ function _mdBenchCases(){
       [`archive ${c.nom}, démission`,act('pers_arch')],[`passe ${b.nom} hors production`,act('pers_hp')],[`le numéro de ${b.nom} c'est 06 12 34 56 78`,act('pers_upd')],[`valide les congés de ${a.nom}`,act('conge_ok')],[`refuse la demande de congé de ${b.nom}`,act('conge_ko')],
       ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],["supprime mon pense-bête où j'avais écrit rendez-vous médical demain à 18h00",act('nt_del')],['rajoute dans mon pense-bête appeler Larbi',act('note')],
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
-      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['enlève Airbus du brief',act('bs_hide')],['remets le 33973 sur le brief',act('bs_hide')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
+      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['enlève Airbus du brief',act('bs_hide')],['note pour Durand : très bon dépannage sur le train du 1924',act('cn_add')],['fait marquant pour Durand, en retard ce matin',act('cn_add')],['remets le 33973 sur le brief',act('bs_hide')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
-      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
+      [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre le carnet de Durand",p=>p.kind==='nav'&&p.screen==='carnet'],["prépare l'entretien de Durand",p=>p.kind==='nav'&&p.screen==='cnent'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
       ['qui a le pushback ?',q('pushback')],["combien d'avions en stockage ?",q('stock')],['qui peut signer le CRS demain ?',q('crs')],["qu'est-ce qu'il me reste dans la check-list ?",q('cl_today')],
       ['mets '+a.nom+' en congé du 4 au 18 janvier',p=>p.kind==='act'&&p.A.a==='abs'&&p.tm&&p.tm.range&&p.tm.range.from.getMonth()===0]]; })(),
     ["Fais moi apparaître l'écran des chiffres clés ?",nav('kpi')],['balance moi les stats',nav('kpi')],["Remonte moi à la vue d'ensemble du mois de février.",nav('master',p=>p.month&&p.month.m===1)],
