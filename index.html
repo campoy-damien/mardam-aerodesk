@@ -2581,11 +2581,36 @@ body.th-bento .af-cpf button{border-radius:999px}
 .bs-lbl{display:block;font-size:12px;font-weight:700;margin-bottom:6px;opacity:.9}.bs-lbl small{font-weight:500;opacity:.7}
 .bs-msgrow{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
 .bs-msgrow textarea{flex:1;min-height:64px;resize:vertical;font:inherit;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:10px}
+.bs-edw{flex:1;min-width:0;display:flex;flex-direction:column}
+.bs-tb{position:relative;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 8px;border:1px solid rgba(128,140,160,.3);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(128,140,160,.08)}
+.bs-tbb{height:28px;min-width:28px;padding:0 9px;border-radius:7px;border:1px solid rgba(128,140,160,.35);background:rgba(128,140,160,.12);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.bs-tbb:hover{background:rgba(128,140,160,.24)}
+.bs-tbb.on{background:rgba(0,190,255,.2);border-color:rgba(0,190,255,.6)}
+.bs-tbs{width:1px;height:20px;background:rgba(128,140,160,.35);margin:0 2px}
+.bs-tbl{font-size:12.5px;opacity:.8}
+.bs-sw{width:22px;height:22px;border-radius:6px;border:1px solid rgba(150,160,180,.7);cursor:pointer;padding:0;flex:none}
+.bs-sw.none{background:#fff linear-gradient(135deg,transparent 44%,#d62828 44%,#d62828 56%,transparent 56%)}
+.bs-ed{min-height:84px;max-height:240px;overflow:auto;padding:10px 12px;background:#fff8e1;color:#2b2f38;font-size:13.5px;line-height:1.55;border:1px solid rgba(128,140,160,.3);border-radius:0 0 10px 10px;outline:none;word-break:break-word;-webkit-user-select:text;user-select:text}
+.bs-ed:focus{box-shadow:0 0 0 2px rgba(0,190,255,.45)}
+.bs-ed:empty:before{content:attr(data-ph);color:#9a8a5a}
+.bs-pic{position:absolute;top:100%;left:8px;z-index:40;display:grid;grid-template-columns:repeat(8,36px);gap:3px;padding:8px;background:#fff;border:1px solid #d5dce6;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.bs-pic button{width:36px;height:36px;font-size:20px;border:0;background:transparent;border-radius:8px;cursor:pointer}
+.bs-pic button:hover{background:#eef2f7}
+.bs-phs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bs-ph{position:relative;width:136px;display:flex;flex-direction:column;gap:4px}
+.bs-ph img,.bs-phx{width:136px;height:94px;object-fit:cover;border-radius:8px;background:#e9edf3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;color:#5a6b85}
+.bs-phx small{font-size:10.5px}
+.bs-ph input{height:26px;font-size:11.5px;padding:2px 7px;border-radius:7px;width:100%;box-sizing:border-box}
+.bs-phrm{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:7px;border:0;background:rgba(15,30,61,.78);color:#fff;cursor:pointer;font-size:13px}
+.bs-phmsg{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:rgba(255,180,64,.12);border:1px solid rgba(255,180,64,.35);font-size:12.5px;line-height:1.5}
+.bs-pglbl{margin:14px 0 6px;font-size:12px;font-weight:700;opacity:.7}
+.bsph-th{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.bsph-th img{width:84px;height:62px;object-fit:cover;border-radius:7px}
+.bsph-q{margin:4px 0 6px;font-size:14px}.bsph-n{margin:0 0 6px;font-size:12.5px;opacity:.75}
 .bs-prev{background:#e9edf3;border-radius:12px;padding:10px;max-height:62vh;overflow:auto}
 .bs-prev svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 body.th-bento .bs-prev{border-radius:18px;background:rgba(255,255,255,.06)}
 body.th-bento .bs-msgrow textarea{border-radius:14px}
-@media(max-width:760px){.bs-msgrow{flex-direction:column}.bs-msgrow .btn{align-self:flex-end}.bs-prev{padding:6px;max-height:none}}
+@media(max-width:760px){.bs-msgrow{flex-direction:column}.bs-edw{width:100%}.bs-pic{grid-template-columns:repeat(6,36px)}.bs-msgrow .btn{align-self:flex-end}.bs-prev{padding:6px;max-height:none}}
 
 /* ═══ 🎙 Mardam ═══ */
 .dk-sq.md-tile{background:linear-gradient(160deg,#ff9fd0,#8f7bff 55%,#3fd0ff)}.dk-sq.md-tile svg{inset:20%;width:60%;height:60%;color:#fff}
@@ -4297,6 +4322,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
+        • <strong style="color:#ffd060">🖍 Brief de la semaine : infos production en couleur, photos et page 2</strong> — barre d'outils au-dessus des infos : <b>gras</b>, <b>surligneur</b> (jaune, vert, rose, bleu), <b>couleur du texte</b>, <b>pictogrammes</b>, puces et <b>📷 photos</b> (appareil photo ou galerie, 6 au plus, avec légende). « <b>📄 Page 2</b> » met les infos en grand et les photos sur une deuxième page paysage ; la page 1 garde le début des infos. Ajouter une photo active la page 2. Le PDF fait alors 2 pages, l'image 2 fichiers. Les photos restent <b>sur l'appareil où tu les as ajoutées</b> (elles ne passent pas par le Drive) : fais le PDF depuis cet appareil. Une fois la semaine passée, l'appli te demande si le brief a été envoyé avant de supprimer les photos ; le brief signale ensuite les photos supprimées. À la voix : « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES », « mets le brief sur deux pages ».<br>
         • <strong style="color:#ff9a3c">👷 Brief de la semaine : intérimaires hors production retirés</strong> — un intérimaire que tu as passé <b>hors production</b> à la main n'apparaît plus dans les arrivées / départs du brief, ni dans les réponses de Mardam (« quels intérimaires finissent ce mois-ci ? »). Ceux passés hors production tout seuls en fin de contrat restent suivis, puisqu'ils reviennent tout seuls s'ils sont prolongés.<br>
         • <strong style="color:#7fd4ff">📒 Carnet de suivi des personnes</strong> — bouton 📒 sur chaque carte de Personnel (et dans la fiche) : les faits marquants de l'année (👍 positif, ⚠️ à améliorer, ℹ️ neutre, avec un thème), écrits ou dictés, et l'historique automatique (formations et autorisations obtenues, périodes de formation et de déplacement, registre sécurité, jours par chantier, présence). « 📋 Préparer l'entretien » : synthèse de l'année, résumé par l'IA en option (noms masqués), conclusions, promotion, objectifs, et PDF. Rappel discret sur le tableau de bord en début de mois. À la voix : « note pour Durand : très bon dépannage sur le 1924 », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Réservé à l'administrateur.<br>
         • <strong style="color:#ffd060">🗓 Brief de la semaine : chantiers au choix, chefs d'équipe modifiables, textes en entier</strong> — « ✈️ Chantiers et chefs d'équipe sur le brief » : décoche un chantier pour le retirer du brief de la semaine (à la voix : « enlève Airbus du brief », « remets le 33973 sur le brief »). Le détail des cartes ne répète plus le client, l'avion et le MSN. Le même encadré permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
@@ -4397,7 +4423,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Ratio charge/capacité</strong> — aperçu de la semaine en cours<br>
         • <strong style="color:#ffd060">Chantiers en cours</strong> — statut rapide<br>
         • <strong style="color:#ffd060">🎨 Fond d'écran</strong> — bouton en haut de l'app pour choisir l'ambiance (couleurs, nébuleuse, blueprint, réacteur, turbine, ATR, 737… ou aucun)
-        • <strong style="color:#ffd060">🗓 Brief de la semaine</strong> — page A4 pour le personnel après la réunion de production (PDF ou image). L'encadré « ✈️ Chantiers et chefs d'équipe sur le brief » permet de <b>décocher un chantier</b> pour le retirer et de <b>changer le chef d'équipe affiché</b> (un back-up, un remplaçant), seulement pour cette semaine ; ↺ remet celui de l'appli. Les textes sont toujours écrits en entier, sans « … ».<br>
+        • <strong style="color:#ffd060">🗓 Brief de la semaine</strong> — page A4 pour le personnel après la réunion de production (PDF ou image). L'encadré « ✈️ Chantiers et chefs d'équipe sur le brief » permet de <b>décocher un chantier</b> pour le retirer et de <b>changer le chef d'équipe affiché</b> (un back-up, un remplaçant), seulement pour cette semaine ; ↺ remet celui de l'appli. Les textes sont toujours écrits en entier, sans « … ». <b>Infos production</b> : barre d'outils pour le gras, le surligneur, la couleur, les pictogrammes, les puces et les <b>📷 photos</b> (6 au plus, avec légende). « <b>📄 Page 2</b> » met les infos en grand et les photos sur une deuxième page (PDF de 2 pages, 2 images) ; ajouter une photo l'active. Les photos restent sur l'appareil où tu les as ajoutées. Une fois la semaine passée, l'appli demande si le brief a été envoyé avant de les supprimer, et le brief signale ensuite les photos supprimées.<br>
         • <strong style="color:#ffd060">📒 Rappel du carnet de suivi</strong> — du 1er au 10 du mois, un bandeau discret compte les personnes sans fait marquant noté depuis 3 mois ; « Voir » les liste (les plus anciennes en premier), « Plus tard » le masque jusqu'au mois suivant.<br>
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,210,255,0.05);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Se met à jour automatiquement à chaque ouverture.</div>
       </div>
@@ -4779,7 +4805,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         • <strong style="color:#ffd060">Ordres de mission</strong> — « l'ODM de Yosmel pour Delta Leap est fait », « pas besoin d'ODM pour Julien », « quels ordres de mission sont à faire ? », « ouvre l'historique des ordres de mission ».<br>
         • <strong style="color:#ffd060">Questions en plus</strong> — « qui a le pushback ? », « combien d'avions en stockage ? », « qui peut signer le CRS demain ? », « qu'est-ce qu'il me reste dans la check-list ? », « des demandes de congé en attente ? ».<br>
         • <strong style="color:#ffd060">Carnet de suivi</strong> — « note pour Durand : très bon dépannage sur le 1924 », « note pour Durand : arrivé en retard ce matin, c'est négatif », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». « Annule » retire la dernière note.<br>
-        • <strong style="color:#ffd060">Brief de la semaine</strong> — « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ».<br>
+        • <strong style="color:#ffd060">Brief de la semaine</strong> — « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ». Infos production : « ajoute aux infos production : nacelle le 17 et 18 décembre en rouge », « surligne CACES en vert », « mets réunion QSE en bleu dans les infos production », « mets le brief sur deux pages », « supprime les photos du brief ».<br>
         • <strong style="color:#ffd060">Effectif, intérim, capacité</strong> — « montre-moi le détail de l'effectif », « ouvre le tableau des intérimaires », « qui sont les prestataires », « combien de prestataires la semaine prochaine », « quel est l'écart cette semaine », « ouvre la charge capacité de cette semaine », « ouvre les copies de secours ».<br>
         • <strong style="color:#ffd060">Garde-fous</strong> — suppression définitive et récupération depuis le Drive : double confirmation (« je confirme »). Restaurer une sauvegarde, importer le fichier RH ou un pointage : Mardam ouvre le bouton pour choisir le fichier. Les comptes et les mots de passe ne se gèrent jamais à la voix. Une annulation de clôture, de création de chantier ou d'avion n'est possible que tant que l'application n'a pas été rechargée.
         <div style="margin-top:10px;padding:8px 12px;background:rgba(41,121,255,0.06);border-left:3px solid #34c759;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">🔒 <strong>Ce qui sort de l'application</strong> — uniquement ta phrase, envoyée à l'IA <b>seulement si l'app ne l'a pas comprise seule</b>, avec les noms des personnes et les MSN remplacés par des codes ([P1], [A1]). Aucun fichier, aucun planning, aucune liste du personnel. La dictée passe par le service vocal de l'appareil (Apple ou Microsoft). Les réponses sont toujours calculées par l'app sur tes données : l'IA n'invente rien et ne modifie rien.</div>
@@ -5248,9 +5274,9 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
     <button class="btn btn-ghost btn-sm" onclick="openBriefWeek()">Cette semaine</button>
   </div>
   <label class="bs-lbl">📣 Infos de la réunion de production <small>(consignes, sécurité, infos de la semaine — gardées pour cette semaine)</small></label>
-  <div class="bs-msgrow"><textarea id="bs-msg" rows="3" placeholder="Ex : Rappel sécurité : port des EPI obligatoire en zone hangar…" oninput="_bsMsgInput(this.value)"></textarea><button class="btn btn-ghost btn-sm" onclick="_bsMsgPrev()" title="Reprendre le message de la semaine précédente">↺ Reprendre</button></div>
+  <div class="bs-msgrow"><div class="bs-edw"><div class="bs-tb" id="bs-tb" onmousedown="if(event.target.closest('button'))event.preventDefault()"><button type="button" class="bs-tbb" onclick="_bsCmd('bold')" title="Gras (sélectionne le texte d'abord)"><b>G</b></button><span class="bs-tbs"></span><span class="bs-tbl" title="Surligner">🖍</span><button type="button" class="bs-sw" style="background:#ffe45c" title="Surligner en jaune" onclick="_bsCmd('hl','#ffe45c')"></button><button type="button" class="bs-sw" style="background:#b9f3a1" title="Surligner en vert" onclick="_bsCmd('hl','#b9f3a1')"></button><button type="button" class="bs-sw" style="background:#ffc4df" title="Surligner en rose" onclick="_bsCmd('hl','#ffc4df')"></button><button type="button" class="bs-sw" style="background:#bde3ff" title="Surligner en bleu" onclick="_bsCmd('hl','#bde3ff')"></button><button type="button" class="bs-sw none" title="Enlever le surlignage" onclick="_bsCmd('hl','transparent')"></button><span class="bs-tbs"></span><span class="bs-tbl" title="Couleur du texte"><b>A</b></span><button type="button" class="bs-sw" style="background:#d62828" title="Texte en rouge" onclick="_bsCmd('fc','#d62828')"></button><button type="button" class="bs-sw" style="background:#e8730c" title="Texte en orange" onclick="_bsCmd('fc','#e8730c')"></button><button type="button" class="bs-sw" style="background:#1f9d55" title="Texte en vert" onclick="_bsCmd('fc','#1f9d55')"></button><button type="button" class="bs-sw" style="background:#1f6fd6" title="Texte en bleu" onclick="_bsCmd('fc','#1f6fd6')"></button><button type="button" class="bs-sw" style="background:#1d2433" title="Texte en noir" onclick="_bsCmd('fc','#1d2433')"></button><span class="bs-tbs"></span><button type="button" class="bs-tbb bs-picb" onclick="_bsPicto(this)" title="Insérer un pictogramme">⚠️ Pictos ▾</button><button type="button" class="bs-tbb" onclick="_bsCmd('txt','• ')" title="Ajouter une puce">• Puce</button><button type="button" class="bs-tbb" onclick="_bsCmd('removeFormat')" title="Enlever gras, couleur et surlignage du texte sélectionné">✕ Mise en forme</button><span class="bs-tbs"></span><button type="button" class="bs-tbb" id="bs-phbtn" onclick="document.getElementById('bs-phin').click()" title="Ajouter des photos : appareil photo ou galerie">📷 Photo</button><button type="button" class="bs-tbb bs-p2" id="bs-p2" onclick="_bsP2Toggle()" title="Infos en grand et photos sur une page 2">📄 Page 2 : non</button><input type="file" id="bs-phin" accept="image/*" multiple hidden onchange="_bsPhAdd(this.files);this.value=''"></div><div id="bs-ed" class="bs-ed" contenteditable="true" data-ph="Ex : ⚠️ Rappel sécurité : port des EPI obligatoire en zone hangar…" oninput="_bsEdInput()" onpaste="_bsEdPaste(event)" onblur="_bsEdFlush()"></div><div id="bs-phs" class="bs-phs" style="display:none"></div></div><button class="btn btn-ghost btn-sm" onclick="_bsMsgPrev()" title="Reprendre le message de la semaine précédente">↺ Reprendre</button></div>
   <details id="bs-chefs" class="bs-chefs"><summary>✈️ Chantiers et chefs d'équipe sur le brief <small>— choisis les chantiers affichés et change le chef (remplaçant, back-up…) pour cette semaine, sans rien changer dans l'appli</small></summary><div id="bs-chefs-l"></div><datalist id="bs-chef-dl"></datalist></details>
-  <div id="bs-prev" class="bs-prev"></div>
+  <div id="bs-phmsg" class="bs-phmsg" style="display:none"></div><div id="bs-prev" class="bs-prev"></div>
   <div class="mfooter">
     <button class="btn btn-ghost" onclick="closeM('m-bsem')">Fermer</button>
     <button class="btn btn-ghost" onclick="briefWeekPNG()" title="Image PNG pour WhatsApp / téléphone">🖼 Image</button>
@@ -9525,7 +9551,7 @@ const GUIDE_DATA = {
   "Tableau de bord": { icon:"🏠", color:"#60b4ff", steps:[
     {t:"À quoi ça sert", d:"Le <b>Tableau de bord</b> est la page d'accueil : vue d'ensemble de l'activité du jour, raccourcis et <b>alertes</b> (expirations proches, chantiers en manque d'effectif, congés à valider).", ill:null},
     {t:"Naviguer", d:"Les <b>familles d'onglets</b> en haut (Pilotage, Planning, Avions, Personnel, Outils) regroupent les pages. Clique une famille puis le sous-onglet voulu.", ill:null},
-    {t:"Brief de la semaine", d:"Le bouton <b>🗓 Brief de la semaine</b> (tableau de bord, ou Ctrl + K) prépare une page A4 à envoyer au personnel de production : tes <b>infos de la réunion</b>, le schéma et les positions du hangar du lundi au dimanche, les <b>chantiers avec leur chef d'équipe</b>, les formations, les absences (la maladie reste « Absent »), les arrivées / départs d'intérimaires et les visites médicales. Sous le schéma, chaque position liste <b>tous les avions de la semaine avec leurs jours</b> (ex. MSN 4410 lun. → mar., puis MSN 9388 mer. → dim.) ; le chef d'équipe affiché est celui de la <b>fiche du chantier</b> (sinon le chef le plus présent au planning). ◀ ▶ pour changer de semaine ; <b>🖼 Image</b> pour WhatsApp, <b>📄 PDF</b> pour le mail. L'encadré <b>✈️ Chantiers et chefs d'équipe sur le brief</b> permet de <b>décocher un chantier</b> et de <b>changer le chef d'équipe affiché</b> (un back-up…), pour cette semaine seulement ; ↺ remet celui de l'appli. Les textes sont écrits en entier, sans « … »."},
+    {t:"Brief de la semaine", d:"Le bouton <b>🗓 Brief de la semaine</b> (tableau de bord, ou Ctrl + K) prépare une page A4 à envoyer au personnel de production : tes <b>infos de la réunion</b>, le schéma et les positions du hangar du lundi au dimanche, les <b>chantiers avec leur chef d'équipe</b>, les formations, les absences (la maladie reste « Absent »), les arrivées / départs d'intérimaires et les visites médicales. Sous le schéma, chaque position liste <b>tous les avions de la semaine avec leurs jours</b> (ex. MSN 4410 lun. → mar., puis MSN 9388 mer. → dim.) ; le chef d'équipe affiché est celui de la <b>fiche du chantier</b> (sinon le chef le plus présent au planning). ◀ ▶ pour changer de semaine ; <b>🖼 Image</b> pour WhatsApp, <b>📄 PDF</b> pour le mail. L'encadré <b>✈️ Chantiers et chefs d'équipe sur le brief</b> permet de <b>décocher un chantier</b> et de <b>changer le chef d'équipe affiché</b> (un back-up…), pour cette semaine seulement ; ↺ remet celui de l'appli. Les textes sont écrits en entier, sans « … ». Au-dessus des infos : <b>gras</b>, <b>surligneur</b>, <b>couleurs</b>, <b>pictos</b>, puces et <b>📷 photos</b>. « <b>📄 Page 2</b> » met les infos en grand et les photos sur une page 2 (PDF de 2 pages). Les photos restent sur l'appareil où tu les as ajoutées ; la semaine passée, l'appli demande si le brief a été envoyé avant de les supprimer."},
     {t:"Brief du jour", d:"Le bouton <b>☀️ Brief du jour</b> ouvre le point du jour : chiffres clés, <b>📣 message du brief</b> (consigne sécurité ou info du jour, enregistrée pour la date et imprimée), <b>chantiers en cartes</b> (chef d'équipe, équipe en trigrammes — inspecteurs en cyan —, effectif / besoin, avancement), présences & mouvements, formations et visites, <b>✈️ entrées / sorties d'avions</b> à 7 jours, échéances et tâches. Les rubriques vides sont masquées. Flèches pour changer de jour, <b>🖨 Imprimer / PDF</b> pour le partager.", ill:null},
     {t:"Météo et alertes", d:"Le brief affiche la <b>météo de Francazal</b> (modèles Météo-France via Open-Meteo) : conditions actuelles, 4 jours et le déroulé heure par heure. Des <b>bandeaux d'alerte</b> apparaissent en cas de <b>risque d'orage</b> ⛈️, <b>vent fort / coup de vent / tempête</b> 💨🌪️ (rafales ≥ 60 / 80 / 100 km/h), de rafales au-dessus du <b>seuil nacelles</b> (réglable, 45 km/h par défaut), de brouillard ou de gel — pour le jour du brief et le lendemain. Lien direct vers la <b>vigilance officielle Météo-France</b>. Connexion Internet nécessaire.", ill:null},
     {t:"Suivre les avions", d:"Dans le brief, rubrique <b>📡 Suivi des avions</b> : tape une <b>immatriculation</b> (F-HBNA, EC-NAZ…) ou un <b>n° de vol</b> (AFR1234…) puis <b>Entrée</b> — l'app reconnaît le type et ouvre l'avion ou le vol sur <b>Flightradar24</b>. Les recherches récentes restent en raccourcis (✕ pour les retirer). Le bouton <b>📡 Radar LFBF</b> ouvre Flightradar24 centré sur Francazal, et la carte <b>Trafic en direct</b> (▶ Afficher la carte) montre les avions en vol autour du site directement dans le brief. <b>⛶ Plein écran</b> agrandit le brief sur tout l'écran.", ill:null},
@@ -9601,7 +9627,7 @@ const GUIDE_DATA = {
     {t:"Check-list, notes, autorisations", d:"« Ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h », « coche les extincteurs », « la note Larbi est faite », « ajoute le pushback à Baou jusqu'au 30 juin », « Baou a fait sa formation EWIS ».", ill:null},
     {t:"Avions, planning, exports", d:"« Rentre le MSN 5566 ATR 72 en stockage », « le 4321 quitte le site », « copie cette semaine sur la semaine prochaine », « ajoute un jour férié le 26 décembre », « exporte le planning en PDF », « passe en thème Bento », « envoie tout sur le Drive ».", ill:null},
     {t:"Garde-fous", d:"Suppressions définitives et récupération depuis le Drive : double confirmation. Comptes et mots de passe : jamais à la voix. Les fichiers (sauvegarde, RH, pointage) se choisissent avec le bouton que Mardam affiche.", ill:null},
-    {t:"Carnet et brief", d:"« Note pour Durand : arrivé en retard ce matin, c'est négatif », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Brief de la semaine : « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ».", ill:null},
+    {t:"Carnet et brief", d:"« Note pour Durand : arrivé en retard ce matin, c'est négatif », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Brief de la semaine : « sur le brief, mets Walid Rahali chef d'équipe d'Air France », « enlève Airbus du brief », « remets le 33973 sur le brief ». Infos production : « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES », « mets le brief sur deux pages ».", ill:null},
   ]},
   "Simulation": { icon:"🧪", color:"#60ffd0", steps:[
     {t:"À quoi ça sert", d:"La <b>Simulation</b> (famille Outils) permet de <b>tester un scénario</b> (charge, affectations) sans toucher au planning réel.", ill:null},
@@ -10300,6 +10326,7 @@ function _ratioRender(){
   }).join(''):'<div style="color:var(--t3);font-size:12px;padding:12px 4px">Aucun résultat.</div>';
 }
 function renderDash(){
+  if(!window._bsPhChk){ window._bsPhChk=1; setTimeout(()=>{ try{ _bsPhCheck(); }catch(_){} },6000); }
   try{ _briefBadge(); }catch(_){}
   try{ _ntRender(); }catch(e){ console.warn('notes:',e); }
   try{ if(typeof _docRender==='function') _docRender(); }catch(_){}
@@ -29527,7 +29554,7 @@ function _bsData(mon){
   // Visites médicales
   const vm=[]; P.forEach(p=>days.forEach((ds,i)=>['AM','PM'].forEach(h=>{ const e=cell(p,ds,h); if(e&&e.vm) vm.push({p,i,t:String(e.vm)}); })));
   vm.sort((a,b)=>a.i-b.i||a.t.localeCompare(b.t));
-  return {mon,days,chantiers,formations,absences,arr,dep,vm,msg:((S.briefWeek||{})[days[0]]||'').trim()};
+  return {mon,days,chantiers,formations,absences,arr,dep,vm,msg:((S.briefWeek||{})[days[0]]||'').trim(),rich:_bsMsgModel(days[0])};
 }
 // ── Petits éléments graphiques ──
 function _bsDots(x,y,sz,map,col){ // mini-semaine L M M J V S D ; map[i] = 'AMPM' | 'AM' | 'PM'
@@ -29590,12 +29617,15 @@ function _bsSvg(mon){
   // Titre
   const kb='BRIEF DE LA SEMAINE', kw=_bsW(kb,10.5,800)+20;
   g+=`<rect x="${M}" y="${y}" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,y+15,kb,10.5,800,'#fff','',' letter-spacing=".4"');
-  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — ${per}`,20,800); y+=34;
+  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — ${per}`,20,800); if(_bsP2(days[0])) g+=_bsT(W-M,y+16,'page 1/2',10,700,'#8094ad','end'); y+=34;
   // Infos de la réunion
-  if(D.msg){ let fs=12, L=_bsWrap(D.msg,fs,400,W-2*M-28); if(L.length>4){ fs=10.5; L=_bsWrap(D.msg,fs,400,W-2*M-28); } if(L.length>6){ fs=9.5; L=_bsWrap(D.msg,fs,400,W-2*M-28); }
+  const k1=days[0], P2=_bsP2(k1), RB=D.rich, nPh=_bsPhList(k1).length; _bsLong=false;
+  if(RB.length||(P2&&nPh)){ const mw=W-2*M-28; let fs=12, L=RB.length?_bsRichLay(RB,fs,mw):[];
+    if(!P2){ if(L.length>4){ fs=10.5; L=_bsRichLay(RB,fs,mw); } if(L.length>6){ fs=9.5; L=_bsRichLay(RB,fs,mw); } _bsLong=L.length>8; }
+    else { const more=L.length>3; if(more) L=L.slice(0,2); const tail=more?(nPh?'➜ Suite des infos et photos en page 2':'➜ Suite des infos en page 2'):(nPh?'➜ Photos en page 2':''); if(tail) L.push({segs:[{x:0,t:tail,b:true,c:'#a87400',h:'',w:_bsW(tail,fs,700)}]}); }
     const lh=fs+4, h=26+L.length*lh;
     g+=`<rect x="${M}" y="${y}" width="${W-2*M}" height="${h}" rx="8" fill="#fff8e1"/><rect x="${M}" y="${y}" width="4" height="${h}" rx="2" fill="#f5b400"/>`+_bsT(M+14,y+16,'📣 INFOS PRODUCTION',10,800,'#a87400','',' letter-spacing=".5"');
-    L.forEach((l,i)=>{ g+=_bsT(M+14,y+32+i*lh,l,fs,400,'#2b2f38'); }); y+=h+10; }
+    g+=_bsRichSvg(L,M+14,y+32,fs,lh,'#2b2f38'); y+=h+10; }
   // Hangar : schéma (disposition du lundi) + positions du lundi au dimanche (sans mouvements)
   const hp=_hgPlan(days[0],days), pw=290, ph=pw*(hp.bottom-hp.top+12)/592;
   hp.g=hp.g.replace(/\sfilter="url\(#hgSh\)"/g,'').replace(/id="hg/g,'id="bshg').replace(/url\(#hg/g,'url(#bshg');
@@ -29644,15 +29674,227 @@ function _bsSvg(mon){
     tx+=tw+gap; });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
 }
+// ═══ Brief : infos production enrichies (gras, surligneur, couleurs, pictos, photos, page 2) ═══
+const _BS_HL=[['#ffe45c','jaune'],['#b9f3a1','vert'],['#ffc4df','rose'],['#bde3ff','bleu']];
+const _BS_FC=[['#d62828','rouge'],['#e8730c','orange'],['#1f9d55','vert'],['#1f6fd6','bleu'],['#1d2433','noir']];
+const _BS_PICTOS=['⚠️','🦺','⛔','🚫','✅','❌','❗','📌','👉','➜','🔧','🛠️','✈️','🛫','📅','⏰','🎓','🧯','🔥','ℹ️','📣','👍','👏','🧹','🔒','📦','🧪','🩺','🚧','☎️','📷','🎄'];
+const _BS_PH_MAX=6;
+let _bsLong=false, _bsRange=null, _bsEdT=null, _bsEdK=null, _bsCapT=null;
+// Couleur → #rrggbb (refuse tout le reste)
+function _bsCol(v){ v=String(v||'').trim().toLowerCase(); if(!v||v==='transparent'||v==='inherit'||v==='initial') return '';
+  if(/^#[0-9a-f]{6}$/.test(v)) return v; if(/^#[0-9a-f]{3}$/.test(v)) return '#'+v.slice(1).split('').map(c=>c+c).join('');
+  const m=v.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/); if(!m) return '';
+  if(m[4]!==undefined&&+m[4]<0.05) return '';
+  return '#'+[m[1],m[2],m[3]].map(x=>Math.max(0,Math.min(255,Math.round(+x))).toString(16).padStart(2,'0')).join(''); }
+// HTML de l'éditeur → modèle : lignes de « morceaux » {t,b,c,h} (gras, couleur, surlignage)
+function _bsRichModel(html){
+  const tpl=document.createElement('template'); tpl.innerHTML=String(html||'');
+  const R=[], endsNL=()=>{ for(let i=R.length-1;i>=0;i--){ if(R[i].t==='\n') return true; if(R[i].t.trim()) return false; } return true; };
+  const walk=(n,st)=>{ n.childNodes.forEach(ch=>{
+    if(ch.nodeType===3){ const t=ch.nodeValue.replace(/[\s ]+/g,' '); if(t&&!(t===' '&&endsNL())) R.push({t,b:st.b,c:st.c,h:st.h}); return; }
+    if(ch.nodeType!==1) return; const tg=ch.tagName.toUpperCase();
+    if(tg==='BR'){ R.push({t:'\n'}); return; }
+    if(/^(SCRIPT|STYLE|IMG|SVG|META|LINK|TITLE|HEAD)$/.test(tg)) return;
+    const s2={b:st.b,c:st.c,h:st.h}, cs=ch.style||{};
+    if(tg==='B'||tg==='STRONG') s2.b=true;
+    if(cs.fontWeight) s2.b=(cs.fontWeight==='bold'||cs.fontWeight==='bolder'||+cs.fontWeight>=600);
+    const c=_bsCol(cs.color||(ch.getAttribute&&ch.getAttribute('color'))); if(c) s2.c=c;
+    if(cs.backgroundColor){ const h=_bsCol(cs.backgroundColor); s2.h=h==='#ffffff'?'':h; }
+    const blk=/^(DIV|P|LI|UL|OL|H[1-6]|BLOCKQUOTE|TR|TABLE|SECTION|ARTICLE)$/.test(tg);
+    if(blk&&!endsNL()) R.push({t:'\n'});
+    if(tg==='LI') R.push({t:'• ',b:s2.b,c:s2.c,h:''});
+    walk(ch,s2);
+    if(blk&&!endsNL()) R.push({t:'\n'}); }); };
+  walk(tpl.content,{b:false,c:'',h:''});
+  const B=[{runs:[]}];
+  R.forEach(r=>{ if(r.t==='\n'){ B.push({runs:[]}); return; } B[B.length-1].runs.push({t:r.t,b:!!r.b,c:r.c||'',h:r.h||''}); });
+  return _bsRichNorm(B); }
+function _bsRichNorm(B){
+  B=(B||[]).map(bl=>{ const runs=[]; (bl.runs||[]).forEach(r=>{ if(!r.t) return; const L=runs[runs.length-1]; if(L&&L.b===!!r.b&&L.c===(r.c||'')&&L.h===(r.h||'')) L.t+=r.t; else runs.push({t:r.t,b:!!r.b,c:r.c||'',h:r.h||''}); });
+    while(runs.length&&!runs[0].t.replace(/^ +/,'')) runs.shift(); if(runs[0]) runs[0].t=runs[0].t.replace(/^ +/,'');
+    while(runs.length&&!runs[runs.length-1].t.replace(/ +$/,'')) runs.pop(); const z=runs[runs.length-1]; if(z) z.t=z.t.replace(/ +$/,'');
+    return {runs}; });
+  while(B.length&&!B[B.length-1].runs.length) B.pop(); while(B.length&&!B[0].runs.length) B.shift();
+  return B.filter((bl,i)=>bl.runs.length||(i>0&&B[i-1].runs.length)); }   // une seule ligne vide d'affilée
+function _bsRichPlain(B){ return (B||[]).map(bl=>bl.runs.map(r=>r.t).join('')).join('\n'); }
+function _bsRichHtml(B){ return (B||[]).map(bl=>'<div>'+(bl.runs.length?bl.runs.map(r=>{ let s=_bsE(r.t); if(r.b) s='<b>'+s+'</b>'; const st=(r.c?'color:'+r.c+';':'')+(r.h?'background-color:'+r.h+';':''); return st?'<span style="'+st+'">'+s+'</span>':s; }).join(''):'<br>')+'</div>').join(''); }
+function _bsRichFromPlain(t){ return _bsRichNorm(String(t||'').split('\n').map(l=>({runs:[{t:l.replace(/\s+/g,' '),b:false,c:'',h:''}]}))); }
+function _bsMsgModel(k){ const H=(S.briefWeekH||{})[k]; return H?_bsRichModel(H):_bsRichFromPlain((S.briefWeek||{})[k]||''); }
+function _bsMsgSet(k,B){ B=_bsRichNorm(B); if(!S.briefWeek) S.briefWeek={}; if(!S.briefWeekH) S.briefWeekH={};
+  if(_bsRichPlain(B).trim()){ S.briefWeek[k]=_bsRichPlain(B); S.briefWeekH[k]=_bsRichHtml(B); } else { delete S.briefWeek[k]; delete S.briefWeekH[k]; } }
+// Mise en lignes (retour à la ligne entre les mots, retrait sous les puces)
+function _bsRichLay(B,sz,maxW){ const lines=[], fw=b=>b?700:400;
+  (B||[]).forEach(bl=>{ const txt=bl.runs.map(r=>r.t).join('');
+    if(!txt.trim()){ lines.push({segs:[],blank:true}); return; }
+    const pm=txt.match(/^(?:[•\-–·▪➜]|\d{1,2}[.)])\s+/), ind=pm?Math.min(_bsW(pm[0],sz,400),maxW*.3):0;
+    let line={segs:[]}, x=0;
+    const put=(tk,w)=>{ const L=line.segs[line.segs.length-1]; if(L&&L.b===tk.b&&L.c===tk.c&&L.h===tk.h){ L.t+=tk.t; L.w+=w; } else line.segs.push({x,t:tk.t,b:tk.b,c:tk.c,h:tk.h,w}); x+=w; };
+    const trim=()=>{ const L=line.segs[line.segs.length-1]; if(L&&/\s$/.test(L.t)){ L.t=L.t.replace(/\s+$/,''); L.w=_bsW(L.t,sz,fw(L.b)); if(!L.t) line.segs.pop(); } };
+    bl.runs.forEach(r=>r.t.split(/(\s+)/).forEach(p=>{ if(!p) return; const tk={t:p,b:r.b,c:r.c,h:r.h}, w=_bsW(p,sz,fw(r.b));
+      if(/^\s+$/.test(p)){ if(!line.segs.length) return; put({...tk,t:' '},_bsW(' ',sz,fw(r.b))); return; }
+      if(x+w>maxW&&line.segs.length){ trim(); lines.push(line); line={segs:[]}; x=ind; }
+      put(tk,w); }));
+    trim(); lines.push(line); });
+  while(lines.length&&lines[lines.length-1].blank) lines.pop();
+  return lines; }
+function _bsRichSvg(lines,x,y,sz,lh,col){ let bg='', g='';
+  lines.forEach((ln,i)=>{ if(!ln.segs.length) return; const yy=y+i*lh;
+    ln.segs.forEach(s=>{ if(s.h&&s.t.trim()) bg+=`<rect x="${(x+s.x-2).toFixed(1)}" y="${(yy-sz*.86).toFixed(1)}" width="${(s.w+4).toFixed(1)}" height="${(sz*1.16).toFixed(1)}" rx="3" fill="${s.h}"/>`; });
+    g+=`<text y="${yy.toFixed(1)}" font-family="${_BS_F}" font-size="${sz.toFixed(2)}" fill="${col}" xml:space="preserve" style="white-space:pre">`+ln.segs.map(s=>`<tspan x="${(x+s.x).toFixed(1)}"${s.b?' font-weight="700"':''}${s.c?` fill="${s.c}"`:''}>${_bsE(s.t)}</tspan>`).join('')+'</text>'; });
+  return bg+g; }
+function _bsP2(k){ return !!(S.briefP2||{})[k]; }
+function _bsP2Toggle(){ _bsEdFlush(); const k=fmt(_bsMon); if(!S.briefP2) S.briefP2={}; if(_bsP2(k)) delete S.briefP2[k]; else S.briefP2[k]=true; try{ save(); }catch(_){} _bsRender(); }
+
+// ── Photos : réduites (2000 px, bonne qualité), gardées sur l'appareil (IndexedDB), pas envoyées sur le Drive ──
+let _bsPhDBp=null; const _bsPhURL={}, _bsPhBlob={}, _bsPhData={};
+function _bsPhDB(){ if(!_bsPhDBp) _bsPhDBp=new Promise((res,rej)=>{ try{ const r=indexedDB.open('mard_bsph',1); r.onupgradeneeded=()=>{ try{ r.result.createObjectStore('p'); }catch(_){} }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); return _bsPhDBp; }
+function _bsPhTx(mode,fn){ return _bsPhDB().then(db=>new Promise((res,rej)=>{ const tx=db.transaction('p',mode); let out; const q=fn(tx.objectStore('p')); if(q) q.onsuccess=()=>{ out=q.result; }; tx.oncomplete=()=>res(out); tx.onerror=tx.onabort=()=>rej(tx.error); })); }
+const _bsPhPut=(id,blob)=>_bsPhTx('readwrite',st=>st.put(blob,id));
+const _bsPhGet=id=>_bsPhTx('readonly',st=>st.get(id));
+const _bsPhDelB=ids=>_bsPhTx('readwrite',st=>{ ids.forEach(id=>st.delete(id)); });
+function _bsPhList(k){ return ((S.briefPh||{})[k])||[]; }
+function _bsPhLive(k){ return _bsPhList(k).filter(p=>!p.del); }
+function _bsDev(){ const u=navigator.userAgent||''; if(/iPhone/.test(u)) return 'iPhone'; if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)) return 'iPad'; if(/Android/.test(u)) return 'téléphone'; return 'PC'; }
+async function _bsPhLoad(k,data){
+  for(const p of _bsPhLive(k)){
+    if(_bsPhURL[p.id]===undefined){ try{ const b=await _bsPhGet(p.id); if(b){ _bsPhBlob[p.id]=b; _bsPhURL[p.id]=URL.createObjectURL(b); } else _bsPhURL[p.id]=null; }catch(_){ _bsPhURL[p.id]=null; } }
+    if(data&&_bsPhBlob[p.id]&&!_bsPhData[p.id]) _bsPhData[p.id]=await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.onerror=()=>r(null); fr.readAsDataURL(_bsPhBlob[p.id]); }); } }
+function _bsPhShrink(f){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ const MX=2000, sc=Math.min(1,MX/Math.max(im.naturalWidth,im.naturalHeight)), w=Math.max(1,Math.round(im.naturalWidth*sc)), h=Math.max(1,Math.round(im.naturalHeight*sc));
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h); URL.revokeObjectURL(u);
+    c.toBlob(b=>{ c.width=c.height=0; b?res({blob:b,w,h}):rej(new Error('toBlob')); },'image/jpeg',0.86); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src=u; }); }
+async function _bsPhAdd(files){ files=[...(files||[])].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||'')); if(!files.length) return;
+  _bsEdFlush(); const k=fmt(_bsMon); if(!S.briefPh) S.briefPh={}; const L=S.briefPh[k]=S.briefPh[k]||[];
+  const room=_BS_PH_MAX-L.filter(p=>!p.del).length; if(room<=0){ toast(`📷 ${_BS_PH_MAX} photos au maximum par brief`); if(!L.length) delete S.briefPh[k]; return; }
+  if(files.length>room) toast(`📷 ${_BS_PH_MAX} photos au maximum : je garde les ${room} premières`);
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(_){}
+  let n=0; for(const f of files.slice(0,room)){ try{ const r=await _bsPhShrink(f), id='ph'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      await _bsPhPut(id,r.blob); _bsPhBlob[id]=r.blob; _bsPhURL[id]=URL.createObjectURL(r.blob);
+      L.push({id,cap:'',w:r.w,h:r.h,at:fmt(new Date()),dev:_bsDev(),kb:Math.round(r.blob.size/1024)}); n++; }
+    catch(e){ console.warn('photo brief',e); toast(`📷 Impossible d'ajouter « ${f.name||'la photo'} »`); } }
+  if(!L.length) delete S.briefPh[k]; if(!n) return;
+  const was=_bsP2(k); if(!S.briefP2) S.briefP2={}; S.briefP2[k]=true;
+  try{ save(); }catch(_){} _bsRender(); toast(`📷 ${n} photo${n>1?'s':''} ajoutée${n>1?'s':''}${was?'':' : le brief passe sur 2 pages'}`); }
+async function _bsPhRm(id){ const k=fmt(_bsMon), L=_bsPhList(k); if(!L.some(x=>x.id===id)) return; if(!confirm('Supprimer cette photo du brief ?')) return;
+  S.briefPh[k]=L.filter(x=>x.id!==id); if(!S.briefPh[k].length) delete S.briefPh[k];
+  try{ await _bsPhDelB([id]); }catch(_){} try{ if(_bsPhURL[id]) URL.revokeObjectURL(_bsPhURL[id]); }catch(_){} delete _bsPhURL[id]; delete _bsPhBlob[id]; delete _bsPhData[id];
+  try{ save(); }catch(_){} _bsRender(); }
+function _bsPhCap(id,v){ const p=_bsPhList(fmt(_bsMon)).find(x=>x.id===id); if(!p) return; p.cap=String(v||'').slice(0,80); clearTimeout(_bsCapT); _bsCapT=setTimeout(()=>{ try{ save(); }catch(_){} _bsPaint(); },400); }
+function _bsPhRow(){ const box=document.getElementById('bs-phs'); if(!box||box.contains(document.activeElement)) return; const L=_bsPhLive(fmt(_bsMon));
+  box.innerHTML=L.map(p=>{ const u=_bsPhURL[p.id]; return `<div class="bs-ph">${u?`<img src="${u}" alt="">`:`<div class="bs-phx">📷<small>${_bsPhURL[p.id]===undefined?'chargement…':'sur '+_bsE(p.dev||'un autre appareil')}</small></div>`}<input type="text" maxlength="80" value="${_bsE(p.cap||'')}" placeholder="Légende (facultatif)" oninput="_bsPhCap('${p.id}',this.value)"><button type="button" class="bs-phrm" title="Supprimer cette photo" onclick="_bsPhRm('${p.id}')">🗑</button></div>`; }).join('');
+  box.style.display=L.length?'':'none'; }
+// Brief envoyé ? → on propose de supprimer les photos (jamais sans ton accord)
+function _bsMark(how){ const k=fmt(_bsMon); if(!S.briefSent) S.briefSent={}; S.briefSent[k]={d:fmt(new Date()),how}; try{ save(); }catch(_){} }
+function _bsWeekOver(k){ return fmt(addD(parseLocal(k),6))<fmt(new Date()); }
+async function _bsPhCheck(){ if(window._archiveMode||document.querySelector('#m-bsph.on')) return;
+  const t=fmt(new Date()); let snz={}; try{ snz=JSON.parse(localStorage.getItem('mard_bsph_snz')||'{}'); }catch(_){}
+  const ks=Object.keys(S.briefPh||{}).filter(k=>_bsWeekOver(k)&&_bsPhLive(k).length&&snz[k]!==t).sort();
+  for(const k of ks){ await _bsPhLoad(k); if(_bsPhLive(k).some(p=>_bsPhURL[p.id])){ _bsPhAsk(k); return; } } }
+function _bsPhAsk(k){ const L=_bsPhLive(k).filter(p=>_bsPhURL[p.id]), sent=(S.briefSent||{})[k], mon=parseLocal(k); if(!L.length) return;
+  let m=document.getElementById('m-bsph'); if(!m){ m=document.createElement('div'); m.className='mbg'; m.id='m-bsph'; document.body.appendChild(m); }
+  m.innerHTML=`<div class="modal" style="max-width:540px"><div class="modal-title">📷 Photos du brief — semaine ${wkN(mon)}</div>
+    <div class="bsph-th">${L.map(p=>`<img src="${_bsPhURL[p.id]}" alt="">`).join('')}</div>
+    <p class="bsph-q">${sent?`Le brief a été exporté le <b>${disp(sent.d)}</b> (${_bsE(sent.how)}).`:`Le brief de cette semaine n'a pas été exporté depuis l'appli.`} <b>A-t-il bien été envoyé ?</b></p>
+    <p class="bsph-n">Si oui, je supprime ${L.length>1?`les ${L.length} photos`:'la photo'} de l'appli pour libérer la place. Le PDF ou l'image déjà envoyés les gardent, et le brief indiquera que des photos ont été supprimées.</p>
+    <div class="mfooter"><button class="btn btn-ghost" onclick="_bsPhOpenWk('${k}')">👁 Voir le brief</button><button class="btn btn-ghost" onclick="_bsPhLater('${k}')">Pas encore</button><button class="btn btn-cyan" onclick="_bsPhPurge('${k}')">🗑 Oui, supprimer les photos</button></div></div>`;
+  openM('m-bsph'); }
+function _bsPhLater(k){ let s={}; try{ s=JSON.parse(localStorage.getItem('mard_bsph_snz')||'{}'); }catch(_){} s[k]=fmt(new Date()); try{ localStorage.setItem('mard_bsph_snz',JSON.stringify(s)); }catch(_){} closeM('m-bsph'); toast("D'accord, je te redemande demain"); }
+function _bsPhOpenWk(k){ closeM('m-bsph'); openBriefWeek(k); }
+async function _bsPhPurge(k){ const L=_bsPhLive(k), t=fmt(new Date()); L.forEach(p=>{ p.del=t; });
+  try{ await _bsPhDelB(L.map(p=>p.id)); }catch(_){}
+  L.forEach(p=>{ try{ if(_bsPhURL[p.id]) URL.revokeObjectURL(_bsPhURL[p.id]); }catch(_){} delete _bsPhURL[p.id]; delete _bsPhBlob[p.id]; delete _bsPhData[p.id]; });
+  try{ save(); }catch(_){} closeM('m-bsph'); toast(`🗑 ${L.length} photo${L.length>1?'s':''} du brief supprimée${L.length>1?'s':''}`);
+  if(document.querySelector('#m-bsem.on')) _bsRender(); setTimeout(()=>{ try{ _bsPhCheck(); }catch(_){} },800); }
+setInterval(()=>{ try{ if(S&&S.briefPh) _bsPhCheck(); }catch(_){} },3*3600*1000);
+
+// ── Éditeur ──
+document.addEventListener('selectionchange',()=>{ const ed=document.getElementById('bs-ed'), s=window.getSelection&&getSelection(); if(ed&&s&&s.rangeCount&&ed.contains(s.anchorNode)) _bsRange=s.getRangeAt(0).cloneRange(); });
+document.addEventListener('click',e=>{ const p=document.getElementById('bs-pic'); if(p&&!e.target.closest('#bs-pic,.bs-picb')) p.remove(); });
+function _bsEdFocus(){ const ed=document.getElementById('bs-ed'); if(!ed) return null; ed.focus(); const s=getSelection();
+  if(_bsRange&&ed.contains(_bsRange.startContainer)){ s.removeAllRanges(); s.addRange(_bsRange); }
+  else { const r=document.createRange(); r.selectNodeContents(ed); r.collapse(false); s.removeAllRanges(); s.addRange(r); }
+  return ed; }
+function _bsCmd(c,v){ const ed=_bsEdFocus(); if(!ed) return; try{ document.execCommand('styleWithCSS',false,true); }catch(_){}
+  if(c==='hl'){ if(!document.execCommand('hiliteColor',false,v)) document.execCommand('backColor',false,v); }
+  else if(c==='fc') document.execCommand('foreColor',false,v);
+  else if(c==='txt') document.execCommand('insertText',false,v);
+  else document.execCommand(c,false,null);
+  _bsEdInput(); }
+function _bsPicto(btn){ let p=document.getElementById('bs-pic'); if(p){ p.remove(); return; }
+  p=document.createElement('div'); p.id='bs-pic'; p.className='bs-pic';
+  p.innerHTML=_BS_PICTOS.map(e=>`<button type="button" onclick="_bsCmd('txt','${e} ');var p=document.getElementById('bs-pic');if(p)p.remove()">${e}</button>`).join('');
+  btn.parentNode.appendChild(p); }
+function _bsEdPaste(e){ e.preventDefault(); const t=((e.clipboardData||window.clipboardData).getData('text/plain')||'').replace(/\r/g,''); document.execCommand('insertText',false,t); }
+function _bsEdInput(){ _bsEdK=fmt(_bsMon); clearTimeout(_bsEdT); _bsEdT=setTimeout(_bsEdFlush,350); }
+function _bsEdFlush(){ if(!_bsEdK) return; clearTimeout(_bsEdT); const ed=document.getElementById('bs-ed'), k=_bsEdK; _bsEdK=null; if(!ed) return;
+  _bsMsgSet(k,_bsRichModel(ed.innerHTML)); if(!ed.textContent.trim()&&document.activeElement!==ed) ed.innerHTML='';
+  try{ save(); }catch(_){} if(k===fmt(_bsMon)) _bsPaint(); }
+
+// ── Page 2 : les infos en grand + les photos ──
+function _bsSvg2(mon,exp){ const k=fmt(mon), W=1123, H=794, M=24, B=_bsMsgModel(k), L=_bsPhList(k);
+  let g=`<rect width="${W}" height="${H}" fill="#fff"/>`, y=18;
+  const kb='BRIEF DE LA SEMAINE', kw=_bsW(kb,10.5,800)+20;
+  g+=`<rect x="${M}" y="${y}" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,y+15,kb,10.5,800,'#fff','',' letter-spacing=".4"');
+  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — Infos production`,20,800)+_bsT(W-M,y+16,'page 2/2',10,700,'#8094ad','end'); y+=40;
+  const top=y, bot=H-20, bh=bot-top, hasT=B.length>0, n=L.length;
+  const tw=hasT?(n?Math.round((W-2*M)*.45):W-2*M):0, px=hasT?M+tw+16:M, pw=W-M-px;
+  if(hasT){ const inW=tw-36; let fs=10, lines=null;
+    for(const s of [21,20,19,18,17,16,15,14,13,12,11,10]){ const Ls=_bsRichLay(B,s,inW); if(32+s*1.05+(Ls.length-1)*s*1.45+s*.5+14<=bh){ fs=s; lines=Ls; break; } }
+    if(!lines) lines=_bsRichLay(B,fs,inW);
+    g+=`<rect x="${M}" y="${top}" width="${tw}" height="${bh}" rx="12" fill="#fff8e1"/><rect x="${M}" y="${top}" width="5" height="${bh}" rx="2.5" fill="#f5b400"/>`+_bsT(M+18,top+22,'📣 INFOS PRODUCTION',11,800,'#a87400','',' letter-spacing=".5"');
+    g+=`<clipPath id="bs2-clip"><rect x="${M}" y="${top}" width="${tw}" height="${bh}"/></clipPath><g clip-path="url(#bs2-clip)">`+_bsRichSvg(lines,M+18,top+32+fs*1.05,fs,fs*1.45,'#2b2f38')+'</g>'; }
+  if(n){ const capH=L.some(p=>p.cap)?20:0, gap=12, live=L.filter(p=>!p.del&&p.w&&p.h), ar=live.length?live.reduce((a,p)=>a+p.w/p.h,0)/live.length:4/3;
+    let best=null; for(let c=1;c<=n;c++){ const r=Math.ceil(n/c), cw=(pw-(c-1)*gap)/c, ch=(bh-(r-1)*gap)/r, iw=cw-16, ih=ch-16-capH; if(iw<40||ih<40) continue; const a=Math.min(iw,ih*ar), sc=a*(a/ar); if(!best||sc>best.sc) best={c,cw,ch,sc}; }
+    if(!best) best={c:n,cw:(pw-(n-1)*gap)/n,ch:bh};
+    L.forEach((p,i)=>{ const x=px+(i%best.c)*(best.cw+gap), yy=top+Math.floor(i/best.c)*(best.ch+gap), cw=best.cw, ch=best.ch, ih=ch-16-capH;
+      g+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="12" fill="#f4f7fb" stroke="#dfe6ef"/>`;
+      const u=p.del?null:(exp?_bsPhData[p.id]:_bsPhURL[p.id]);
+      if(u) g+=`<image href="${u}" x="${(x+8).toFixed(1)}" y="${(yy+8).toFixed(1)}" width="${(cw-16).toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`;
+      else { const cx=x+cw/2, cy=yy+8+ih/2, l1=p.del?`Photo supprimée le ${disp(p.del)}`:`Photo enregistrée sur ${p.dev||'un autre appareil'}`, l2=p.del?'une fois le brief envoyé':'non disponible sur cet appareil';
+        g+=`<rect x="${(x+8).toFixed(1)}" y="${(yy+8).toFixed(1)}" width="${(cw-16).toFixed(1)}" height="${ih.toFixed(1)}" rx="9" fill="#fff" stroke="#c7d2e0" stroke-dasharray="6 5"/>`
+          +_bsT(cx,cy-6,'📷',Math.min(34,ih*.3),400,'#8094ad','middle')+_bsT(cx,cy+18,_bsFit(l1,12,700,cw-30),12,700,'#5a6b85','middle')+_bsT(cx,cy+34,_bsFit(l2,10.5,500,cw-30),10.5,500,'#8094ad','middle'); }
+      if(capH&&p.cap) g+=_bsT(x+cw/2,yy+ch-11,_bsFit(p.cap,11.5,700,cw-20),11.5,700,'#2b2f38','middle'); }); }
+  if(!hasT&&!n) g+=_bsT(W/2,H/2,'Aucune info production cette semaine',16,500,'#b8c4d6','middle',' font-style="italic"');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`; }
+
 // ── Fenêtre ──
-function openBriefWeek(ds){ _bsMon=getMon(ds?parseLocal(ds):new Date()); _bsRender(); openM('m-bsem'); }
-function _bsShift(n){ _bsMon=addD(_bsMon,7*n); _bsRender(); }
-function _bsRender(){
+function openBriefWeek(ds){ _bsEdFlush(); _bsMon=getMon(ds?parseLocal(ds):new Date()); _bsRender(); openM('m-bsem'); }
+function _bsShift(n){ _bsEdFlush(); _bsMon=addD(_bsMon,7*n); _bsRender(); }
+function _bsRender(){ const k=fmt(_bsMon);
   const t=document.getElementById('bs-title'); if(t) t.textContent=`Semaine ${wkN(_bsMon)}`;
-  const ta=document.getElementById('bs-msg'); if(ta&&document.activeElement!==ta) ta.value=(S.briefWeek||{})[fmt(_bsMon)]||'';
-  const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon);
-  _bsChefRows();
-}
+  const ed=document.getElementById('bs-ed'); if(ed&&document.activeElement!==ed){ const B=_bsMsgModel(k); ed.innerHTML=B.length?_bsRichHtml(B):''; }
+  const pb=document.getElementById('bs-p2'); if(pb){ const on=_bsP2(k); pb.classList.toggle('on',on); pb.textContent=on?'📄 Page 2 : oui':'📄 Page 2 : non'; }
+  _bsPhRow(); _bsPaint(); _bsChefRows();
+  if(_bsPhLive(k).length) _bsPhLoad(k,true).then(()=>{ if(fmt(_bsMon)===k){ _bsPhRow(); _bsPaint(); } }).catch(()=>{}); }
+function _bsPaint(){ const k=fmt(_bsMon), el=document.getElementById('bs-prev'); if(!el) return; const P2=_bsP2(k);
+  el.innerHTML=_bsSvg(_bsMon)+(P2?'<div class="bs-pglbl">Page 2</div>'+_bsSvg2(_bsMon):'');
+  const box=document.getElementById('bs-phmsg'); if(!box) return; const L=_bsPhList(k), m=[];
+  const del=L.filter(p=>p.del); if(del.length){ const ds=[...new Set(del.map(p=>p.del))].sort(); m.push(`📷 <b>${del.length>1?del.length+' photos de ce brief ont été supprimées':'Une photo de ce brief a été supprimée'}</b> le ${ds.map(disp).join(', ')}, une fois le brief envoyé. Le PDF ou l'image envoyés à l'époque ${del.length>1?'les contiennent':'la contient'}.`); }
+  const away=L.filter(p=>!p.del&&_bsPhURL[p.id]===null); if(away.length){ const dv=[...new Set(away.map(p=>p.dev||'un autre appareil'))].join(' ou '); m.push(`📷 ${away.length>1?away.length+' photos sont enregistrées':'Une photo est enregistrée'} sur ${_bsE(dv)} : ${away.length>1?'elles ne s\'affichent':'elle ne s\'affiche'} pas ici. Fais le PDF ou l'image depuis ${_bsE(dv)}.`); }
+  if(!P2&&L.some(p=>!p.del)) m.push('📷 Les photos ne s\'affichent que sur la page 2 : active « 📄 Page 2 ».');
+  if(!P2&&_bsLong) m.push('Le texte est long pour une seule page : active « 📄 Page 2 » pour l\'afficher en grand.');
+  box.innerHTML=m.map(x=>`<div>${x}</div>`).join(''); box.style.display=m.length?'':'none'; }
+function _bsMsgInput(v){ _bsMsgSet(fmt(_bsMon),_bsRichFromPlain(v)); try{ save(); }catch(_){} _bsRender(); }
+function _bsMsgPrev(){ _bsEdFlush(); const cur=fmt(_bsMon), ks=[...new Set(Object.keys(S.briefWeek||{}).concat(Object.keys(S.briefWeekH||{})))].filter(k=>k<cur).sort();
+  if(!ks.length){ toast('Aucun message d\'une semaine précédente'); return; }
+  _bsMsgSet(cur,_bsMsgModel(ks[ks.length-1])); try{ save(); }catch(_){} const ed=document.getElementById('bs-ed'); if(ed) ed.innerHTML=_bsRichHtml(_bsMsgModel(cur)); _bsPaint(); }
+// ── Exports : PDF (1 ou 2 pages) et image(s) ──
+function _bsPages(exp){ return [_bsSvg(_bsMon)].concat(_bsP2(fmt(_bsMon))?[_bsSvg2(_bsMon,exp)]:[]); }
+async function briefWeekPDF(){ _bsEdFlush(); try{ await _bsPhLoad(fmt(_bsMon),true); }catch(_){}
+  const pages=_bsPages(true);
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>${_bsName()}</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}body>svg{width:297mm;height:210mm;display:block;break-after:page;page-break-after:always}body>svg:last-of-type{break-after:auto;page-break-after:auto}@media screen{body{background:#e9edf3}body>svg{width:100%;height:auto;max-width:1123px;margin:10px auto;box-shadow:0 6px 30px rgba(0,0,0,.18)}}</style></head><body>${pages.join('')}</body></html>`;
+  _bsMark('PDF'); openPrintView(html,`Brief de la semaine — Semaine ${wkN(_bsMon)}${pages.length>1?' (2 pages)':''}`); }
+function _bsPng(svg){ return new Promise(res=>{ const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})), img=new Image();
+  img.onload=()=>{ const sc=2, c=document.createElement('canvas'); c.width=1123*sc; c.height=794*sc; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); try{ c.toBlob(b=>res(b),'image/png'); }catch(_){ res(null); } };
+  img.onerror=()=>{ URL.revokeObjectURL(url); res(null); }; img.src=url; }); }
+async function briefWeekPNG(){ _bsEdFlush(); try{ await _bsPhLoad(fmt(_bsMon),true); }catch(_){}
+  const svgs=_bsPages(true), blobs=[];
+  for(const s of svgs){ const b=await _bsPng(s); if(!b){ toast('Impossible de générer l\'image'); return; } blobs.push(b); }
+  const names=blobs.map((b,i)=>_bsName()+(blobs.length>1?'_page'+(i+1):'')+'.png'); _bsMark('Image');
+  try{ const files=blobs.map((b,i)=>new File([b],names[i],{type:'image/png'})); if(_IS_TOUCH_DEV&&navigator.canShare&&navigator.canShare({files})){ await navigator.share({files,title:`Brief de la semaine ${wkN(_bsMon)}`}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  blobs.forEach((b,i)=>setTimeout(()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=names[i]; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800); },i*700));
+  toast(blobs.length>1?'🖼 2 images du brief téléchargées (page 1 et page 2)':'🖼 Image du brief téléchargée'); }
 // ── Chefs d'équipe du brief : un champ par chantier, prérempli avec le chef trouvé ; on peut écrire n'importe quel nom ──
 function _bsChefRows(force){
   const box=document.getElementById('bs-chefs-l'); if(!box) return;
@@ -29667,31 +29909,14 @@ function _bsChefRows(force){
     <button type="button" class="btn btn-ghost btn-xs" ${c.ov?'':'disabled'} title="Revenir au chef d'équipe de l'appli" onclick="_bsChefSet('${_bsE(c.cid)}','',true)">↺</button></div>`).join('')+`<div class="bs-chn">Décoche (✓) un chantier pour le retirer du brief. Pour le chef d'équipe : choisis dans la liste ou écris un nom (plusieurs noms : sépare-les par « / »). Tout ne vaut que pour le brief de cette semaine.${CHs.filter(c=>!c.hid).length>12?' <b style="color:#ffb340">Le brief affiche 12 chantiers au plus : décoche ceux qui ne sont pas utiles.</b>':''}</div>`:'<div class="bs-chn">Aucun chantier planifié cette semaine.</div>';
 }
 function _bsHide(cid,hide){ if(!S.briefHide) S.briefHide={}; const k=fmt(_bsMon); let L=(S.briefHide[k]||[]).filter(x=>x!==cid); if(hide) L.push(cid); if(L.length) S.briefHide[k]=L; else delete S.briefHide[k];
-  try{ save(); }catch(_){} const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon); _bsChefRows(true); }
+  try{ save(); }catch(_){} _bsPaint(); _bsChefRows(true); }
 let _bsChefT=null;
 function _bsChefSet(cid,v,now){ if(!S.briefChefs) S.briefChefs={}; const k=fmt(_bsMon), W=S.briefChefs[k]=S.briefChefs[k]||{};
   const auto=((_bsData(_bsMon).chantiers.find(c=>c.cid===cid)||{}).auto||[]).join(' / ');
   v=String(v||'').trim(); if(!v||v===auto) delete W[cid]; else W[cid]=v; if(!Object.keys(W).length) delete S.briefChefs[k];
-  clearTimeout(_bsChefT); const go=()=>{ try{ save(); }catch(_){} const el=document.getElementById('bs-prev'); if(el) el.innerHTML=_bsSvg(_bsMon); if(now) _bsChefRows(true); else { const inp=document.querySelector(`#bs-chefs-l input[data-cid="${cid}"]`); if(inp&&inp.nextElementSibling) inp.nextElementSibling.disabled=!W[cid]; const sm=document.querySelector('#bs-chefs .bs-ovn'); const n=Object.keys((S.briefChefs||{})[k]||{}).length; if(sm) sm.textContent=n?` · ${n} modifié${n>1?'s':''}`:''; } };
+  clearTimeout(_bsChefT); const go=()=>{ try{ save(); }catch(_){} _bsPaint(); if(now) _bsChefRows(true); else { const inp=document.querySelector(`#bs-chefs-l input[data-cid="${cid}"]`); if(inp&&inp.nextElementSibling) inp.nextElementSibling.disabled=!W[cid]; const sm=document.querySelector('#bs-chefs .bs-ovn'); const n=Object.keys((S.briefChefs||{})[k]||{}).length; if(sm) sm.textContent=n?` · ${n} modifié${n>1?'s':''}`:''; } };
   if(now) go(); else _bsChefT=setTimeout(go,350); }
-function _bsMsgInput(v){ if(!S.briefWeek) S.briefWeek={}; const k=fmt(_bsMon); if((v||'').trim()) S.briefWeek[k]=v; else delete S.briefWeek[k];
-  clearTimeout(_bsMsgT); _bsMsgT=setTimeout(()=>{ try{save();}catch(_){} _bsRender(); },350); }
-function _bsMsgPrev(){ const ks=Object.keys(S.briefWeek||{}).filter(k=>k<fmt(_bsMon)).sort(); if(!ks.length){ toast('Aucun message d\'une semaine précédente'); return; } const v=S.briefWeek[ks[ks.length-1]]; const ta=document.getElementById('bs-msg'); if(ta) ta.value=v; _bsMsgInput(v); }
 function _bsName(){ return `Brief_S${String(wkN(_bsMon)).padStart(2,'0')}_${_bsMon.getFullYear()}`; }
-function briefWeekPDF(){
-  const svg=_bsSvg(_bsMon);
-  const html=`<!doctype html><html><head><meta charset="utf-8"><title>${_bsName()}</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}svg{width:297mm;height:210mm;display:block}@media screen{body{background:#e9edf3}svg{width:100%;height:auto;max-width:1123px;margin:10px auto;box-shadow:0 6px 30px rgba(0,0,0,.18)}}</style></head><body>${svg}</body></html>`;
-  openPrintView(html,`Brief de la semaine — Semaine ${wkN(_bsMon)}`);
-}
-function briefWeekPNG(){
-  const svg=_bsSvg(_bsMon), url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})), img=new Image();
-  img.onload=()=>{ const sc=2, c=document.createElement('canvas'); c.width=1123*sc; c.height=794*sc; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
-    c.toBlob(async b=>{ if(!b){ toast('Impossible de générer l\'image'); return; } const name=_bsName()+'.png';
-      try{ const file=new File([b],name,{type:'image/png'}); if(_IS_TOUCH_DEV&&navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:`Brief de la semaine ${wkN(_bsMon)}`}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
-      const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); toast('🖼 Image du brief téléchargée'); },'image/png'); };
-  img.onerror=()=>{ URL.revokeObjectURL(url); toast('Impossible de générer l\'image'); };
-  img.src=url;
-}
 
 /* ═══ 🎙 Mardam — assistant vocal (étape 0 : socle + navigation) ═══ */
 // ── Texte : normalisation, nombres dits en lettres ──
@@ -29966,7 +30191,7 @@ function _mdParse(raw){
   if(ppl.length&&!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sera|seront|sont) (malade|malades|en conges?|en vacances|absent|absente|absents|en arret|en deplacement|a l ecole) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&A.a==='abs') return Object.assign(P,{kind:'act',A}); }
   { const C=_mdMlCmd(P,raw)||_mdCmdParse(P,raw); if(C) return Object.assign(P,C); }
   if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))){ const O=_mdOmParse(P); if(O) return Object.assign(P,{kind:'act',A:O}); }
-  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['cn_add','bs_hide','bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
+  if(!/\?/.test(raw)&&!_MD_QW.test(T.join(' '))&&!_MD_ACTV.test(T.join(' '))){ const V=_mdV2Parse(P,raw); if(V&&['bs_info','cn_add','bs_hide','bs_chef','ch_close','ch_upd','ch_new','pers_upd','pers_back','sto_out','sto_new','rec_new','ab_new','nt_done','cl_done','form_done','sf_act_done','sf_start','aut_add','conge_ok','conge_ko','hol_add','pers_arch','pers_hp'].includes(V.a)) return Object.assign(P,{kind:'act',A:V}); }
   if(!/\?/.test(raw)&&!/^(qui|quand|combien|quel|quelle|quels|est ce|y a t il|c est quand|ou|depuis)( |$)/.test(T.join(' '))&&(/ (accident|s est (blesse|blessee|coupe|coupee|brule|brulee|tordu|tordue|cogne|cognee|pince|pincee|ecrase|ecrasee|pique|piquee|fait mal|entaille|entaillee)|est tombe|est tombee|il y a eu|on a eu) /.test(nn)||/^(accident|soin benin|petit accident) /.test(T.join(' '))||/^(ferme|fermer|clos|clore|cloture|cloturer|signale|signaler|classe|solde) /.test(T.join(' ')))){ P.raw=raw; const A=_mdSfParse(P,raw); if(A) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&(msn.length&&/ (sort|sortira|sortent|rentre|rentrera) /.test(nn)||/^(nouveau|nouvel|nouvelle|une nouvelle|un nouveau) /.test(T.join(' '))||ppl.length&&/ (a|ont) (repasse|renouvele|revalide|passe son|passe sa|passe ses|refait) /.test(nn))){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['slot_out','slot_set','pers_new','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
   if(!_MD_QW.test(T.join(' '))&&!/\?/.test(raw)&&/ (est|sont|a ete|ont ete) (faite?s?|terminee?s?|finie?s?|reglee?s?|renouvelee?s?|revalidee?s?|repassee?s?) /.test(nn)){ P.raw=raw; const A=_mdAParse(P,raw); if(A&&['todo_done','form_upd','aut_upd'].includes(A.a)) return Object.assign(P,{kind:'act',A}); }
@@ -30131,7 +30356,7 @@ function _mdExec(P,text,how){
     if(a==='mute'){ const c=_mdCfg(); c.mute=true; try{save();}catch(_){} try{ speechSynthesis.cancel(); }catch(_){} _mdMuteBtn(); _mdReply('Voix coupée. Je continue à te répondre par écrit.',''); }
     else if(a==='unmute'){ const c=_mdCfg(); c.mute=false; try{save();}catch(_){} _mdMuteBtn(); _mdReply('Voix remise.'); }
     else if(a==='detail'){ _mdDetail(); }
-    else if(a==='help') _mdReply(`Je sais <b>répondre à tes questions</b> (« qui est absent cette semaine ? », « quand est la prochaine formation EWIS ? », « qui est sur le 55304 demain ? », « le contrat de Dupont finit quand ? », « qu'est-ce qu'il y a en position 2 jeudi ? », « est-ce que je suis en sous-effectif la semaine prochaine ? »), dis « le détail » pour que je lise les noms. Je sais <b>modifier le planning</b> après ton « oui » (« affecte Baou sur le 55304 demain », « mets Léo en visite médicale vendredi à 8h20 », « inscris Guérin à la formation EWIS mardi », « Baou est malade demain ») et <b>ton pense-bête</b> (« rappelle-moi d'appeler Larbi demain »), le <b>hangar</b> (« mets le 55283 en position 2 jeudi et vendredi », « sors le 9388 vendredi »), ta <b>to-do</b>, les <b>prolongations</b>, les <b>formations renouvelées</b>, les <b>nouveaux profils</b> et la <b>sécurité</b> (« déclare un accident sans arrêt pour Baou ce matin, coupure à la main », « combien de jours sans accident ? ») : s'il manque des informations pour le registre, je te pose les questions une par une. Je sais aussi <b>ouvrir tous les écrans</b> (« ouvre le planning de la semaine prochaine », « montre-moi le master de janvier », « ouvre la fiche de Dupont », « ouvre le brief de la semaine »…) et <b>filtrer les catégories</b> (« affiche seulement les techniciens »). Et tout le reste de l'application : <b>chantiers</b> (créer, modifier, clôturer), <b>personnel</b> (catégorie, téléphone, archiver, réintégrer), <b>congés</b> à valider, <b>check-list</b>, <b>notes</b>, <b>autorisations</b>, <b>stockage, recyclage, Airbus</b>, <b>jours fériés</b>, recopier une semaine, <b>exports PDF et Excel</b>, thème, Drive et sauvegarde. Et le <b>carnet de suivi</b> (« note pour Durand : très bon dépannage sur le 1924 », « prépare l'entretien de Durand ») et le <b>brief de la semaine</b> (« sur le brief, mets Walid chef d'équipe d'Air France », « enlève Airbus du brief »). Le détail est dans la Notice, onglet Mardam.`,"Je sais répondre à tes questions, ouvrir les écrans, et piloter toute l'application : planning, chantiers, personnel, carnet de suivi, congés, check-list, sécurité, avions, exports et réglages. Je te demande toujours confirmation avant de modifier.");
+    else if(a==='help') _mdReply(`Je sais <b>répondre à tes questions</b> (« qui est absent cette semaine ? », « quand est la prochaine formation EWIS ? », « qui est sur le 55304 demain ? », « le contrat de Dupont finit quand ? », « qu'est-ce qu'il y a en position 2 jeudi ? », « est-ce que je suis en sous-effectif la semaine prochaine ? »), dis « le détail » pour que je lise les noms. Je sais <b>modifier le planning</b> après ton « oui » (« affecte Baou sur le 55304 demain », « mets Léo en visite médicale vendredi à 8h20 », « inscris Guérin à la formation EWIS mardi », « Baou est malade demain ») et <b>ton pense-bête</b> (« rappelle-moi d'appeler Larbi demain »), le <b>hangar</b> (« mets le 55283 en position 2 jeudi et vendredi », « sors le 9388 vendredi »), ta <b>to-do</b>, les <b>prolongations</b>, les <b>formations renouvelées</b>, les <b>nouveaux profils</b> et la <b>sécurité</b> (« déclare un accident sans arrêt pour Baou ce matin, coupure à la main », « combien de jours sans accident ? ») : s'il manque des informations pour le registre, je te pose les questions une par une. Je sais aussi <b>ouvrir tous les écrans</b> (« ouvre le planning de la semaine prochaine », « montre-moi le master de janvier », « ouvre la fiche de Dupont », « ouvre le brief de la semaine »…) et <b>filtrer les catégories</b> (« affiche seulement les techniciens »). Et tout le reste de l'application : <b>chantiers</b> (créer, modifier, clôturer), <b>personnel</b> (catégorie, téléphone, archiver, réintégrer), <b>congés</b> à valider, <b>check-list</b>, <b>notes</b>, <b>autorisations</b>, <b>stockage, recyclage, Airbus</b>, <b>jours fériés</b>, recopier une semaine, <b>exports PDF et Excel</b>, thème, Drive et sauvegarde. Et le <b>carnet de suivi</b> (« note pour Durand : très bon dépannage sur le 1924 », « prépare l'entretien de Durand ») et le <b>brief de la semaine</b> (« sur le brief, mets Walid chef d'équipe d'Air France », « enlève Airbus du brief », « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES », « mets le brief sur deux pages »). Le détail est dans la Notice, onglet Mardam.`,"Je sais répondre à tes questions, ouvrir les écrans, et piloter toute l'application : planning, chantiers, personnel, carnet de suivi, congés, check-list, sécurité, avions, exports et réglages. Je te demande toujours confirmation avant de modifier.");
     else if(a==='reset'){ MD.ctx={last:null,at:0}; MD.pending=null; _mdReply('C\'est noté, on repart de zéro.'); }
     else if(a==='journal'){ const L=(S.mardam?.journal||[]).filter(j=>new Date(j.at).toDateString()===new Date().toDateString()); _mdReply(L.length?`Aujourd'hui j'ai traité <b>${L.length}</b> demande${L.length>1?'s':''} : `+L.slice(0,5).map(j=>_bfEsc(j.label||j.said)).join(', ')+(L.length>5?'…':'')+'. Le détail est dans mon journal.':"Je n'ai encore rien fait aujourd'hui.",null,[{l:'Voir le journal',fn:()=>{ goTab('ai'); }}]); }
     else if(a==='undo'){ _mdaUndo(); }
@@ -31235,7 +31460,7 @@ Object.assign(_MDA_LBL,{ch_new:'créer un chantier',ch_upd:'modifier un chantier
   conge_ok:'valider des congés',conge_ko:'refuser des congés',cl_add:'ajouter à la check-list',cl_done:'cocher la check-list',cl_del:'retirer de la check-list',
   nt_done:'cocher une note',nt_del:'supprimer une note',form_done:'formation faite',aut_add:'ajouter une autorisation',aut_del:'supprimer une autorisation',
   sf_start:'départ des compteurs sécurité',sf_act_add:'ajouter une action sécurité',sf_act_done:'action sécurité faite',
-  cn_add:'fait marquant au carnet',bs_chef:'chef d\'équipe du brief',bs_hide:'chantiers du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
+  cn_add:'fait marquant au carnet',bs_info:'infos production du brief',bs_chef:'chef d\'équipe du brief',bs_hide:'chantiers du brief',hol_add:'ajouter un jour férié',hol_del:'retirer un jour férié',week_copy:'recopier une semaine',
   sto_new:'entrer un avion en stockage',sto_out:'départ d\'un avion',sto_rec:'stockage vers recyclage',rec_new:'entrer un avion au recyclage',ab_new:'ajouter un MSN Airbus',gas_pull:'récupérer depuis le Drive'});
 Object.assign(_MDQ_LBL,{pushback:'qui a le pushback',stock:'avions en stockage, recyclage, Airbus',crs:'qui peut signer le CRS',cl_today:'check-list du jour',conge_req:'demandes de congé'});
 // ── Outils ──
@@ -31249,7 +31474,7 @@ function _v2Quiet(fn){ // exécute une fonction de l'application sans ses boîte
   W.alert=sv.a; W.confirm=sv.c; W.prompt=sv.p; W.confirmDel=sv.d;
   const bad=msg.find(m=>/⚠|obligatoire|requis|déjà|impossible|erreur|sélectionn/i.test(m));
   return {err:err||bad||null,msg}; }
-function _v2Rerender(){ try{ const cur=[...document.body.classList].find(c=>c.startsWith('tab-')); const n=cur&&cur.slice(4); if(n&&RENDERS[n]) RENDERS[n](); }catch(_){} try{ if(typeof popSelects==='function') popSelects(); }catch(_){} try{ renderDash(); }catch(_){} }
+function _v2Rerender(){ try{ if(document.querySelector('#m-bsem.on')) _bsRender(); }catch(_){} try{ const cur=[...document.body.classList].find(c=>c.startsWith('tab-')); const n=cur&&cur.slice(4); if(n&&RENDERS[n]) RENDERS[n](); }catch(_){} try{ if(typeof popSelects==='function') popSelects(); }catch(_){} try{ renderDash(); }catch(_){} }
 function _v2Sel(id,txt){ const el=document.getElementById(id); if(!el) return false; const k=_mdNorm(String(txt||'')).replace(/\s/g,''); if(!k) return false;
   const o=[...el.options].find(o=>_mdNorm(o.value).replace(/\s/g,'')===k)||[...el.options].find(o=>_mdNorm(o.textContent).replace(/\s/g,'')===k)||[...el.options].find(o=>o.value&&_mdNorm(o.textContent).replace(/\s/g,'').includes(k));
   if(!o) return false; el.value=o.value; el.dispatchEvent(new Event('change',{bubbles:true})); return true; }
@@ -31284,6 +31509,7 @@ function _mdV2Parse(P,raw){
   // Drive / jours fériés / semaine
   if(has(/ (recupere|recuperer|rapatrie|telecharge|recharge|restaure|reprends) /)&&has(/ drive /)) return {a:'gas_pull'};
   if(has(/ (jour ferie|jours feries|ferie) /)) return {a:del?'hol_del':'hol_add'};
+  if(has(/ (info|infos) (de )?(la )?(production|prod|reunion) /)||has(/ surlign(e|er|es|ee) /)||(has(/ brief /)&&has(/ (deux pages|2 pages|page 2|deuxieme page|une seule page|seule page|une page|1 page|photo|photos) /))) return {a:'bs_info'};
   if(has(/ brief /)&&has(/ (chef|chefs|chef d equipe|responsable|back up|backup|remplacant|remplace) /)) return {a:'bs_chef'};
   if(per&&!del&&(has(/ (carnet de suivi|carnet|fait marquant|faits marquants) /)||/^ (mardam )?(note|notes|ecris|marque) pour /.test(nn))&&!has(/ (ouvre|ouvrir|montre|affiche|prepare|preparer|voir) /)) return {a:'cn_add'};
   if(has(/ brief /)&&has(/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher|remets|remettre|affiche|afficher|rajoute|rajouter|ajoute|ajouter) /)) return {a:'bs_hide'};
@@ -31512,6 +31738,54 @@ Object.assign(_MDA_BUILD,{
     return {changes:[],mut:()=>{ _cnAll().push(note); },viewObj:{l:'Voir le carnet',fn:()=>_cnOpen(e.id,+d.slice(0,4))},
       lines:[`📒 Carnet de ${_V2_E(_mdPName(e))} · ${disp(d)}`,`${T.i} <b>${T.l}</b> · ${_V2_E(note.theme)}`,`« ${_V2_E(t)} »`,'<span class="bv-mut">Si le ton n\'est pas le bon, dis « non » puis redis la phrase avec « c\'est positif », « c\'est négatif » ou « c\'est neutre ».</span>'],
       say:`Je note dans le carnet de ${_mdPName(e)}, ${tone==='pos'?'en positif':tone==='neg'?'en point à améliorer':'en neutre'} : ${t}.`}; },
+  bs_info(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), k=fmt(mon), raw=String(P.raw||text||'').trim(), wk=wkN(mon);
+    ['briefWeek','briefWeekH','briefP2','briefPh'].forEach(x=>{ if(!S[x]) S[x]={}; });
+    const view={l:'Voir le brief',fn:()=>openBriefWeek(k)};
+    const COL={rouge:'#d62828',orange:'#e8730c',vert:'#1f9d55',verte:'#1f9d55',bleu:'#1f6fd6',bleue:'#1f6fd6',noir:'#1d2433'}, HLC={jaune:'#ffe45c',vert:'#b9f3a1',verte:'#b9f3a1',rose:'#ffc4df',bleu:'#bde3ff',bleue:'#bde3ff'};
+    const NOM=c=>({'#d62828':'rouge','#e8730c':'orange','#1f9d55':'vert','#1f6fd6':'bleu','#1d2433':'noir'}[c]||''), HNOM=c=>({'#ffe45c':'jaune','#b9f3a1':'vert','#ffc4df':'rose','#bde3ff':'bleu'}[c]||'');
+    const style=t=>{ const st={c:'',h:'',b:false}; let m, n=0; const re=/(?:,|\s)\s*(?:et\s+)?(?:(?:[ée]crit\s+)?en\s+(rouge|orange|verte?|bleue?|noir)|(?:surlign[ée]e?s?|en\s+surbrillance)(?:\s+en\s+(jaune|verte?|rose|bleue?))?|en\s+gras)\s*[.!]?\s*$/i;
+      while((m=t.match(re))&&n++<4){ if(m[1]) st.c=COL[m[1].toLowerCase()]; else if(/gras\s*[.!]?\s*$/i.test(m[0])) st.b=true; else st.h=HLC[(m[2]||'jaune').toLowerCase()]; t=t.slice(0,m.index); }
+      return {t:t.trim(),st}; };
+    const stTxt=st=>[st.c?'en '+NOM(st.c):'',st.h?'surligné en '+HNOM(st.h):'',st.b?'en gras':''].filter(Boolean).join(', ');
+    const prevHtml=(t,st)=>`<span style="${st.c?'color:'+st.c+';':''}${st.h?'background:'+st.h+';color:#2b2f38;':''}${st.b?'font-weight:700;':''}padding:0 2px;border-radius:3px">${_V2_E(t)}</span>`;
+    const del=/ (supprime|supprimer|efface|effacer|enleve|enlever|retire|retirer|vide|vider) /.test(nn);
+    // Photos
+    if(/ photos? /.test(nn)&&!/:/.test(raw)){
+      if(del){ if(!_bsPhLive(k).length) return {err:`Il n'y a pas de photo sur le brief de la semaine ${wk}.`};
+        setTimeout(()=>{ _bsPhLoad(k).then(()=>{ if(_bsPhLive(k).some(p=>_bsPhURL[p.id])) _bsPhAsk(k); else { openBriefWeek(k); toast('📷 Les photos de ce brief sont sur un autre appareil'); } }); },300);
+        return {empty:`Je t'ouvre la confirmation pour supprimer les photos du brief de la semaine ${wk}.`,changes:[]}; }
+      setTimeout(()=>{ openBriefWeek(k); setTimeout(()=>{ const b=document.getElementById('bs-phbtn'); if(b) _mdFlash(b); },250); },300);
+      return {empty:`J'ouvre le brief de la semaine ${wk}. Touche « 📷 Photo » : l'appareil photo ne s'ouvre qu'avec ton doigt, pas à la voix.`,changes:[]}; }
+    // Une ou deux pages
+    if(/ (deux pages|2 pages|page 2|deuxieme page|seconde page|une seule page|une page|1 page|seule page) /.test(nn)&&!/:/.test(raw)){
+      const on=!/ (une seule page|une page|1 page|seule page|enleve|enlever|retire|retirer|supprime|supprimer|desactive|desactiver|sans|coupe|couper) /.test(nn);
+      if(on===_bsP2(k)) return {empty:`Le brief de la semaine ${wk} est déjà sur ${on?'deux pages':'une seule page'}.`,changes:[]};
+      return {changes:[],mut:()=>{ if(!S.briefP2) S.briefP2={}; if(on) S.briefP2[k]=true; else delete S.briefP2[k]; },viewObj:view,
+        lines:[on?'📄 Page 1 : le début des infos · page 2 : les infos en grand et les photos':'📄 Tout sur une page (les photos ne s\'affichent pas)'],
+        say:on?`Je mets le brief de la semaine ${wk} sur deux pages.`:`Je remets le brief de la semaine ${wk} sur une seule page.`}; }
+    // Ajouter une ligne : « ajoute aux infos production : … en rouge »
+    const ci=raw.indexOf(':');
+    if(ci>=0){ const r=style(' '+raw.slice(ci+1)); let c=r.t.replace(/^["«\s]+|["»\s]+$/g,''); if(!c) return {err:'Qu\'est-ce que j\'ajoute aux infos production ?'};
+      c=c.charAt(0).toUpperCase()+c.slice(1); const B0=_bsMsgModel(k), starts=B0.map(bl=>(bl.runs[0]||{}).t||''), dash=starts.filter(s=>/^- /.test(s)).length, dot=starts.filter(s=>/^• /.test(s)).length;
+      const pre=dash&&dash>=dot?'- ':dot?'• ':''; const t=pre+c;
+      return {changes:[],mut:()=>{ const B=_bsMsgModel(k); B.push({runs:[{t,b:r.st.b,c:r.st.c,h:r.st.h}]}); _bsMsgSet(k,B); },viewObj:view,
+        lines:[`📣 Infos production · semaine ${wk}`,prevHtml(t,r.st)],
+        say:`J'ajoute aux infos production du brief de la semaine ${wk} : « ${c} »${stTxt(r.st)?', '+stTxt(r.st):''}.`}; }
+    // Mettre en forme un mot déjà écrit : « surligne CACES », « mets nacelle en rouge »
+    let tg=raw.replace(/^\s*(mardam[\s,]+)?/i,'').replace(/^(peux[- ]tu\s+|tu peux\s+)/i,'').replace(/^(surligner?|mets|mettre|[ée]cris|[ée]crire|passe|passer|colore|colorer)\s+/i,'');
+    tg=tg.replace(/\s+(dans|sur|du|des|de|aux)\s+(les?\s+|la\s+|l')?(infos?(\s+de)?(\s+la)?\s+(production|prod|r[ée]union)|brief)(\s+de\s+la\s+semaine(\s+prochaine)?)?/gi,' ');
+    const isHL=/surlign/i.test(raw), r=style(' '+tg); if(isHL&&!r.st.h){ const nm=NOM(r.st.c); if(r.st.c&&HLC[nm]){ r.st.h=HLC[nm]; r.st.c=''; } else r.st.h=HLC.jaune; }
+    let target=r.t.replace(/^(le mot|les mots|la phrase|le texte|l'expression)\s+/i,'').replace(/^["«\s]+|["»\s.]+$/g,'');
+    if(!r.st.c&&!r.st.h&&!r.st.b) return {err:'Pour les infos production, dis par exemple « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES » ou « mets le brief sur deux pages ».'};
+    if(!target) return {err:'Quel mot je mets en forme dans les infos production ?'};
+    const B=_bsMsgModel(k); if(!B.length) return {err:`Les infos production de la semaine ${wk} sont vides.`};
+    const norm=s=>{ const a=_mdStrip(s); return a.length===s.length?a:s.toLowerCase(); }, q=norm(target); let hits=0;
+    B.forEach(bl=>{ const full=bl.runs.map(x=>x.t).join(''), f=norm(full), R=[]; let i=f.indexOf(q); while(i>=0&&q){ R.push([i,i+q.length]); i=f.indexOf(q,i+q.length); }
+      R.forEach(([a,b])=>{ hits++; const out=[]; let pos=0; bl.runs.forEach(x=>{ const s=pos,e=pos+x.t.length; pos=e; if(e<=a||s>=b){ out.push(x); return; }
+        const i0=Math.max(a,s)-s, i1=Math.min(b,e)-s; if(i0>0) out.push({...x,t:x.t.slice(0,i0)}); const mid={...x,t:x.t.slice(i0,i1)}; if(r.st.c) mid.c=r.st.c; if(r.st.h) mid.h=r.st.h; if(r.st.b) mid.b=true; out.push(mid); if(i1<x.t.length) out.push({...x,t:x.t.slice(i1)}); }); bl.runs=out; }); });
+    if(!hits) return {err:`Je ne trouve pas « ${_V2_E(target)} » dans les infos production de la semaine ${wk}.`,errSay:`Je ne trouve pas ${target} dans les infos production.`};
+    return {changes:[],mut:()=>{ _bsMsgSet(k,B); },viewObj:view,lines:[`📣 Infos production · semaine ${wk}`,`${prevHtml(target,r.st)}${hits>1?` <span class="bv-mut">(${hits} fois)</span>`:''}`],
+      say:`Dans les infos production de la semaine ${wk}, je mets « ${target} » ${stTxt(r.st)}.`}; },
   bs_hide(P,text,how,A,nn,tm){ const mon=getMon(tm.week?tm.week.from:tm.day?tm.day.d:_mdToday()), L=_bsData(mon).chantiers; if(!L.length) return {err:`Aucun chantier planifié la semaine ${wkN(mon)}.`};
     const hide=/ (enleve|enlever|retire|retirer|supprime|supprimer|masque|masquer|cache|cacher) /.test(nn), ms=(P.msn&&P.msn[0]&&String(P.msn[0].msn||P.msn[0]))||(nn.match(/ (\d{3,5}) /)||[])[1];
     let C=ms?L.filter(x=>String(x.s||'').includes('MSN '+ms)):[];
@@ -31895,7 +32169,7 @@ function _mdBenchCases(){
       [`archive ${c.nom}, démission`,act('pers_arch')],[`passe ${b.nom} hors production`,act('pers_hp')],[`le numéro de ${b.nom} c'est 06 12 34 56 78`,act('pers_upd')],[`valide les congés de ${a.nom}`,act('conge_ok')],[`refuse la demande de congé de ${b.nom}`,act('conge_ko')],
       ['ajoute à la check-list : vérifier les extincteurs tous les lundis à 8h',act('cl_add')],['coche les extincteurs dans la check-list',act('cl_done')],['la note Larbi est faite',act('nt_done')],['supprime la note Larbi',act('nt_del')],["supprime mon pense-bête où j'avais écrit rendez-vous médical demain à 18h00",act('nt_del')],['rajoute dans mon pense-bête appeler Larbi',act('note')],
       [`ajoute l'autorisation pushback à ${a.nom} jusqu'au 30 juin`,act('aut_add')],[`${b.nom} a fait sa formation EWIS`,act('form_done')],['mets le départ des compteurs sécurité au 1er janvier',act('sf_start')],[`ajoute une action corrective à l'accident de ${a.nom} : rappel port des gants`,act('sf_act_add')],
-      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['enlève Airbus du brief',act('bs_hide')],['note pour Durand : très bon dépannage sur le train du 1924',act('cn_add')],['fait marquant pour Durand, en retard ce matin',act('cn_add')],['remets le 33973 sur le brief',act('bs_hide')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
+      ['ajoute un jour férié le 26 décembre',act('hol_add')],["sur le brief, mets Walid Rahali chef d'équipe d'Air France",act('bs_chef')],['ajoute aux infos production : nacelle le 17 et 18 décembre en rouge',act('bs_info')],['surligne CACES dans les infos production',act('bs_info')],['mets le brief sur deux pages',act('bs_info')],['prends une photo pour le brief',act('bs_info')],['enlève Airbus du brief',act('bs_hide')],['note pour Durand : très bon dépannage sur le train du 1924',act('cn_add')],['fait marquant pour Durand, en retard ce matin',act('cn_add')],['remets le 33973 sur le brief',act('bs_hide')],['copie cette semaine sur la semaine prochaine',act('week_copy')],['rentre le MSN 5566 ATR 72 en stockage',act('sto_new')],['ajoute le MSN 7788 au recyclage',act('rec_new')],['récupère les données depuis le Drive',act('gas_pull')],
       ['exporte le planning de la semaine en PDF',cmd('exp')],['sors-moi le master en Excel',cmd('exp')],['propose-moi les équipes',cmd('ap')],['passe en thème bento',cmd('theme')],['envoie tout sur le Drive',cmd('push')],['fais une sauvegarde',cmd('bak')],
       ['importe les formations',cmd('rh')],["ouvre l'assistant mails",cmd('ml')],["analyse le mail",cmd('mlan')],["réponds-lui que l'avion sera prêt jeudi",cmd('mlrep')],['ajoute les actions du mail à la to-do',act('ml_todo')],
       [`l'ODM de ${a.nom} est fait`,act('om_done')],[`pas besoin d'ordre de mission pour ${b.nom}`,act('om_nr')],['quels ordres de mission sont à faire ?',q('om_todo')],["ouvre l'historique des ordres de mission",p=>p.kind==='nav'&&p.screen==='omhist'],["ouvre les copies de secours",p=>p.kind==='nav'&&p.screen==='bak'],["ouvre le tableau des intérimaires",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre le carnet de Durand",p=>p.kind==='nav'&&p.screen==='carnet'],["prépare l'entretien de Durand",p=>p.kind==='nav'&&p.screen==='cnent'],["montre-moi le détail de l'effectif",p=>p.kind==='nav'&&p.screen==='eff'],["montre-moi les intérimaires à prolonger",p=>p.kind==='nav'&&p.screen==='interim'],["ouvre la charge capacité",p=>p.kind==='nav'&&p.screen==='capa'],["combien de prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["qui sont les prestataires",p=>p.kind==='q'&&p.q.i==='prest'],["combien de prestataires la semaine prochaine",p=>p.kind==='q'&&p.q.i==='prest'],["quel est l'écart cette semaine",p=>p.kind==='q'&&p.q.i==='need'],["quel est l'écart charge capacité la semaine prochaine",p=>p.kind==='q'&&p.q.i==='need'],["qui manque aujourd'hui",p=>p.kind==='q'&&p.q.i==='absent'],["montre-moi les sauvegardes automatiques",p=>p.kind==='nav'&&p.screen==='bak'],
