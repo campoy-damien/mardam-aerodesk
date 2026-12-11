@@ -4322,7 +4322,8 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
       </div>
       <div class="notice-body" style="display:none;padding:0 16px 14px;font-size:13px;color:var(--t2);line-height:1.8;border-top:1px solid rgba(255,255,255,0.06)">
         <div style="padding-top:12px">
-        • <strong style="color:#ffd060">🖍 Brief de la semaine : infos production en couleur, photos et page 2</strong> — barre d'outils au-dessus des infos : <b>gras</b>, <b>surligneur</b> (jaune, vert, rose, bleu), <b>couleur du texte</b>, <b>pictogrammes</b>, puces et <b>📷 photos</b> (appareil photo ou galerie, 6 au plus, avec légende). « <b>📄 Page 2</b> » met les infos en grand et les photos sur une deuxième page paysage ; la page 1 garde le début des infos. Ajouter une photo active la page 2. Le PDF fait alors 2 pages, l'image 2 fichiers. Les photos restent <b>sur l'appareil où tu les as ajoutées</b> (elles ne passent pas par le Drive) : fais le PDF depuis cet appareil. Une fois la semaine passée, l'appli te demande si le brief a été envoyé avant de supprimer les photos ; le brief signale ensuite les photos supprimées. À la voix : « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES », « mets le brief sur deux pages ».<br>
+        • <strong style="color:#ff9a3c">🎓 Brief : tous les noms des formations s'affichent</strong> — quand il y a beaucoup de formations, le bloc s'élargit (les blocs vides se resserrent) et passe en présentation compacte : intitulé et dates sur une ligne, noms à la suite. Plus aucun nom coupé en bas du bloc.<br>
+        • <strong style="color:#ffd060">🖍 Brief de la semaine : infos production en couleur, photos et page 2</strong> — barre d'outils au-dessus des infos : <b>gras</b>, <b>surligneur</b> (jaune, vert, rose, bleu), <b>couleur du texte</b>, <b>pictogrammes</b>, puces et <b>📷 photos</b> (appareil photo ou galerie, 6 au plus, avec légende). « <b>📄 Page 2</b> » met les infos en grand et les photos sur une deuxième page paysage ; les infos ne sont alors plus en page 1 (pas de doublon), ce qui laisse plus de place aux blocs du bas. Ajouter une photo active la page 2. Le PDF fait alors 2 pages, l'image 2 fichiers. Les photos restent <b>sur l'appareil où tu les as ajoutées</b> (elles ne passent pas par le Drive) : fais le PDF depuis cet appareil. Une fois la semaine passée, l'appli te demande si le brief a été envoyé avant de supprimer les photos ; le brief signale ensuite les photos supprimées. À la voix : « ajoute aux infos production : nacelle le 17 et 18 en rouge », « surligne CACES », « mets le brief sur deux pages ».<br>
         • <strong style="color:#ff9a3c">👷 Brief de la semaine : intérimaires hors production retirés</strong> — un intérimaire que tu as passé <b>hors production</b> à la main n'apparaît plus dans les arrivées / départs du brief, ni dans les réponses de Mardam (« quels intérimaires finissent ce mois-ci ? »). Ceux passés hors production tout seuls en fin de contrat restent suivis, puisqu'ils reviennent tout seuls s'ils sont prolongés.<br>
         • <strong style="color:#7fd4ff">📒 Carnet de suivi des personnes</strong> — bouton 📒 sur chaque carte de Personnel (et dans la fiche) : les faits marquants de l'année (👍 positif, ⚠️ à améliorer, ℹ️ neutre, avec un thème), écrits ou dictés, et l'historique automatique (formations et autorisations obtenues, périodes de formation et de déplacement, registre sécurité, jours par chantier, présence). « 📋 Préparer l'entretien » : synthèse de l'année, résumé par l'IA en option (noms masqués), conclusions, promotion, objectifs, et PDF. Rappel discret sur le tableau de bord en début de mois. À la voix : « note pour Durand : très bon dépannage sur le 1924 », « ouvre le carnet de Durand », « prépare l'entretien de Durand ». Réservé à l'administrateur.<br>
         • <strong style="color:#ffd060">🗓 Brief de la semaine : chantiers au choix, chefs d'équipe modifiables, textes en entier</strong> — « ✈️ Chantiers et chefs d'équipe sur le brief » : décoche un chantier pour le retirer du brief de la semaine (à la voix : « enlève Airbus du brief », « remets le 33973 sur le brief »). Le détail des cartes ne répète plus le client, l'avion et le MSN. Le même encadré permet de changer le nom affiché pour chaque chantier (un remplaçant, un back-up qui n'est pas chef d'équipe dans l'appli…), seulement pour le brief de cette semaine ; ↺ remet celui de l'appli. Plus aucun nom ni texte coupé par « … » : un texte long est rétréci pour tenir en entier, le sous-titre des chantiers passe sur plusieurs lignes et toutes les lignes des infos production sont gardées. À la voix : « sur le brief, mets Walid Rahali chef d'équipe d'Air France ».<br>
@@ -29568,14 +29569,27 @@ function _bsDots(x,y,sz,map,col){ // mini-semaine L M M J V S D ; map[i] = 'AMPM
 function _bsDate(x,y,sz,i,days,col){ const d=parseLocal(days[i]).getDate();
   return `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="${sz*.22}" fill="${col}" fill-opacity=".1" stroke="${col}" stroke-opacity=".4"/>`+_bsT(x+sz/2,y+sz*.36,_BS_J3[i],sz*.22,800,col,'middle')+_bsT(x+sz/2,y+sz*.82,d,sz*.42,900,col,'middle'); }
 // ── Blocs du bas : chacun se dessine à l'échelle s et renvoie la hauteur utilisée ──
-function _bsTileFormations(D,x,y,w,s){
+let _bsClipN=0;
+function _bsTileFormations(D,x,y,w,s,cp){
   let g='', yy=y; const dz=13*s, dw=7*(dz+2);
   if(!D.formations.length){ return {g:_bsT(x,y+12,'Aucune formation cette semaine',11*s,400,'#b8c4d6','',' font-style="italic"'),h:16}; }
+  if(cp){ // compact : titre et dates sur une ligne, noms à la suite
+    D.formations.forEach(f=>{ const top=yy, pad=5*s, fz=10.5*s; let inner='';
+      const t1=_bsFit(f.t,11*s,700,(w-dw-24*s)*.6), w1=_bsW(t1,11*s,700), sub=` · ${f.int?'interne':'externe'} · ${_bsRng(D.days,f.days)}`;
+      inner+=_bsT(x+10*s,yy+pad+10*s,t1,11*s,700)+_bsT(x+14*s+w1,yy+pad+10*s,_bsFit(sub.replace(/^ /,''),9.5*s,700,w-dw-28*s-w1),9.5*s,700,'#6b55c9');
+      const m={}; f.days.forEach(i=>m[i]='AMPM'); inner+=_bsDots(x+w-dw-6*s,yy+pad,dz,m,'#7c5cff');
+      let cx=x+12*s, ly=yy+pad+24*s; const maxX=x+w-8*s;
+      f.people.forEach(p=>{ const nm=_bsFit(_bsNm(p),fz,600,w-30*s), nw=_bsW(nm,fz,600)+16*s; if(cx+nw>maxX&&cx>x+12*s){ cx=x+12*s; ly+=13*s; }
+        inner+=`<circle cx="${cx}" cy="${ly-3.2*s}" r="${1.9*s}" fill="#7c5cff"/>`+_bsT(cx+5*s,ly,nm,fz,600); cx+=nw; });
+      const hh=ly-yy+pad+3*s;
+      g+=`<rect x="${x}" y="${top}" width="${w}" height="${hh}" rx="${6*s}" fill="#faf8ff"/><rect x="${x}" y="${top}" width="${3*s}" height="${hh}" fill="#7c5cff"/>`+inner;
+      yy+=hh+4*s; });
+    return {g,h:yy-y}; }
   D.formations.forEach(f=>{ const top=yy, pad=7*s;
     let inner=_bsT(x+10*s,yy+pad+11*s,_bsFit(f.t,11.5*s,700,w-dw-24*s),11.5*s,700);
     inner+=_bsT(x+10*s,yy+pad+24*s,_bsFit(`${f.int?'Formation interne':'Formation externe'} · ${_bsRng(D.days,f.days)}`,10*s,700,w-dw-24*s),10*s,700,'#6b55c9');
     const m={}; f.days.forEach(i=>m[i]='AMPM'); inner+=_bsDots(x+w-dw-6*s,yy+pad+1,dz,m,'#7c5cff');
-    const cols=Math.max(1,Math.floor((w-20*s)/(120*s))), cw=(w-20*s)/cols; let ny=yy+pad+30*s;
+    const nmW=Math.max(70*s,...f.people.map(p=>_bsW(_bsNm(p),10.5*s,600)))+16*s, cols=Math.max(1,Math.min(f.people.length,Math.floor((w-20*s)/nmW))), cw=(w-20*s)/cols; let ny=yy+pad+30*s;
     f.people.forEach((p,k)=>{ const cx=x+12*s+(k%cols)*cw, cy=ny+Math.floor(k/cols)*14*s+10*s; inner+=`<circle cx="${cx}" cy="${cy-3.3*s}" r="${2*s}" fill="#7c5cff"/>`+_bsT(cx+6*s,cy,_bsFit(_bsNm(p),10.5*s,600,cw-12*s),10.5*s,600); });
     const hh=pad+30*s+Math.ceil(f.people.length/cols)*14*s+pad;
     g+=`<rect x="${x}" y="${top}" width="${w}" height="${hh}" rx="${7*s}" fill="#faf8ff"/><rect x="${x}" y="${top}" width="${3*s}" height="${hh}" fill="#7c5cff"/>`+inner;
@@ -29617,12 +29631,12 @@ function _bsSvg(mon){
   // Titre
   const kb='BRIEF DE LA SEMAINE', kw=_bsW(kb,10.5,800)+20;
   g+=`<rect x="${M}" y="${y}" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,y+15,kb,10.5,800,'#fff','',' letter-spacing=".4"');
-  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — ${per}`,20,800); if(_bsP2(days[0])) g+=_bsT(W-M,y+16,'page 1/2',10,700,'#8094ad','end'); y+=34;
+  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — ${per}`,20,800); if(_bsP2(days[0])) g+=_bsT(W-M,y+16,'page 1/2 · infos production en page 2',10,700,'#8094ad','end'); y+=34;
   // Infos de la réunion
   const k1=days[0], P2=_bsP2(k1), RB=D.rich, nPh=_bsPhList(k1).length; _bsLong=false;
-  if(RB.length||(P2&&nPh)){ const mw=W-2*M-28; let fs=12, L=RB.length?_bsRichLay(RB,fs,mw):[];
-    if(!P2){ if(L.length>4){ fs=10.5; L=_bsRichLay(RB,fs,mw); } if(L.length>6){ fs=9.5; L=_bsRichLay(RB,fs,mw); } _bsLong=L.length>8; }
-    else { const more=L.length>3; if(more) L=L.slice(0,2); const tail=more?(nPh?'➜ Suite des infos et photos en page 2':'➜ Suite des infos en page 2'):(nPh?'➜ Photos en page 2':''); if(tail) L.push({segs:[{x:0,t:tail,b:true,c:'#a87400',h:'',w:_bsW(tail,fs,700)}]}); }
+  // Sur 2 pages, les infos production ne sont qu'en page 2 (pas de doublon)
+  if(RB.length&&!P2){ const mw=W-2*M-28; let fs=12, L=_bsRichLay(RB,fs,mw);
+    if(L.length>4){ fs=10.5; L=_bsRichLay(RB,fs,mw); } if(L.length>6){ fs=9.5; L=_bsRichLay(RB,fs,mw); } _bsLong=L.length>8;
     const lh=fs+4, h=26+L.length*lh;
     g+=`<rect x="${M}" y="${y}" width="${W-2*M}" height="${h}" rx="8" fill="#fff8e1"/><rect x="${M}" y="${y}" width="4" height="${h}" rx="2" fill="#f5b400"/>`+_bsT(M+14,y+16,'📣 INFOS PRODUCTION',10,800,'#a87400','',' letter-spacing=".5"');
     g+=_bsRichSvg(L,M+14,y+32,fs,lh,'#2b2f38'); y+=h+10; }
@@ -29663,14 +29677,28 @@ function _bsSvg(mon){
   y+=12;
   // Les 4 blocs
   const tiles=[['🎓','Formations','#7c5cff',1.55,_bsTileFormations,D.formations.reduce((n,f)=>n+f.people.length,0)],['🏖','Absences','#2f9e6e',1.1,_bsTileAbsences,D.absences.length],['👷','Intérimaires','#e0702a',.85,_bsTileInterim,D.arr.length+D.dep.length],['🩺','Visites médicales','#0f9fb5',.78,_bsTileVm,D.vm.length]];
-  const gap=10, tot=tiles.reduce((n,t)=>n+t[3],0), avail=W-2*M-gap*3, th=H-16-y; let tx=M;
-  tiles.forEach(([ic,lbl,col,fr,fn,n],ti)=>{ const tw=avail*fr/tot, hh=26, bodyH=th-hh-14;
+  const gap=10, avail=W-2*M-gap*3, th=H-16-y, SC=[[0,1],[0,.92],[0,.85],[1,1],[1,.92],[1,.85],[1,.78],[1,.71],[1,.64],[1,.58],[1,.53]];
+  // Largeurs : un bloc vide se fait plus étroit, un bloc qui déborde s'élargit (jusqu'à ce que tout tienne lisiblement)
+  let FR=tiles.map(t=>t[3]*(t[5]?1:.55)); const t0=i=>tiles[i][3]*(tiles[i][5]?.62:.45);
+  const fitS=(fn,tw)=>{ for(const [c,s] of SC){ const r=fn(D,0,0,tw-20,s,c); if(r.h<=th-40) return s; } return 0; };
+  const minW=tiles.map(t=>52+_bsW(t[1],12,800)+_bsW(String(t[5]),10,800)+12);   // le titre et le compteur doivent tenir
+  const widths=fr=>{ const tot=fr.reduce((a,b)=>a+b,0); let ws=fr.map(f=>avail*f/tot);
+    const lack=ws.reduce((a,w,i)=>a+Math.max(0,minW[i]-w),0); if(lack>0){ const big=ws.map((w,i)=>w>minW[i]?w-minW[i]:0), bt=big.reduce((a,b)=>a+b,0)||1; ws=ws.map((w,i)=>w<minW[i]?minW[i]:w-lack*big[i]/bt); }
+    return ws; };
+  let prev=null;
+  for(let it=0;it<6;it++){ const ws=widths(FR), sc=tiles.map((t,i)=>fitS(t[4],ws[i])), bad=sc.map(s=>s<.78);
+    if(prev&&sc.every((s,i)=>s<=prev.sc[i])){ FR=prev.FR; break; }   // élargir n'aide plus : on garde la version d'avant
+    if(!bad.some(Boolean)) break; prev={FR:FR.slice(),sc};
+    const nf=FR.map((f,i)=>bad[i]?f*1.3:Math.max(t0(i),f*.88)), tot=nf.reduce((a,b)=>a+b,0);
+    if(nf.some(f=>f/tot>.6)) break; FR=nf; }
+  const TWS=widths(FR); let tx=M;
+  tiles.forEach(([ic,lbl,col,fr,fn,n],ti)=>{ const tw=TWS[ti], hh=26, bodyH=th-hh-14;
     g+=`<rect x="${tx}" y="${y}" width="${tw}" height="${th}" rx="11" fill="#fff" stroke="#dfe6ef"/><path d="M${tx+11} ${y}h${tw-22}a11 11 0 0 1 11 11v${hh-11}h-${tw}v-${hh-11}a11 11 0 0 1 11 -11z" fill="${col}" fill-opacity=".1"/><rect x="${tx}" y="${y+hh-2}" width="${tw}" height="2" fill="${col}"/>`;
     g+=_bsT(tx+10,y+18,ic,13,400)+_bsT(tx+30,y+18,lbl,12,800,col);
     const ns=String(n), nw=_bsW(ns,10,800)+12; g+=`<rect x="${tx+tw-nw-8}" y="${y+6}" width="${nw}" height="15" rx="7.5" fill="${col}"/>`+_bsT(tx+tw-8-nw/2,y+17,ns,10,800,'#fff','middle');
     // échelle : la plus grande qui tient
-    let r=null; for(const s of [1,.92,.85,.78,.71,.64,.58]){ r=fn(D,tx+10,y+hh+8,tw-20,s); if(r.h<=bodyH) break; }
-    g+=`<clipPath id="bs-clip${ti}"><rect x="${tx}" y="${y+hh}" width="${tw}" height="${th-hh-4}"/></clipPath><g clip-path="url(#bs-clip${ti})">${r.g}</g>`;
+    let r=null; for(const [c,s] of SC){ r=fn(D,tx+10,y+hh+8,tw-20,s,c); if(r.h<=bodyH) break; }
+    const cid='bs-clip'+(_bsClipN++)+'-'+ti; g+=`<clipPath id="${cid}"><rect x="${tx}" y="${y+hh}" width="${tw}" height="${th-hh-4}"/></clipPath><g clip-path="url(#${cid})">${r.g}</g>`;
     tx+=tw+gap; });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
 }
@@ -29843,7 +29871,7 @@ function _bsSvg2(mon,exp){ const k=fmt(mon), W=1123, H=794, M=24, B=_bsMsgModel(
     for(const s of [21,20,19,18,17,16,15,14,13,12,11,10]){ const Ls=_bsRichLay(B,s,inW); if(32+s*1.05+(Ls.length-1)*s*1.45+s*.5+14<=bh){ fs=s; lines=Ls; break; } }
     if(!lines) lines=_bsRichLay(B,fs,inW);
     g+=`<rect x="${M}" y="${top}" width="${tw}" height="${bh}" rx="12" fill="#fff8e1"/><rect x="${M}" y="${top}" width="5" height="${bh}" rx="2.5" fill="#f5b400"/>`+_bsT(M+18,top+22,'📣 INFOS PRODUCTION',11,800,'#a87400','',' letter-spacing=".5"');
-    g+=`<clipPath id="bs2-clip"><rect x="${M}" y="${top}" width="${tw}" height="${bh}"/></clipPath><g clip-path="url(#bs2-clip)">`+_bsRichSvg(lines,M+18,top+32+fs*1.05,fs,fs*1.45,'#2b2f38')+'</g>'; }
+    g+=`<clipPath id="bs2-clip${_bsClipN}"><rect x="${M}" y="${top}" width="${tw}" height="${bh}"/></clipPath><g clip-path="url(#bs2-clip${_bsClipN++})">`+_bsRichSvg(lines,M+18,top+32+fs*1.05,fs,fs*1.45,'#2b2f38')+'</g>'; }
   if(n){ const capH=L.some(p=>p.cap)?20:0, gap=12, live=L.filter(p=>!p.del&&p.w&&p.h), ar=live.length?live.reduce((a,p)=>a+p.w/p.h,0)/live.length:4/3;
     let best=null; for(let c=1;c<=n;c++){ const r=Math.ceil(n/c), cw=(pw-(c-1)*gap)/c, ch=(bh-(r-1)*gap)/r, iw=cw-16, ih=ch-16-capH; if(iw<40||ih<40) continue; const a=Math.min(iw,ih*ar), sc=a*(a/ar); if(!best||sc>best.sc) best={c,cw,ch,sc}; }
     if(!best) best={c:n,cw:(pw-(n-1)*gap)/n,ch:bh};
@@ -31761,7 +31789,7 @@ Object.assign(_MDA_BUILD,{
       const on=!/ (une seule page|une page|1 page|seule page|enleve|enlever|retire|retirer|supprime|supprimer|desactive|desactiver|sans|coupe|couper) /.test(nn);
       if(on===_bsP2(k)) return {empty:`Le brief de la semaine ${wk} est déjà sur ${on?'deux pages':'une seule page'}.`,changes:[]};
       return {changes:[],mut:()=>{ if(!S.briefP2) S.briefP2={}; if(on) S.briefP2[k]=true; else delete S.briefP2[k]; },viewObj:view,
-        lines:[on?'📄 Page 1 : le début des infos · page 2 : les infos en grand et les photos':'📄 Tout sur une page (les photos ne s\'affichent pas)'],
+        lines:[on?'📄 Page 1 : planning, chantiers et blocs · page 2 : les infos production en grand et les photos':'📄 Tout sur une page (les photos ne s\'affichent pas)'],
         say:on?`Je mets le brief de la semaine ${wk} sur deux pages.`:`Je remets le brief de la semaine ${wk} sur une seule page.`}; }
     // Ajouter une ligne : « ajoute aux infos production : … en rouge »
     const ci=raw.indexOf(':');
