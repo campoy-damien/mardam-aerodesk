@@ -12,7 +12,7 @@
 ║  Unauthorized copying, distribution or use is prohibited.       ║
 ╚══════════════════════════════════════════════════════════════════╝
 -->
-<!-- AeroStaff Pro v7 — Build 20260724-AVIONS -->
+<!-- AeroStaff Pro v7 — Build 20261229-CERTIF-S1 -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -4962,7 +4962,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,160,255,0.06);border-left:3px solid #00a0ff;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Sur iPhone/iPad, l'aperçu reste <strong>dans l'application</strong> : le bouton ✕ Fermer te ramène directement au planning, sans devoir fermer puis rouvrir l'app. L'export Excel nécessite une connexion internet au moment de l'export (chargement de la librairie).</div>
       </div>
     </div>
-    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20260724-AVIONS · © 2025 Damien Campoy · Tous droits réservés</div>
+    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261229-CERTIF-S1 · © 2025 Damien Campoy · Tous droits réservés</div>
   </div>
 </div><!-- /pg-notice -->
 
@@ -20554,10 +20554,17 @@ function _certifWeekPresent(mon){
     .sort((a,b)=>`${a.emp.nom} ${a.emp.prenom}`.localeCompare(`${b.emp.nom} ${b.emp.prenom}`,'fr',{sensitivity:'base'}));
 }
 
+// Message clair quand l'extrait de semaine est vide (planning pas encore saisi ou tout le monde absent)
+function _certifWeekEmptyMsg(mon){
+  const all=(S.certifiants||[]).map(c=>({c,emp:byId(c.empId)})).filter(x=>x.emp&&!x.emp.archived&&!_empHorsEffectif(x.c.empId));
+  const wk=`S${wkN(mon)} (${disp(fmt(mon))} → ${disp(fmt(addD(mon,6)))})`;
+  if(all.length&&all.every(x=>_certifPresence(x.emp.id,mon).status==='unplanned')) return `Aucun certifiant sur site en ${wk} : le planning de cette semaine n'est pas encore saisi`;
+  return `Aucun certifiant sur site en ${wk}`;
+}
 function exportCertifWeekPDF(){
   const mon=_certifWeekMon(), end=addD(mon,6);
   const list=_certifWeekPresent(mon);
-  if(!list.length){ toast(`Aucun certifiant sur site en S${wkN(mon)}`); return; }
+  if(!list.length){ toast(_certifWeekEmptyMsg(mon)); return; }
   exportCertifPDF({
     list,
     presence:true,
@@ -20570,7 +20577,7 @@ function exportCertifWeekPDF(){
 function exportCertifWeekXls(){
   const mon=_certifWeekMon(), end=addD(mon,6);
   const list=_certifWeekPresent(mon);
-  if(!list.length){ toast(`Aucun certifiant sur site en S${wkN(mon)}`); return; }
+  if(!list.length){ toast(_certifWeekEmptyMsg(mon)); return; }
   exportCertifXls({
     list,
     presence:true,
@@ -32147,7 +32154,7 @@ function _mdCmdParse(P,raw){ const T=P.T||[], nn=' '+T.join(' ')+' ', has=re=>re
   if(expV&&(fmtW||has(/ (exporte|exporter|imprime|imprimer|telecharge|telecharger) /))&&!has(/ (qui|quand|combien) /)){
     const xls=has(/ (excel|xls|xlsx|tableur) /); const E=_V2_EXP.find(e=>e[0].test(nn));
     if(E){ const fn=xls?(E[3]||E[2]):(E[2]||E[3]); const fmtL=xls&&E[3]?'Excel':E[0].source.includes('sauvegarde')?'fichier':'PDF';
-      return C('exp',`${E[4]} (${fmtL})`,()=>{ if(E[5]){ const d=tm.day?tm.day.d:tm.week?tm.week.from:tm.range?tm.range.from:null; if(d) S.weekStart=getMon(d); } if(E[1]) goTab(E[1]); setTimeout(()=>{ try{ fn(); }catch(e){ console.warn(e); toast('Export impossible : '+e.message); } },E[1]?250:0); },`Je prépare ${E[4]}${fmtL==='fichier'?'':' en '+fmtL}.`); } }
+      return C('exp',`${E[4]} (${fmtL})`,()=>{ if(E[5]){ const d=tm.day?tm.day.d:tm.week?tm.week.from:tm.range?tm.range.from:null; if(d){ if(E[1]==='certif') _certifWeek=getMon(d); else S.weekStart=getMon(d); } } if(E[1]) goTab(E[1]); setTimeout(()=>{ try{ fn(); }catch(e){ console.warn(e); toast('Export impossible : '+e.message); } },E[1]?250:0); },`Je prépare ${E[4]}${fmtL==='fichier'?'':' en '+fmtL}.`); } }
   if(has(/ (propose|proposer|proposes|compose|composer|prepare|fais|fait|genere) (moi )?(les |des )?equipes | planning auto | auto planning /)) return C('ap','Proposer les équipes',()=>{ goTab('weekly'); openAutoPlan(); },"J'ouvre la proposition d'équipes.");
   if(has(/ (oublis|cases vides|trous du planning|trous dans le planning) /)&&!has(/ (qui|combien) /)) return C('gaps','Repérer les oublis',()=>{ goTab('master'); _toggleGaps(); },'Je surligne les oublis du planning.');
   if(has(/ (demandes? de conges?|conges? a valider) /)&&has(/ (montre|ouvre|affiche|voir|liste) /)) return C('cprev','Demandes de congé',()=>{ goTab('weekly'); openCongePrevList(); },"J'ouvre les demandes de congé.");
