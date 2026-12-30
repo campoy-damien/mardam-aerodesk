@@ -12,7 +12,7 @@
 ║  Unauthorized copying, distribution or use is prohibited.       ║
 ╚══════════════════════════════════════════════════════════════════╝
 -->
-<!-- AeroStaff Pro v7 — Build 20261229-CERTIF-S1 -->
+<!-- AeroStaff Pro v7 — Build 20261230-SEUIL50 -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -4962,7 +4962,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,160,255,0.06);border-left:3px solid #00a0ff;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Sur iPhone/iPad, l'aperçu reste <strong>dans l'application</strong> : le bouton ✕ Fermer te ramène directement au planning, sans devoir fermer puis rouvrir l'app. L'export Excel nécessite une connexion internet au moment de l'export (chargement de la librairie).</div>
       </div>
     </div>
-    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261229-CERTIF-S1 · © 2025 Damien Campoy · Tous droits réservés</div>
+    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261230-SEUIL50 · © 2025 Damien Campoy · Tous droits réservés</div>
   </div>
 </div><!-- /pg-notice -->
 
@@ -20554,6 +20554,13 @@ function _certifWeekPresent(mon){
     .sort((a,b)=>`${a.emp.nom} ${a.emp.prenom}`.localeCompare(`${b.emp.nom} ${b.emp.prenom}`,'fr',{sensitivity:'base'}));
 }
 
+// Ceux qui ne sont pas dans l'extrait, et pourquoi (absents toute la semaine / planning non saisi)
+function _certifWeekNotListed(mon){
+  let abs=0,unp=0;
+  (S.certifiants||[]).map(c=>({c,emp:byId(c.empId)})).filter(x=>x.emp&&!x.emp.archived&&!_empHorsEffectif(x.c.empId)).forEach(x=>{ const st=_certifPresence(x.emp.id,mon).status; if(st==='absent')abs++; else if(st==='unplanned')unp++; });
+  const p=[]; if(abs)p.push(`${abs} absent(s) toute la semaine`); if(unp)p.push(`${unp} sans planning saisi cette semaine`);
+  return p.length?` · non listés : ${p.join(', ')}`:'';
+}
 // Message clair quand l'extrait de semaine est vide (planning pas encore saisi ou tout le monde absent)
 function _certifWeekEmptyMsg(mon){
   const all=(S.certifiants||[]).map(c=>({c,emp:byId(c.empId)})).filter(x=>x.emp&&!x.emp.archived&&!_empHorsEffectif(x.c.empId));
@@ -20569,7 +20576,7 @@ function exportCertifWeekPDF(){
     list,
     presence:true,
     title:`Certifying Staff — présents en semaine ${wkN(mon)}`,
-    sub:`Site LFBF · ${disp(fmt(mon))} → ${disp(fmt(end))} · ${list.length} certifiant(s) présent(s) sur site · absents toute la semaine non listés`,
+    sub:`Site LFBF · ${disp(fmt(mon))} → ${disp(fmt(end))} · ${list.length} certifiant(s) présent(s) sur site${_certifWeekNotListed(mon)}`,
     printTitle:`Extrait S${wkN(mon)} — Certifiants sur site`
   });
 }
@@ -26900,6 +26907,7 @@ function exportWeekHtml(){
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Planning S${wkN(S.weekStart)}</title>
   <style>body{font-family:Arial,sans-serif;font-size:11px;margin:16px}table{border-collapse:collapse;width:100%}h2{color:#1e3a5f}.footer{margin-top:20px;text-align:center;font-size:10px;color:#999}.legend-box{margin-top:16px;padding:12px 14px;border:1px solid #ddd;border-radius:8px;background:#fafbfc}.legend-title{font-size:11px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}@media print{@page{size:A3 landscape;margin:10mm}}</style></head>
   <body><h2>Planning Hebdo — Semaine ${wkN(S.weekStart)} · du ${disp(fmt(dates[0]))} au ${disp(fmt(dates[6]))}</h2>
+  ${_wsCockpitHtml(_wsCompute(dates,emps))}
   <table><thead><tr><th style="border:1px solid #ddd;padding:6px;background:#1e3a5f;color:#fff;text-align:left">Personnel</th><th style="border:1px solid #ddd;padding:6px;background:#1e3a5f;color:#fff">Tri.</th><th style="border:1px solid #ddd;padding:6px;background:#1e3a5f;color:#fff;text-align:left">Autorisations</th>${thCells}</tr></thead><tbody>${rows}</tbody></table>
   <div class="legend-box">
     <div class="legend-title">🔧 Chantiers</div>
@@ -27179,10 +27187,11 @@ async function _buildColoredWeekXls(){
   };
 
   const wb=new ExcelJS.Workbook();
-  const ws=wb.addWorksheet(`S${wkN(S.weekStart)}`,{views:[{state:'frozen',xSplit:1,ySplit:1}]});
+  const ws=wb.addWorksheet(`S${wkN(S.weekStart)}`,{views:[{state:'frozen',xSplit:1,ySplit:4}]});
 
   // En-tête
   const header=['Personnel',...dates.map(d=>{const wd=d.getDay();return `${JOURS[wd===0?6:wd-1]} ${d.getDate()} ${MOIS[d.getMonth()]}`;})];
+  header.push('Statut','Périmètre'); ws.addRow([]); ws.addRow([]); ws.addRow([]); const _wsRows=[];
   const hRow=ws.addRow(header);
   hRow.height=22;
   hRow.eachCell(c=>{
@@ -27207,7 +27216,7 @@ async function _buildColoredWeekXls(){
       return base;
     });
     const row=ws.addRow([`${_persFull(emp)}${_authText(emp.id)}${(m=>m?' '+m:'')(_persMarker(emp))}${emp.actif===false?' — hors prod.':''}`,...cells.map(c=>c.txt)]);
-    row.height=26;
+    row.height=26; _wsRows.push({r:row.number,p:emp});
     // Nom coloré par catégorie
     const c0=row.getCell(1);
     c0.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+catCol(emp.categorie)}};
@@ -27224,6 +27233,7 @@ async function _buildColoredWeekXls(){
   });
 
   ws.columns.forEach((col,i)=>{ col.width=i===0?26:15; });
+  _wsXlsBlock({wb,ws,F:'Calibri',theme:'cockpit',R:_wsCompute(dates,emps),rows:_wsRows,dates,dayCol:i=>2+i,labelRow:1,firstCol:1,stCol:9,peCol:10,helpCol:11,hdrRow:4,labelOf:e=>_cellInfo(e).txt});
 
   // ── Légende des couleurs de catégories (uniquement celles présentes) ──
   const catLabels={responsable:'Responsable Projet',chef:"Chef d'équipe",technicien:'Technicien/Mécanicien',expert:'Expert',alternant:'Alternant',stagiaire:'Stagiaire',interimaire:'Intérimaire',prestataire:'Prestataire',recycling:'A/C Tech. Recycling',part21:'Tech Part 21',iq:'Insp. Qualité'};
@@ -28387,28 +28397,196 @@ table{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layout:fi
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:#6b7391;margin-top:6px}.leg i{display:inline-block;width:18px;height:10px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 .ft{margin-top:8px;font-size:10px;color:#9aa0b6}
 </style></head><body><div class="hd"><div><h1>Planning hebdomadaire · Semaine ${wkN(d0)}</h1><div class="sub">du lundi ${d0.getDate()} ${MOL[d0.getMonth()]} au dimanche ${d6.getDate()} ${MOL[d6.getMonth()]} ${d6.getFullYear()} · Site LFBF</div></div><div class="br">MARDAM AeroDesk Pro · ${_bnEditedOn()}<b>MA</b></div></div>
+${_wsBentoHtml(_wsCompute(dates,groups.reduce((a,g)=>a.concat(g.emps),[])))}
 ${body||'<p class="mut">Aucune personne à afficher.</p>'}
 <div class="leg">${leg.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div><div class="ft">Matin en haut, après-midi en bas de chaque case</div></body></html>`;
   openPrintView(html,'Planning Hebdomadaire');
 }
+/* ═══ Synthèse de la semaine — extraits planning hebdo (PDF + Excel, Bento + Cockpit) ═══
+   Règles (validées) : moyenne par jour ouvré (lun→ven hors fériés), congés/absences déduits.
+   Part 145 / hors Part 145 selon la fiche : recyclage, Part 21, IQ = hors 145 (embauchés et intérimaires) ; stockage = Part 145.
+   Ratio = intérimaires Part 145 ÷ embauchés Part 145. Alternants et sous-traitants : comptés, hors ratio.
+   Répartition chantiers / stockage / sans affectation : d'après le planning de la semaine. */
+const _WS_ABS=['conge','conge_prev','maladie','formation','formation_int','ecole','absence','deplacement'];
+const _WS_ABS_LBL={conge:'Congé',conge_prev:'Congé ?',maladie:'Maladie',formation:'Formation',formation_int:'Formation interne',ecole:'École',absence:'Absence',deplacement:'Déplacement'};
+// Périmètre de production (validé) : techniciens / mécaniciens, sheet metal, A/C Tech. Recycling, intérimaires (sauf Part 21 / IQ).
+// Hors production mais affichés : Workshop Manager, alternants (et stagiaires), sous-traitants. Chefs d'équipe, experts, responsables, Part 21, IQ : non comptés.
+function _wsStatut(p){ const c=p&&p.categorie;
+  if(c==='interimaire') return (p.activite==='part21'||p.activite==='iq')?'Hors production':'Intérimaire';
+  if(c==='technicien'||c==='sheetmetal'||c==='recycling') return 'Technicien';
+  if(c==='workshop') return 'Workshop'; if(c==='alternant'||c==='stagiaire') return 'Alternant'; if(c==='prestataire') return 'Sous-traitant';
+  return 'Hors production'; }
+function _wsPerim(p){ const st=_wsStatut(p); if(st!=='Technicien'&&st!=='Intérimaire') return '—'; return _isRecyMecano(p)?'Recyclage':'Part 145'; }
+function _wsIsSto(cid){ return !!cid && (cid==='STO' || String(cid).indexOf('STO_')===0); }
+// Une demi-journée : null = ne compte pas (vide, W-E, férié) ; sinon drapeaux présent / absent / stockage / sans affectation
+function _wsHalf(e){
+  e=e||{}; const t=e.type;
+  if(!t||t==='we'||t==='ferie') return null;
+  if(_WS_ABS.indexOf(t)>=0) return {pres:0,abs:1,sto:0,sa:0,type:t};
+  if(t==='travail'){ const c=e.chantierId; return {pres:1,abs:0,sto:_wsIsSto(c)?1:0,sa:c?0:1,type:t}; }
+  return {pres:1,abs:0,sto:0,sa:0,type:t};
+}
+function _wsWeekdays(dates){ return dates.filter(d=>{ const k=d.getDay(); return k>=1&&k<=5; }); }
+function _wsUniq(emps){ const seen={}, out=[]; (emps||[]).forEach(p=>{ if(p&&!seen[p.id]){ seen[p.id]=1; out.push(p); } }); return out; }
+function _wsCompute(dates,emps){
+  const wd=_wsWeekdays(dates), NJ=Math.max(1,wd.filter(d=>!isHol(fmt(d))).length);
+  const R={NJ,abs:{},rows:[]}, P={}; const add=(k,v)=>{ P[k]=(P[k]||0)+v; };
+  _wsUniq(emps).forEach(p=>{
+    const st=_wsStatut(p), pe=_wsPerim(p), prod=st==='Technicien'||st==='Intérimaire', row={p,st,pe,pres:0,abs:0,sto:0,sa:0};
+    wd.forEach(d=>['AM','PM'].forEach(h=>{
+      const x=_wsHalf(S.planning[`${p.id}_${fmt(d)}_${h}`]); if(!x) return;
+      if(x.abs){ row.abs++; if(prod){ add('abs',1); R.abs[x.type]=(R.abs[x.type]||0)+1; } return; }
+      row.pres++; row.sto+=x.sto; row.sa+=x.sa;
+      add(`pres|${st}|${pe}`,1); if(x.sto) add(`sto|${st}|${pe}`,1); if(x.sa) add(`sa|${st}|${pe}`,1);
+    }));
+    R.rows.push(row);
+  });
+  const g=k=>(P[k]||0)/2/NJ;
+  R.techP=g('pres|Technicien|Part 145'); R.intP=g('pres|Intérimaire|Part 145'); R.prodP=R.techP+R.intP;
+  R.ratio=R.techP>0?R.intP/R.techP:null;
+  R.share=(R.techP+R.intP)>0?R.intP/(R.techP+R.intP):null; R.alert=R.share!=null&&R.share>0.5; // seuil d'alerte : plus de 50 % d'intérimaires
+  R.stoT=g('sto|Technicien|Part 145'); R.stoI=g('sto|Intérimaire|Part 145'); R.sto=R.stoT+R.stoI;
+  R.chT=R.techP-R.stoT; R.chI=R.intP-R.stoI; R.ch=R.chT+R.chI; R.sa=g('sa|Technicien|Part 145')+g('sa|Intérimaire|Part 145');
+  R.recT=g('pres|Technicien|Recyclage'); R.recI=g('pres|Intérimaire|Recyclage'); R.rec=R.recT+R.recI; R.intHors=R.recI;
+  R.absP=g('abs'); Object.keys(R.abs).forEach(k=>{ R.abs[k]=R.abs[k]/2/NJ; });
+  R.ws=g('pres|Workshop|—'); R.alt=g('pres|Alternant|—'); R.st=g('pres|Sous-traitant|—');
+  return R;
+}
+function _wsN(v){ const r=Math.round((v||0)*10)/10; return String(r).replace('.',','); }
+function _wsPct(R){ return R.share==null?'—':Math.round(R.share*100)+' %'; }
+function _wsAlertCol(R){ return R.alert?'#dc2626':'#059669'; }
+function _wsNote(R){ return `Production : techniciens, sheet metal, A/C Tech. Recycling et intérimaires · moyenne par jour ouvré (${R.NJ} j., fériés déduits) · chantiers / stockage d'après le planning`; }
+function _wsAbsTxt(R){ return Object.keys(R.abs).filter(k=>R.abs[k]>0).map(k=>`${_WS_ABS_LBL[k]||k} ${_wsN(R.abs[k])}`).join(' · ')||'aucune'; }
+
+/* ── PDF Bento : tuiles détaillées (production) ── */
+function _wsBentoHtml(R){
+  const n=_wsN, T='background:#fff;border:1.5px solid #e4e7f1;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column';
+  const chips=Object.keys(R.abs).filter(k=>R.abs[k]>0).map(k=>{ const a=_BN_ABS[k]||['#e9ecf5','#3b4466',_WS_ABS_LBL[k]||k]; return `<span style="background:${a[0]};color:${a[1]};border-radius:6px;padding:2px 7px;font-weight:700;font-size:10.5px;white-space:nowrap">${a[2]} ${n(R.abs[k])}</span>`; }).join(' ');
+  const tot=R.techP+R.intP;
+  const seg=`<div style="display:flex;height:18px;border-radius:7px;overflow:hidden;font-size:10px;font-weight:700;background:#eef0f6">${[['Techniciens embauchés '+n(R.techP),R.techP,'#2f6bff'],['Intérimaires '+n(R.intP),R.intP,'#a855f7']].filter(x=>x[1]>0).map(x=>`<div style="width:${(x[1]/(tot||1)*100).toFixed(1)}%;background:${x[2]};color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden">${x[0]}</div>`).join('')}</div>`;
+  const act=(lab,v,sub,col)=>`<div style="display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center"><span style="font-weight:600;font-size:12px">${lab}<br><span style="font-weight:400;color:#6b7391;font-size:10.5px">${sub}</span></span><div style="height:11px;border-radius:6px;background:#eef0f6;overflow:hidden"><div style="height:11px;width:${(v/(R.prodP||1)*100).toFixed(1)}%;background:${col}"></div></div><b style="text-align:right;font-size:15px">${n(v)}</b></div>`;
+  const kv=(l,v)=>`<span>${l}</span><b style="font-size:15px;text-align:right">${n(v)}</b>`;
+  return `<div style="border:1.5px solid #e4e7f1;border-radius:20px;padding:12px 14px;margin-bottom:10px;background:#f7f8fc;break-inside:avoid">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px"><b style="font-size:15px">Production de la semaine</b><span style="font-size:10.5px;color:#6b7391;text-align:right">${_wsNote(R)}</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="${T};gap:9px;grid-column:span 2"><div style="display:flex;align-items:flex-end;gap:14px"><b style="font-size:44px;line-height:1;color:${_wsAlertCol(R)};white-space:nowrap">${_wsPct(R)}</b><div style="font-size:13px;line-height:1.35;padding-bottom:3px"><b>d'intérimaires · production Part 145</b> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;background:${R.alert?'#fee2e2':'#dcfce7'};color:${R.alert?'#b91c1c':'#047857'}">${R.alert?'Au-dessus du seuil de 50 %':'Sous le seuil de 50 %'}</span><br><span style="color:#6b7391">${n(R.intP)} intérimaires et ${n(R.techP)} techniciens embauchés en production Part 145 · seuil d'alerte : 50 %</span></div></div><div style="position:relative">${seg}<div style="position:absolute;left:50%;top:-4px;height:26px;width:2px;background:#14182a"></div><div style="text-align:center;font-size:9.5px;color:#14182a;font-weight:700;margin-top:6px">seuil 50 %</div></div></div>
+<div style="${T};gap:7px"><span style="font-size:11.5px;font-weight:600;color:#6b7391">Absents (production)</span><b style="font-size:30px;line-height:1">${n(R.absP)} <span style="font-size:12px;font-weight:500;color:#6b7391">en moyenne par jour</span></b><div style="display:flex;flex-wrap:wrap;gap:4px">${chips||'<span style="font-size:10.5px;color:#6b7391">Aucune absence</span>'}</div></div>
+<div style="${T};gap:8px;grid-column:span 2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:13.5px;color:#1d4ed8">Production Part 145 · ${n(R.prodP)}</b><span style="font-size:10.5px;color:#6b7391">répartition d'après le planning de la semaine</span></div>${act('Chantiers',R.ch,`tech. ${n(R.chT)} · intérim ${n(R.chI)}${R.sa>0?` · dont sans affectation ${n(R.sa)}`:''}`,'#2f6bff')}${act('Stockage',R.sto,`tech. ${n(R.stoT)} · intérim ${n(R.stoI)}`,'#f97316')}</div>
+<div style="${T};gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:13.5px;color:#c2410c">Recyclage · ${n(R.rec)}</b><span style="font-size:10.5px;color:#6b7391">hors Part 145</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px;align-items:baseline">${kv('A/C Tech. Recycling',R.recT)}${kv('Intérimaires',R.recI)}</div><div style="background:#f3e8ff;color:#6b21a8;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700">Intérimaires hors Part 145 : ${n(R.intHors)}</div><div style="border-top:1px solid #eef0f6;padding-top:5px;font-size:11px;color:#6b7391">Affichés, hors production</div><div style="display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;align-items:baseline">${kv('Alternants',R.alt)}${kv('Sous-traitants',R.st)}</div></div>
+</div></div>`;
+}
+
+/* ── PDF Cockpit : tableau détaillé (production) ── */
+function _wsCockpitHtml(R){
+  const n=_wsN, H=(t,bg,fg)=>`<th style="border:1px solid #d5dbe3;padding:5px 4px;background:${bg||'#e9eef5'};color:${fg||'#1e3a5f'};font-size:10.5px">${t}</th>`;
+  const V=(v,sub,col,bg)=>`<td style="border:1px solid #d5dbe3;padding:6px 4px;text-align:center;${bg?'background:'+bg+';':''}"><div style="font-size:19px;font-weight:700;color:${col||'#1e3a5f'}">${v}</div><div style="font-size:10px;color:#4b5563">${sub||''}</div></td>`;
+  return `<table style="border-collapse:collapse;width:100%;margin:8px 0 14px;font-family:Arial,sans-serif">
+<tr><th colspan="8" style="background:#1e3a5f;color:#fff;text-align:left;padding:6px 10px;font-size:11px;letter-spacing:1px">PRODUCTION DE LA SEMAINE <span style="font-weight:400;letter-spacing:0;color:#c9d6e6;float:right">${_wsNote(R)}</span></th></tr>
+<tr>${H('Tech. embauchés Part 145')}${H('Intérimaires Part 145','#f3e8ff','#6b21a8')}${H('% intérimaires P145 (seuil 50 %)',R.alert?'#b91c1c':'#047857','#fff')}${H('Production Part 145')}${H('Absents (production)','#fff8db','#7a5a00')}${H('Recyclage (hors P145)','#fff1e6','#c2410c')}${H('Alternants','#f1f3f6','#475569')}${H('Sous-traitants','#f1f3f6','#475569')}</tr>
+<tr>${V(n(R.techP))}${V(n(R.intP),'','#6b21a8')}${V(_wsPct(R),n(R.intP)+' int. / '+n(R.techP)+' emb.'+(R.alert?' · au-dessus du seuil':''),R.alert?'#b91c1c':'#047857',R.alert?'#fee2e2':'#ecfdf5')}${V(n(R.prodP),'chantiers '+n(R.ch)+' · stockage '+n(R.sto))}${V(n(R.absP),'moy. par jour','#7a5a00')}${V(n(R.rec),'A/C Tech. '+n(R.recT)+' · intérim '+n(R.recI),'#c2410c')}${V(n(R.alt),'hors prod.','#475569')}${V(n(R.st),'hors prod.','#475569')}</tr>
+<tr><td colspan="8" style="border:1px solid #d5dbe3;padding:5px 10px;font-size:10.5px;background:#fafbfc"><b style="color:#1e3a5f">Part 145 :</b> chantiers ${n(R.ch)} (tech. ${n(R.chT)} · intérim ${n(R.chI)}${R.sa>0?` · dont sans affectation ${n(R.sa)}`:''}) · stockage ${n(R.sto)} (tech. ${n(R.stoT)} · intérim ${n(R.stoI)}) &nbsp;·&nbsp; <b style="color:#7a5a00">Absents (production) :</b> ${_wsAbsTxt(R)}</td></tr>
+</table>`;
+}
+
+/* ── Excel : bande compacte de 8 indicateurs, recalculée par formules ──
+   o = {wb, ws, F, theme:'bento'|'cockpit', R, rows:[{r,p}], dates, dayCol:i=>n°colonne du jour i (0=lundi),
+        labelRow, firstCol, stCol, peCol, helpCol, labelOf:entry=>texte de la case, hdrRow} */
+function _wsXlsBlock(o){
+  const {wb,ws,F,R}=o, B=o.theme==='bento';
+  const A=h=>'FF'+String(h).replace('#','').toUpperCase();
+  const L=n=>ws.getColumn(n).letter;
+  // 1) Feuille « Listes » (masquée) : libellés → présent / absent / stockage / sans affectation
+  const lst=wb.addWorksheet('Listes',{state:'hidden'});
+  lst.getRow(1).values=['Libellé','Présent','Absent','Stockage','Sans affectation','','Jours ouvrés'];
+  const map={};
+  const put=(lab,f)=>{ lab=String(lab||'').trim(); if(!lab||lab==='—'||map[lab]) return; map[lab]=f; };
+  ['Congé','Congé ?','Maladie','Formation','Formation interne','École','Absence','Déplacement'].forEach(l=>put(l,[0,1,0,0]));
+  ['Férié','W-E','Hors contrat'].forEach(l=>put(l,[0,0,0,0]));
+  put('Travail',[1,0,0,1]);
+  o.rows.forEach(({p})=>_wsWeekdays(o.dates).concat(o.dates.filter(d=>d.getDay()===0||d.getDay()===6)).forEach(d=>['AM','PM'].forEach(h=>{
+    const e=S.planning[`${p.id}_${fmt(d)}_${h}`]; if(!e||!e.type) return; const x=_wsHalf(e); if(!x) return;
+    put(o.labelOf(e),[x.pres,x.abs,x.sto,x.sa]); })));
+  const labs=Object.keys(map); labs.forEach((l,i)=>{ lst.getRow(i+2).values=[l].concat(map[l]); });
+  lst.getCell('G2').value=R.NJ; lst.getColumn(1).width=34;
+  const LR=`Listes!$A$2:$E$${Math.max(2,labs.length+60)}`, NJ='Listes!$G$2';
+  // 2) Colonnes Statut / Périmètre (modifiables) + colonnes de calcul masquées
+  const st=o.stCol, pe=o.peCol, h0=o.helpCol, wdI=[0,1,2,3,4];
+  const half=(arg,k)=>k===2?`IF(OR(${arg}="",${arg}="—"),0,IFERROR(VLOOKUP(${arg},${LR},2,FALSE),1))`:`IF(OR(${arg}="",${arg}="—"),0,IFERROR(VLOOKUP(${arg},${LR},${k},FALSE),0))`;
+  const day=(C,k)=>`IF(ISNUMBER(SEARCH(" / ",${C})),${half(`LEFT(${C},SEARCH(" / ",${C})-1)`,k)}+${half(`MID(${C},SEARCH(" / ",${C})+3,200)`,k)},2*${half(C,k)})`;
+  const byId={}; R.rows.forEach(x=>{ byId[x.p.id]=x; });
+  const thin={style:'hair',color:{argb:'FFCCCCCC'}};
+  o.rows.forEach(({r,p})=>{
+    const x=byId[p.id]||{pres:0,abs:0,sto:0,sa:0};
+    const cs=ws.getCell(r,st), cp=ws.getCell(r,pe);
+    cs.value=_wsStatut(p); cp.value=_wsPerim(p);
+    [cs,cp].forEach(c=>{ c.font={name:F,size:9,bold:true,color:{argb:'FF3B4466'}}; c.alignment={horizontal:'center',vertical:'middle'}; if(!B) c.border={right:thin,bottom:thin}; });
+    cs.dataValidation={type:'list',allowBlank:true,formulae:['"Technicien,Intérimaire,Workshop,Alternant,Sous-traitant,Hors production"']};
+    cp.dataValidation={type:'list',allowBlank:true,formulae:['"Part 145,Recyclage,—"']};
+    o.dates.forEach((d,i)=>{ ws.getCell(r,o.dayCol(i)).dataValidation={type:'list',allowBlank:true,formulae:[`Listes!$A$2:$A$${labs.length+1}`],showErrorMessage:false}; });
+    const clean=wdI.map(i=>{ const col=h0+i, src=`${L(o.dayCol(i))}${r}`; ws.getCell(r,col).value={formula:`IFERROR(LEFT(${src},FIND(CHAR(10),${src})-1),${src})`}; return `$${L(col)}${r}`; });
+    [[2,x.pres],[3,x.abs],[4,x.sto],[5,x.sa]].forEach(([k,res],j)=>{ ws.getCell(r,h0+5+j).value={formula:clean.map(C=>day(C,k)).join('+'),result:res}; });
+  });
+  for(let c=h0;c<h0+9;c++){ const col=ws.getColumn(c); col.hidden=true; col.width=6; }
+  // 3) Bande d'indicateurs (2 lignes)
+  const r0=o.rows.length?Math.min(...o.rows.map(x=>x.r)):o.hdrRow+1, r1=o.rows.length?Math.max(...o.rows.map(x=>x.r)):r0;
+  const rg=c=>`$${L(c)}$${r0}:$${L(c)}$${r1}`;
+  const Pr=rg(h0+5), Ab=rg(h0+6), So=rg(h0+7), Sa=rg(h0+8), St=rg(st), Pe=rg(pe);
+  const SI=(rng,crit)=>`SUMIFS(${rng},${crit})`;
+  const TP=`${St},"Technicien",${Pe},"Part 145"`, IP=`${St},"Intérimaire",${Pe},"Part 145"`, TR=`${St},"Technicien",${Pe},"Recyclage"`, IR=`${St},"Intérimaire",${Pe},"Recyclage"`;
+  const q=e=>`ROUND((${e})/2/${NJ},1)`, n=_wsN, r1d=v=>Math.round(v*10)/10;
+  const items=[
+    ['Tech. embauchés P145',q(SI(Pr,TP)),r1d(R.techP)],
+    ['Intérimaires P145',q(SI(Pr,IP)),r1d(R.intP)],
+    ['% intérimaires P145 (seuil 50 %)',`IFERROR(ROUND(${SI(Pr,IP)}/(${SI(Pr,IP)}+${SI(Pr,TP)})*100,0)&" %  ("&${q(SI(Pr,IP))}&" int. / "&${q(SI(Pr,TP))}&" emb.)","—")`,R.share==null?'—':`${_wsPct(R)}  (${n(R.intP)} int. / ${n(R.techP)} emb.)`],
+    ['Absents (production)',q(`SUMIFS(${Ab},${St},"Technicien")+SUMIFS(${Ab},${St},"Intérimaire")`),r1d(R.absP)],
+    ['Intérim. hors P145',q(SI(Pr,IR)),r1d(R.intHors)],
+    ['Chantiers',q(`${SI(Pr,TP)}+${SI(Pr,IP)}-${SI(So,TP)}-${SI(So,IP)}`),r1d(R.ch)],
+    ['Stockage',q(`${SI(So,TP)}+${SI(So,IP)}`),r1d(R.sto)],
+    ['Recyclage',q(`${SI(Pr,TR)}+${SI(Pr,IR)}`),r1d(R.rec)],
+    ['Alternants',q(SI(Pr,`${St},"Alternant"`)),r1d(R.alt)],
+    ['Sous-traitants',q(SI(Pr,`${St},"Sous-traitant"`)),r1d(R.st)]];
+  const WS={style:B?'medium':'thin',color:{argb:B?'FFFFFFFF':'FFD5DBE3'}}, WB={left:WS,right:WS,top:WS,bottom:WS};
+  items.forEach(([lab,f,res],i)=>{
+    const c=o.firstCol+i, hc=ws.getCell(o.labelRow,c), vc=ws.getCell(o.labelRow+1,c), ratio=i===2;
+    if(o.spanLast&&i===items.length-1){ ws.mergeCells(o.labelRow,c,o.labelRow,c+1); ws.mergeCells(o.labelRow+1,c,o.labelRow+1,c+1); }
+    hc.value=lab; hc.font={name:F,size:9,bold:true,color:{argb:ratio||!B?'FFFFFFFF':'FF0A0E19'}};
+    hc.fill={type:'pattern',pattern:'solid',fgColor:{argb:A(ratio?'#14182a':(B?'#e3e7ff':'#1a2440'))}};
+    hc.alignment={horizontal:'center',vertical:'middle',wrapText:true}; hc.border=WB;
+    vc.value={formula:f,result:res}; vc.font={name:F,size:12,bold:true,color:{argb:ratio?(R.alert?'FFB91C1C':'FF047857'):(i===3?'FF7A5A00':i===4?'FFC2410C':'FF14182A')}};
+    if(ratio){
+      vc.fill={type:'pattern',pattern:'solid',fgColor:{argb:R.alert?'FFFEE2E2':'FFDCFCE7'}};
+      // code couleur recalculé par Excel : rouge au-dessus de 50 % d'intérimaires, vert sinon
+      const sh=`${SI(Pr,IP)}/(${SI(Pr,IP)}+${SI(Pr,TP)})`;
+      try{ ws.addConditionalFormatting({ref:vc.address,rules:[
+        {type:'expression',priority:1,formulae:[`IFERROR(${sh}>0.5,FALSE)`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFEE2E2'}},font:{color:{argb:'FFB91C1C'},bold:true}}},
+        {type:'expression',priority:2,formulae:[`IFERROR(${sh}<=0.5,FALSE)`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFDCFCE7'}},font:{color:{argb:'FF047857'},bold:true}}}]}); }catch(_){}
+    }
+    vc.alignment={horizontal:'center',vertical:'middle',wrapText:true}; vc.border=WB;
+  });
+  ws.getRow(o.labelRow).height=30; ws.getRow(o.labelRow+1).height=32;
+  const nc=ws.getCell(o.labelRow+2,o.firstCol); nc.value=_wsNote(R)+' · se recalcule si vous modifiez le planning, le statut ou le périmètre (colonnes à droite)';
+  nc.font={name:F,size:8,italic:true,color:{argb:'FF6B7391'}};
+  try{ wb.calcProperties=Object.assign(wb.calcProperties||{},{fullCalcOnLoad:true}); }catch(_){}
+}
+
 // ── Excel hebdo Bento (ExcelJS) ──
 async function _bnWeekXls(){
   const {dates,groups}=_bnWeekGroups(); const F='Aptos';
   const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'], MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  const A=h=>'FF'+String(h).replace('#','').toUpperCase(); const WS={style:'medium',color:{argb:'FFFFFFFF'}}; const WB={left:WS,right:WS,top:WS,bottom:WS};
-  const wb=new ExcelJS.Workbook(); const ws=wb.addWorksheet(`S${wkN(dates[0])}`,{views:[{state:'frozen',xSplit:4,ySplit:4,showGridLines:false}]});
-  const widths=[7,26,15,20,17,17,17,17,17,8,8]; ws.columns=widths.map(w=>({width:w})); const NC=widths.length;
+  const A=h=>{ let x=String(h).replace('#',''); if(x.length===3) x=x.split('').map(c=>c+c).join(''); return 'FF'+x.toUpperCase(); }; const WS={style:'medium',color:{argb:'FFFFFFFF'}}; const WB={left:WS,right:WS,top:WS,bottom:WS};
+  const wb=new ExcelJS.Workbook(); const ws=wb.addWorksheet(`S${wkN(dates[0])}`,{views:[{state:'frozen',xSplit:4,ySplit:7,showGridLines:false}]});
+  const widths=[7,26,15,20,17,17,17,17,17,11,11,13,12]; ws.columns=widths.map(w=>({width:w})); const NC=widths.length;
   ws.getCell('A1').value=`Planning hebdomadaire · Semaine ${wkN(dates[0])}`; ws.getCell('A1').font={name:F,size:20,bold:true,color:{argb:'FF14182A'}}; ws.getRow(1).height=30;
   ws.getCell('A2').value=`du lundi ${dates[0].getDate()} au dimanche ${dates[6].getDate()} ${MOL[dates[6].getMonth()]} ${dates[6].getFullYear()} · Site LFBF · MARDAM AeroDesk Pro · ${_bnEditedOn()}`; ws.getCell('A2').font={name:F,size:10,color:{argb:'FF6B7391'}};
-  const hr=ws.getRow(4); ['', 'Équipe','Catégorie','Autorisations',...dates.map((d,i)=>`${J[i]} ${d.getDate()}`)].forEach((t,i)=>{ const c=hr.getCell(i+1); c.value=t; c.font={name:F,size:10,bold:true,color:{argb:'FF0A0E19'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:A('#e3e7ff')}}; c.alignment={horizontal:i>3?'center':'left',vertical:'middle',indent:i>3?0:1}; c.border=WB; }); hr.height=24;
-  let r=5;
+  const hr=ws.getRow(7); ['', 'Équipe','Catégorie','Autorisations',...dates.map((d,i)=>`${J[i]} ${d.getDate()}`),'Statut','Périmètre'].forEach((t,i)=>{ const c=hr.getCell(i+1); c.value=t; c.font={name:F,size:10,bold:true,color:{argb:'FF0A0E19'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:A('#e3e7ff')}}; c.alignment={horizontal:i>3?'center':'left',vertical:'middle',indent:i>3?0:1}; c.border=WB; }); hr.height=24;
+  let r=8; const _wsRows=[];
   groups.forEach(g=>{
     const m=g.meta, ch=m.ch, chef=ch&&ch.chef?byId(ch.chef):null;
     const head=`${m.ic}  ${m.lbl}${ch&&ch.msn?`   ·   MSN ${ch.msn}`:''}${chef?`   ·   Chef d'équipe : ${chef.trigramme||((chef.nom||'')+' '+(chef.prenom||''))}`:''}`;
     ws.mergeCells(r,1,r,NC); const hc=ws.getCell(r,1); hc.value=head; hc.font={name:F,size:11,bold:true,color:{argb:A(_bnInk(m.col))}}; hc.alignment={vertical:'middle',indent:1};
     for(let c=1;c<=NC;c++){ const x=ws.getCell(r,c); x.fill={type:'pattern',pattern:'solid',fgColor:{argb:A(m.col)}}; x.border=WB; } ws.getRow(r).height=24; r++;
     g.emps.forEach(p=>{
-      const row=ws.getRow(r); const cc=_ncolCol(p.categorie); const catHex=String(cc).startsWith('#')?cc:'#8e8e93';
+      const row=ws.getRow(r); _wsRows.push({r,p}); const cc=_ncolCol(p.categorie); const catHex=String(cc).startsWith('#')?cc:'#8e8e93';
       const a=row.getCell(1); a.value=p.trigramme||''; a.fill={type:'pattern',pattern:'solid',fgColor:{argb:A(catHex)}}; a.font={name:F,size:9,bold:true,color:{argb:'FF0A0E19'}}; a.alignment={horizontal:'center',vertical:'middle'}; a.border=WB;
       const b=row.getCell(2); b.value=`${p.nom||''} ${p.prenom||''}${p.actif===false?' — hors prod.':''}`; b.font={name:F,size:10,bold:true,color:{argb:'FF14182A'}}; b.alignment={vertical:'middle',indent:1};
       const k=row.getCell(3); k.value=_dayExtractCatLbl(p.categorie); k.font={name:F,size:9,color:{argb:'FF8A91AA'}}; k.alignment={vertical:'middle'};
@@ -28426,6 +28604,7 @@ async function _bnWeekXls(){
     });
     r++;
   });
+  _wsXlsBlock({wb,ws,F,theme:'bento',R:_wsCompute(dates,_wsRows.map(x=>x.p)),rows:_wsRows,dates,dayCol:i=>5+i,labelRow:4,firstCol:2,stCol:12,peCol:13,helpCol:14,hdrRow:7,labelOf:e=>_bnCellInfo(e,false,false,false).txt});
   ws.getCell(r,2).value='Légende'; ws.getCell(r,2).font={name:F,size:10,bold:true,color:{argb:'FF14182A'}}; r++;
   const leg=[['#2979ff','Travail (couleur du chantier)'],['#ffe066','Congé'],['#fff4c2','Congé prévisionnel'],['#ffb98a','Formation'],['#a5b4fc','École'],['#ff8fa3','Maladie'],['#ffa8c0','Déplacement'],['#ffc078','Absence']];
   leg.forEach(([bg,t],i)=>{ const c=ws.getCell(r,5+i%5); c.value=t; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:A(bg)}}; c.font={name:F,size:9,bold:true,color:{argb:A(_bnInk(bg))}}; c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=WB; if(i%5===4) r++; });
