@@ -12,7 +12,7 @@
 ║  Unauthorized copying, distribution or use is prohibited.       ║
 ╚══════════════════════════════════════════════════════════════════╝
 -->
-<!-- AeroStaff Pro v7 — Build 20261230-BRIEFTL -->
+<!-- AeroStaff Pro v7 — Build 20261230-BRIEFTL4 -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -4968,7 +4968,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,160,255,0.06);border-left:3px solid #00a0ff;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Sur iPhone/iPad, l'aperçu reste <strong>dans l'application</strong> : le bouton ✕ Fermer te ramène directement au planning, sans devoir fermer puis rouvrir l'app. L'export Excel nécessite une connexion internet au moment de l'export (chargement de la librairie).</div>
       </div>
     </div>
-    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261230-BRIEFTL · © 2025 Damien Campoy · Tous droits réservés</div>
+    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261230-BRIEFTL4 · © 2025 Damien Campoy · Tous droits réservés</div>
   </div>
 </div><!-- /pg-notice -->
 
@@ -10246,8 +10246,8 @@ function _collectAlertsData(){
   dedup(S.formations||[]).forEach(f=>push('Formation',f.type,f.empId,f.dateExpiration));
   dedup((S.autorisations||[]).map(a=>({...a,type:a.type||a.nom}))).forEach(a=>push('Autorisation',a.type,a.empId,a.dateExpiration));
   (S.certifiants||[]).forEach(c=>{ if(c.licExp) push('Licence Part 66','Licence Part 66',c.empId||c.id,c.licExp); });
-  (Array.isArray(S.outillage)?S.outillage:[]).forEach(o=>{ if(!o.chef) return; const nm=(o.nom||'Outil')+(o.sn?' · SN '+o.sn:'');
-    if(o.etal) push('Outillage','Étalonnage '+nm,o.chef,o.etal); if(o.pret&&o.rest) push('Outillage','Restitution du prêt '+nm,o.chef,o.rest); });
+  (Array.isArray(S.outillage)?S.outillage:[]).forEach(o=>{ const ch=(typeof _otChef==='function')?_otChef(o):o.chef; if(!ch) return; const nm=(o.nom||'Outil')+(o.sn?' · SN '+o.sn:'');
+    if(o.etal) push('Outillage','Étalonnage '+nm,ch,o.etal); if(o.pret&&o.rest) push('Outillage','Restitution du prêt '+nm,ch,o.rest); });
   // tri : expirés d'abord (plus anciens en haut), puis à renouveler (plus proches)
   return out.sort((a,b)=>{ if(a.statut!==b.statut) return a.statut==='expired'?-1:1; return a.days-b.days; });
 }
@@ -16071,7 +16071,7 @@ function _fuDR(a,b){ return a===b?_fuDM(a):`${_fuDM(a)}→${_fuDM(b)}`; }
 function _fuAlerts(c,conf,ms,whoId){
   const out=[]; const todayS=fmt(new Date()); const from=[c.debut||'',ms||'',todayS].sort().pop();
   const L=(conf.get(c.id)||[]).filter(x=>!whoId||x.p.id===whoId); if(L.length){ const by=new Map(); L.forEach(x=>{ const k=x.p.id; if(!by.has(k)) by.set(k,{p:x.p,role:x.role,L:[]}); by.get(k).L.push(x); });
-    out.push({k:'conf',t:"Conflit d'encadrement",d:[...by.values()].map(g=>`${_fuPN(g.p)} (${g.role==='resp'?'resp. projet':"chef d'équipe"}) est aussi sur ${g.L.map(x=>`${_fuChShort(x.o)} du ${_fuDM(x.a)} au ${_fuDM(x.b)}`).join(', ')}`).join(' · ')}); }
+    out.push({k:'conf',t:"Alerte encadrement",d:[...by.values()].map(g=>`${_fuPN(g.p)} (${g.role==='resp'?'resp. projet':"chef d'équipe"}) est aussi sur ${g.L.map(x=>`${_fuChShort(x.o)} du ${_fuDM(x.a)} au ${_fuDM(x.b)}`).join(', ')}`).join(' · ')}); }
   if(c.debut&&c.fin&&from<=c.fin){ const det=[]; [...new Set([c.chef,c.resp].filter(Boolean))].forEach(pid=>{ const p=byId(pid); if(!p) return;
       const R=_fuAbsRuns(pid,from,c.fin); if(!R.length) return; const bt=new Map(); R.forEach(r=>{ const l=(_FU_ABS_LBL[r.type]||r.type).toLowerCase(); if(!bt.has(l)) bt.set(l,[]); bt.get(l).push(_fuDR(r.start,r.end)); });
       det.push(`${_fuPN(p)} : ${[...bt.entries()].map(([l,d])=>l+' '+d.join(', ')).join(' ; ')}`); });
@@ -16649,7 +16649,7 @@ function renderRespGantt(){
       else if(isEncours) ring = `box-shadow:0 0 0 2px #ffffff, 0 0 8px 1px rgba(255,255,255,0.5);`;   // en cours = contour blanc
       else ring = `box-shadow:0 2px 8px ${col}55;`;                                                    // à venir = ombre simple
       const dot = isEncours&&!inConflict ? '● ' : '';
-      return `<div onclick="editChantier('${c.id}')" title="${barTitle}${inConflict?' · ⚠ EN CONFLIT':isEncours?' · en cours':''}"
+      return `<div onclick="editChantier('${c.id}')" title="${barTitle}${inConflict?' · ⚠ ALERTE ENCADREMENT':isEncours?' · en cours':''}"
         style="position:absolute;top:${top}px;height:${CH_H-6}px;left:${l}%;width:${w}%;background:${col};border-radius:6px;cursor:pointer;z-index:3;${ring}${over?'border-top:2px solid #ffb02e;':''}transition:opacity .15s;display:flex;align-items:center;padding:0 8px;overflow:hidden"
         onmouseenter="this.style.opacity='.8'" onmouseleave="this.style.opacity='1'">
         <span class="rg-chlbl" data-short="${dot}${shortLbl}" style="font-size:11px;font-weight:800;color:${txt};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${inConflict?'⚠ ':dot}${fullLbl}</span>
@@ -16676,9 +16676,9 @@ function renderRespGantt(){
     const accent=cat.col||'#4a5a7a';
     const html=`<div style="display:flex;align-items:stretch;margin:12px 0;border-radius:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,0.22),0 3px 12px rgba(0,0,0,0.35)">
       <div style="width:180px;flex-shrink:0;padding:10px 14px;border-right:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:center;background:#0e1420;box-shadow:inset 4px 0 0 ${surcharge?'#ff9a3c':accent};position:sticky;left:0;z-index:6;border-radius:10px 0 0 10px">
-        <div style="font-size:14px;font-weight:900;color:${cat.col||'#ffffff'}">${emp.nom} ${emp.prenom}${surcharge?' <span title="Conflit d\'encadrement : sur plusieurs chantiers en même temps" style="font-size:10px">🚨</span>':''}</div>
+        <div style="font-size:14px;font-weight:900;color:${cat.col||'#ffffff'}">${emp.nom} ${emp.prenom}${surcharge?' <span title="Alerte encadrement : sur plusieurs chantiers en même temps" style="font-size:10px">🚨</span>':''}</div>
         <div style="font-size:11px;color:#8090a8;margin-top:2px">${cat.lbl||emp.categorie}</div>
-        ${nothing?'<div style="font-size:10px;color:#4a5a7a;margin-top:3px">Aucun chantier</div>':`<div style="font-size:10px;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap">${nbEnCours?`<span style="color:#34c759;font-weight:700">${nbEnCours} en cours</span>`:''}${nbAvenir?`<span style="color:#82b1ff">${nbAvenir} à venir</span>`:''}</div>${surcharge?'<div style="font-size:9px;color:#ff4d6d;font-weight:700;margin-top:2px">🚨 Conflit d\'encadrement</div>':''}`}
+        ${nothing?'<div style="font-size:10px;color:#4a5a7a;margin-top:3px">Aucun chantier</div>':`<div style="font-size:10px;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap">${nbEnCours?`<span style="color:#34c759;font-weight:700">${nbEnCours} en cours</span>`:''}${nbAvenir?`<span style="color:#82b1ff">${nbAvenir} à venir</span>`:''}</div>${surcharge?'<div style="font-size:9px;color:#ff4d6d;font-weight:700;margin-top:2px">🚨 Alerte encadrement</div>':''}`}
       </div>
       <div style="flex:1;position:relative;height:${totalH}px;background:rgba(255,255,255,0.015);border-radius:0 10px 10px 0;overflow:hidden">
         <!-- Grille mois -->
@@ -16905,7 +16905,7 @@ function checkConflicts(){
   let html='';
   if(c2c.length){
     html+=`<div style="background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.3);border-radius:12px;padding:12px 16px;margin-bottom:8px">
-      <div style="font-size:12px;font-weight:800;color:#ff4d6d;margin-bottom:8px">🚨 ${c2c.length} CONFLIT${c2c.length>1?'S':''} D'ENCADREMENT — même personne sur deux chantiers en même temps</div>
+      <div style="font-size:12px;font-weight:800;color:#ff4d6d;margin-bottom:8px">🚨 ${c2c.length} ALERTE${c2c.length>1?'S':''} ENCADREMENT — même personne sur deux chantiers en même temps</div>
       ${c2c.map(c=>`<div style="font-size:12px;color:#ffa0b0;margin-bottom:9px;line-height:1.5">${c.imminent?'<span style="background:#ff4d6d;color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-right:5px">IMMINENT</span>':''}• ${c.msg}${actions(c)}</div>`).join('')}
     </div>`;
   }
@@ -30482,7 +30482,17 @@ function _bsRichSvg(lines,x,y,sz,lh,col){ let bg='', g='';
    Outil : {id, nom, sn, chef, ch (chantier, optionnel), du, au (réservation, optionnelle), etal (fin d'étalonnage), pret (prêt), rest (à restituer le)}
    Gardé dans S.outillage (sauvegarde, backup, synchro Drive comme le reste). Un outil n'est jamais effacé tout seul. */
 function _otList(){ if(!Array.isArray(S.outillage)) S.outillage=[]; return S.outillage; }
-function _otActive(t,ms,ss){ return !!t.chef&&!!byId(t.chef)&&(!t.du||t.du<=ss)&&(!t.au||t.au>=ms); }
+// Chef d'équipe d'un chantier ou d'une activité (stockage / recyclage / Part 21 : réglage du module ; structure : activité permanente)
+function _otChefOf(ch){ if(!ch) return ''; const c=(S.chantiers||[]).find(x=>x.id===ch); if(c) return c.chef||'';
+  const cfg=m=>((S[m]&&S[m].config)||{}).chef||''; const perm=re=>{ const x=(S.chantiers||[]).find(y=>y.statut!=='termine'&&y.chef&&re.test((y.nom||'').trim())); return x?x.chef:''; };
+  if(ch==='STO'||ch.startsWith('STO_')) return cfg('stockage')||perm(/^(sto|stockage)$/i);
+  if(ch==='REC'||ch.startsWith('REC_')) return cfg('recycling')||perm(/^(rec|recyclage)$/i);
+  if(ch==='AIRBUS') return cfg('airbus')||perm(/^(part\s?21|frc)$/i);
+  if(ch==='STRUCT') return perm(/^(stru|struct|structure)$/i);
+  return ''; }
+// Chef retenu : celui choisi sur l'outil, sinon celui du chantier / de l'activité
+function _otChef(t){ return (t&&t.chef)||_otChefOf(t&&t.ch); }
+function _otActive(t,ms,ss){ const c=_otChef(t); return !!c&&!!byId(c)&&(!t.du||t.du<=ss)&&(!t.au||t.au>=ms); }
 function _otWeek(ms,ss){ return _otList().filter(t=>_otActive(t,ms,ss)); }
 // Repères affichés sur le brief : étalonnage proche / dépassé, prêt à rendre
 function _otFlags(t,ref,ss){ const f=[]; ref=ref||fmt(new Date()); ss=ss||ref;
@@ -30490,15 +30500,27 @@ function _otFlags(t,ref,ss){ const f=[]; ref=ref||fmt(new Date()); ss=ss||ref;
     if(t.etal<ref) f.push({k:'etal',lv:'red',t:`étalonnage dépassé (${_fuDM(t.etal)})`}); else if(d<=30) f.push({k:'etal',lv:'orange',t:`étalonnage jusqu'au ${_fuDM(t.etal)}`}); }
   if(t.pret) f.push({k:'rest',lv:t.rest&&t.rest<=ss?'red':'grey',t:t.rest?`prêt · à rendre le ${_fuDM(t.rest)}`:'prêt · date de retour à saisir'});
   return f; }
-function _otSub(t,ms,ss){ const c=t.ch?(S.chantiers||[]).find(x=>x.id===t.ch):null; const a=[];
-  if(t.sn) a.push('SN '+t.sn); if(c) a.push(_fuChShort(c)); if(t.au&&!t.pret) a.push("jusqu'au "+_fuDM(t.au)); return a; }
+// Libellé d'un chantier OU d'une activité (stockage, recyclage, atelier structure, Part 21…)
+function _otChLbl(id){ if(!id) return ''; const c=(S.chantiers||[]).find(x=>x.id===id); if(c) return _fuChShort(c);
+  const A={STO:'Stockage',REC:'Recyclage',STRUCT:'Atelier structure',AIRBUS:'Part 21 Airbus',PROD:'Production'}; if(A[id]) return A[id];
+  const av=(L,k)=>{ const a=(L||[]).find(x=>x.id===id.slice(k)); return a?[a.type,a.msn?'MSN '+a.msn:''].filter(Boolean).join(' '):''; };
+  if(id.startsWith('STO_')) return ('Stockage '+av(S.stockage&&S.stockage.avions,4)).trim();
+  if(id.startsWith('REC_')) return ('Recyclage '+av(S.recycling&&S.recycling.avions,4)).trim(); return id; }
+function _otChOpts(cur){ const used=new Set(_otList().map(t=>t.ch).filter(Boolean)); const G=[];
+  G.push(["Activités",[['STO','Stockage'],['REC','Recyclage'],['STRUCT','Atelier structure'],['AIRBUS','Part 21 Airbus']]]);
+  G.push(['Chantiers',(S.chantiers||[]).filter(c=>c.statut!=='termine'||used.has(c.id)).map(c=>[c.id,_fuChShort(c)]).sort((a,b)=>a[1].localeCompare(b[1],'fr'))]);
+  G.push(['Avions en stockage',((S.stockage&&S.stockage.avions)||[]).filter(a=>(a.statut!=='sorti'&&a.statut!=='termine')||used.has('STO_'+a.id)).map(a=>['STO_'+a.id,_otChLbl('STO_'+a.id)])]);
+  G.push(['Avions en recyclage',((S.recycling&&S.recycling.avions)||[]).filter(a=>a.statut!=='termine'||used.has('REC_'+a.id)).map(a=>['REC_'+a.id,_otChLbl('REC_'+a.id)])]);
+  return G.filter(g=>g[1].length).map(([l,L])=>`<optgroup label="${_bsE(l)}">${L.map(([v,x])=>`<option value="${_bsE(v)}"${v===cur?' selected':''}>${_bsE(x)}</option>`).join('')}</optgroup>`).join(''); }
+function _otSub(t,ms,ss){ const c=t.ch?_otChLbl(t.ch):''; const a=[];
+  if(t.sn) a.push('SN '+t.sn); if(c) a.push(c); if(t.au&&!t.pret) a.push("jusqu'au "+_fuDM(t.au)); return a; }
 const _OT_COL={red:'#d64545',orange:'#d4870f',grey:'#5a6b85'};
 
 // ── Tuile « Outillage dédié » de la page 1 du brief ──
 function _bsTileOutil(D,x,y,w,s){
   let g='', yy=y; const L=_otWeek(D.days[0],D.days[6]);
   if(!L.length) return {g:_bsT(x,y+12,'Aucun outillage dédié',11*s,400,'#b8c4d6','',' font-style="italic"'),h:16};
-  const by=new Map(); L.forEach(t=>{ if(!by.has(t.chef)) by.set(t.chef,[]); by.get(t.chef).push(t); });
+  const by=new Map(); L.forEach(t=>{ const c=_otChef(t); if(!by.has(c)) by.set(c,[]); by.get(c).push(t); });
   [...by.entries()].sort((a,b)=>_bsNm(byId(a[0])).localeCompare(_bsNm(byId(b[0])),'fr')).forEach(([cid,T])=>{
     g+=_bsT(x,yy+12*s,_bsFit(_bsNm(byId(cid)),11*s,800,w),11*s,800); yy+=16*s;
     T.forEach(t=>{ g+=_bsT(x,yy+11*s,'🧰',9.5*s,400)+_bsT(x+15*s,yy+11*s,_bsFit(t.nom||'Outil',10.5*s,700,w-15*s),10.5*s,700); yy+=13*s;
@@ -30510,17 +30532,20 @@ function _bsTileOutil(D,x,y,w,s){
 
 // ── Page « Suivi des chefs d'équipe » (SVG A4 paysage, même style que le brief) ──
 function _bsTL(k){ const v=(S.briefTL||{})[k]; return v===undefined?(S.briefTLdef||''):v; }
-function _bsTLSet(v){ _bsEdFlush(); const k=fmt(_bsMon); if(!S.briefTL) S.briefTL={}; S.briefTL[k]=v; S.briefTLdef=v; try{ save(); }catch(_){} _bsRender(); }
-function _bsNP(k){ return 1+(_bsP2(k)?1:0)+(_bsTL(k)?1:0); }
-function _bsSvgTL(mon){
+function _bsTLSet(v){ _bsTLMemo=null; _bsEdFlush(); const k=fmt(_bsMon); if(!S.briefTL) S.briefTL={}; S.briefTL[k]=v; S.briefTLdef=v; try{ save(); }catch(_){} _bsRender(); }
+function _bsNP(k){ return 1+(_bsP2(k)?1:0)+_bsTLCount(k); }
+function _bsSvgTL(mon){ return _bsTLBuild(mon).join(''); }
+let _bsTLMemo=null;
+function _bsTLCount(k){ return _bsTL(k)?_bsTLBuild(parseLocal(k)).length:0; }
+function _bsTLBuild(mon){
   const k=fmt(mon), mode=_bsTL(k)==='both'?'both':'chef', W=1123, H=794, M=24, NW=_FU_NW, ND=NW*7;
+  if(_bsTLMemo&&_bsTLMemo.k===k&&_bsTLMemo.m===mode&&_bsTLMemo.p2===_bsP2(k)&&Date.now()-_bsTLMemo.at<300) return _bsTLMemo.pages;
   const D=_fuData({mode,who:'',week:mon,inc:{prog:true,prev:true,abs:true,att:true}});
-  const tools=_otWeek(D.ms,D.ss), byChef=new Map(); tools.forEach(t=>{ if(!byChef.has(t.chef)) byChef.set(t.chef,[]); byChef.get(t.chef).push(t); });
+  const tools=_otWeek(D.ms,D.ss), byChef=new Map(); tools.forEach(t=>{ const c=_otChef(t); if(!byChef.has(c)) byChef.set(c,[]); byChef.get(c).push(t); });
   const nameW=172, toolW=tools.length?214:0, TX=M+nameW, TW=W-2*M-nameW-toolW-(toolW?8:4), DW=TW/ND, LH=18;
-  let g=`<rect width="${W}" height="${H}" fill="#fff"/>`, y=18; const np=_bsNP(k);
-  const kb='BRIEF DE LA SEMAINE', kw=_bsW(kb,10.5,800)+20;
-  g+=`<rect x="${M}" y="${y}" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,y+15,kb,10.5,800,'#fff','',' letter-spacing=".4"');
-  g+=_bsT(M+kw+12,y+18,`Semaine ${wkN(mon)} — Suivi des chefs d'équipe`,20,800)+_bsT(W-M,y+16,`page ${np}/${np} · ${mode==='both'?'chefs + responsables':"chefs d'équipe"}`,10,700,'#8094ad','end'); y+=36;
+  let g='', y=54; const kb='BRIEF DE LA SEMAINE', kw=_bsW(kb,10.5,800)+20;
+  const hdr=(ttl,pg,tot)=>`<rect width="${W}" height="${H}" fill="#fff"/><rect x="${M}" y="18" width="${kw}" height="22" rx="6" fill="#0f1e3d"/>`+_bsT(M+10,33,kb,10.5,800,'#fff','',' letter-spacing=".4"')
+    +_bsT(M+kw+12,36,ttl,20,800)+_bsT(W-M,34,`page ${pg}/${tot} · ${mode==='both'?'chefs + responsables':"chefs d'équipe"}`,10,700,'#8094ad','end');
   g+=_bsT(M,y,`Chantiers${tools.length?', outillage dédié':''} et congés sur ${NW} semaines · du ${disp(D.ms)} au ${disp(D.es)}`,11,500,'#5a6b85'); y+=14;
   // en-tête des semaines
   let G=''; let gy=y;
@@ -30571,24 +30596,39 @@ function _bsSvgTL(mon){
   g+=`<defs><pattern id="bstlHz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f3f4f6"/><rect width="4" height="8" fill="#e5e7eb"/></pattern></defs>`;
   g+=f<1?`<g transform="translate(${M} ${y}) scale(${f.toFixed(3)}) translate(${-M} ${-y})">${G}</g>`:G;
   let yA=y+ganttH*f+6;
-  // Points d'attention : une entrée par chantier, textes courts
+  // Points d'attention : liste COMPLÈTE (les chefs d'équipe n'ont pas accès à l'appli) ; la suite passe sur une ou plusieurs pages
   const rows=[...D.S1.enc,...D.S1.dem,...D.S1.av,...D.S1.prev].filter(r=>r.al.length); const AC={conf:'#d64545',abs:'#d4870f',miss:'#e0702a',dup:'#d64545'};
-  if(rows.length){ const bx=M, bw=W-2*M, LW=150, TWA=bw-LW-30, room=H-14-legH-yA-28; const lines=[];
-    rows.forEach(r=>{ r.al.forEach((a,ai)=>{ const full=`${a.t} — ${a.d}`; _bsWrap(full,9.5,500,TWA).forEach((l,li)=>lines.push({lbl:ai===0&&li===0?r.lbl+(r.msn?' · '+r.msn:''):'',col:r.col,t:l,head:li===0?a.t:'',ac:AC[a.k]||'#374151',first:ai===0&&li===0})); }); });
-    const maxL=Math.max(1,Math.floor(room/12.5)); let shown=lines, more=0; if(lines.length>maxL){ shown=lines.slice(0,maxL-1); more=lines.length-shown.length; }
-    const bh=24+shown.length*12.5+(more?12.5:0);
-    g+=`<rect x="${bx}" y="${yA}" width="${bw}" height="${bh}" rx="11" fill="#fff5f5" stroke="#fecaca"/>`+_bsT(bx+12,yA+16,"⚠ Points d'attention",10.5,800,'#991b1b');
-    let ly=yA+30; shown.forEach(l=>{ if(l.first) g+=`<rect x="${bx+10}" y="${ly-9}" width="3" height="11" rx="1.5" fill="${l.col}"/>`;
-      if(l.lbl) g+=_bsT(bx+18,ly,_bsFit(l.lbl,9.5,800,LW-14),9.5,800);
-      if(l.head&&l.t.startsWith(l.head)){ const hw=_bsW(l.head,9.5,800); g+=_bsT(bx+LW+12,ly,l.head,9.5,800,l.ac)+_bsT(bx+LW+12+hw,ly,l.t.slice(l.head.length),9.5,500,'#2b2f38'); }
-      else g+=_bsT(bx+LW+12,ly,l.t,9.5,500,'#2b2f38'); ly+=12.5; });
-    if(more) g+=_bsT(bx+LW+12,ly,`+ ${more} ligne${more>1?'s':''} : voir le follow-up chantiers complet (Chantiers › 📤 Follow-up hebdo)`,9.5,600,'#8094ad','',' font-style="italic"');
-    yA+=bh+6; }
-  let lx=M; const ly=Math.min(H-12,yA+12); const leg=[['ch','chantier (couleur de l\'appli)'],['prev','prévision'],['abs','congé / absence']].concat(tools.length?[['tool',"🧰 outillage dédié du chef d'équipe"]]:[]);
-  g+=_bsT(lx,ly,'Légende',9.5,800); lx+=_bsW('Légende',9.5,800)+12;
-  leg.forEach(([kd,l])=>{ if(kd==='ch') g+=`<rect x="${lx}" y="${ly-8}" width="20" height="9" rx="3" fill="#2979ff"/>`; else if(kd==='prev') g+=`<rect x="${lx}" y="${ly-8}" width="20" height="9" rx="3" fill="#fff" stroke="#2979ff" stroke-dasharray="3 2"/>`; else if(kd==='abs') g+=`<rect x="${lx}" y="${ly-8}" width="20" height="9" rx="3" fill="url(#bstlHz)" stroke="#cbd5e1"/>`;
-    const ox=kd==='tool'?0:25; g+=_bsT(lx+ox,ly,l,9.5,500,'#5a6b85'); lx+=ox+_bsW(l,9.5,500)+16; });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`; }
+  const LW=150, TWA=W-2*M-LW-30, LH2=12.5; const lines=[];
+  rows.forEach(r=>{ r.al.forEach((a,ai)=>{ const head=a.t+' — '; const hw=_bsW(head,9.5,800);
+      // 1re ligne : titre en gras + début du détail ; suite du détail en dessous
+      const words=String(a.d||'').split(/\s+/).filter(Boolean); let cur='', first=true; const L=[];
+      words.forEach(wd=>{ const n=cur?cur+' '+wd:wd; if(_bsW(n,9.5,500)<=(first?TWA-hw:TWA)) cur=n; else { L.push({t:cur,first}); first=false; cur=wd; } }); L.push({t:cur,first});
+      L.forEach((x,li)=>lines.push({lbl:ai===0&&li===0?r.lbl+(r.msn?' · '+r.msn:''):'',col:r.col,head:x.first?head:'',t:x.t,ac:AC[a.k]||'#374151',bar:ai===0&&li===0,newCh:ai===0&&li===0})); }); });
+  const legend=(yy)=>{ let lx=M, s=''; const leg=[['ch','chantier (couleur de l\'appli)'],['prev','prévision'],['abs','congé / absence']].concat(tools.length?[['tool',"🧰 outillage dédié du chef d'équipe"]]:[]);
+    s+=_bsT(lx,yy,'Légende',9.5,800); lx+=_bsW('Légende',9.5,800)+12;
+    leg.forEach(([kd,l])=>{ if(kd==='ch') s+=`<rect x="${lx}" y="${yy-8}" width="20" height="9" rx="3" fill="#2979ff"/>`; else if(kd==='prev') s+=`<rect x="${lx}" y="${yy-8}" width="20" height="9" rx="3" fill="#fff" stroke="#2979ff" stroke-dasharray="3 2"/>`; else if(kd==='abs') s+=`<rect x="${lx}" y="${yy-8}" width="20" height="9" rx="3" fill="url(#bstlHz)" stroke="#cbd5e1"/>`;
+      const ox=kd==='tool'?0:25; s+=_bsT(lx+ox,yy,l,9.5,500,'#5a6b85'); lx+=ox+_bsW(l,9.5,500)+16; }); return s; };
+  const box=(L,y0,ttl)=>{ const bh=24+L.length*LH2; let s=`<rect x="${M}" y="${y0}" width="${W-2*M}" height="${bh}" rx="11" fill="#fff5f5" stroke="#fecaca"/>`+_bsT(M+12,y0+16,ttl,10.5,800,'#991b1b');
+    let ly=y0+30; L.forEach(l=>{ if(l.bar) s+=`<rect x="${M+10}" y="${ly-9}" width="3" height="11" rx="1.5" fill="${l.col}"/>`; if(l.lbl) s+=_bsT(M+18,ly,_bsFit(l.lbl,9.5,800,LW-14),9.5,800);
+      s+=`<text x="${(M+LW+12).toFixed(1)}" y="${ly.toFixed(1)}" font-family="${_BS_F}" font-size="9.5" xml:space="preserve">${l.head?`<tspan font-weight="800" fill="${l.ac}">${_bsE(l.head)}</tspan>`:''}<tspan font-weight="500" fill="#2b2f38">${_bsE(l.t)}</tspan></text>`; ly+=LH2; });
+    return {s,h:bh}; };
+  const legY=H-14, pages=[];
+  // ce qui tient sous le planning (on ne coupe pas un chantier en deux si possible)
+  const fitN=(room)=>{ let n=Math.max(0,Math.floor((room-24)/LH2)); if(n>=lines.length) return lines.length; let j=n; while(j>0&&!lines[j].newCh) j--; return j>0?j:n; };
+  let i=0; const n1=lines.length?fitN(legY-18-yA):0;
+  if(n1>0){ const bx=box(lines.slice(0,n1),yA,lines.length>n1?"⚠ Points d'attention (suite page suivante)":"⚠ Points d'attention"); g+=bx.s; i=n1; }
+  g+=legend(legY);
+  pages.push(g);
+  const ttl=`Semaine ${wkN(mon)} — Suivi des chefs d'équipe`;
+  while(i<lines.length){ const y0=54; const room=legY-18-y0; let n=Math.max(1,Math.floor((room-24)/LH2)); if(i+n<lines.length){ let j=i+n; while(j>i&&!lines[j].newCh) j--; if(j>i) n=j-i; }
+    // la suite reprend le nom du chantier en tête si la coupe tombe au milieu
+    const L=lines.slice(i,i+n).map((l,ix)=>ix===0&&!l.lbl?Object.assign({},l,{lbl:(()=>{ for(let q=i;q>=0;q--) if(lines[q].lbl) return lines[q].lbl+' (suite)'; return ''; })(),bar:true}):l);
+    pages.push(`<defs><pattern id="bstlHz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f3f4f6"/><rect width="4" height="8" fill="#e5e7eb"/></pattern></defs>`+box(L,y0,"⚠ Points d'attention (suite)").s);
+    i+=n; }
+  const base=1+(_bsP2(k)?1:0), tot=base+pages.length;
+  const out=pages.map((body,pi)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${hdr(pi?`Semaine ${wkN(mon)} — Points d'attention (suite)`:ttl,base+pi+1,tot)}${body}</svg>`);
+  _bsTLMemo={k,m:mode,p2:_bsP2(k),at:Date.now(),pages:out};
+  return out; }
 
 // ── Volet « Outillage dédié » de la fenêtre du brief ──
 function _otChefs(){ return (S.personnel||[]).filter(p=>p.categorie==='chef'&&!p.archived&&!_empHorsEffectif(p.id)).sort((a,b)=>_bsNm(a).localeCompare(_bsNm(b),'fr')); }
@@ -30602,17 +30642,17 @@ function _otRows(force){
   const dt=(id,f,v,l)=>`<label class="bs-otd"><span>${l}</span><input type="date" data-id="${id}" data-f="${f}" value="${_bsE(v||'')}" onchange="_otSet(this)"></label>`;
   box.innerHTML=(L.length?L.map(t=>{ const fl=_otFlags(t,today,in7); return `<div class="bs-otr">
       <div class="bs-ot1"><input type="text" placeholder="Nom de l'outil" value="${_bsE(t.nom||'')}" data-id="${t.id}" data-f="nom" oninput="_otSet(this,1)"><input type="text" placeholder="N° de série" value="${_bsE(t.sn||'')}" data-id="${t.id}" data-f="sn" oninput="_otSet(this,1)">
-        ${sel(t.id,'chef',t.chef||'',chefs.map(p=>[p.id,_bsNm(p)]),"Chef d'équipe…")}${sel(t.id,'ch',t.ch||'',chs.map(c=>[c.id,_fuChShort(c)]),'Chantier (optionnel)')}
+        ${sel(t.id,'chef',t.chef||'',chefs.map(p=>[p.id,_bsNm(p)]),(()=>{ const a=_otChefOf(t.ch), e=a&&byId(a); return e?'Chef auto : '+_bsNm(e):"Chef d'équipe…"; })())}<select data-id="${t.id}" data-f="ch" onchange="_otSet(this)"><option value="">Chantier / activité (optionnel)</option>${_otChOpts(t.ch||'')}</select>
         <button type="button" class="btn btn-ghost btn-xs" title="Supprimer cet outil" onclick="_otDel('${t.id}')" style="color:#ff6b81">🗑</button></div>
       <div class="bs-ot2">${dt(t.id,'du',t.du,'Réservé du')}${dt(t.id,'au',t.au,'au')}${dt(t.id,'etal',t.etal,'Étalonnage valide jusqu\'au')}
         <label class="bs-otp"><input type="checkbox" data-id="${t.id}" data-f="pret" ${t.pret?'checked':''} onchange="_otSet(this)"> Prêt</label>${t.pret?dt(t.id,'rest',t.rest,'À restituer le'):''}
-        ${fl.map(f=>`<span class="bs-otf" style="color:${_OT_COL[f.lv]}">${f.lv==='grey'?'':'⚠ '}${_bsE(f.t)}</span>`).join('')}${!t.chef?'<span class="bs-otf" style="color:#8094ad">sans chef : pas sur le brief</span>':''}</div></div>`; }).join(''):'<div class="bs-chn">Aucun outil pour l\'instant.</div>')
+        ${fl.map(f=>`<span class="bs-otf" style="color:${_OT_COL[f.lv]}">${f.lv==='grey'?'':'⚠ '}${_bsE(f.t)}</span>`).join('')}${!t.chef?(_otChefOf(t.ch)&&byId(_otChefOf(t.ch))?`<span class="bs-otf" style="color:#34c759">chef du ${t.ch&&(S.chantiers||[]).some(x=>x.id===t.ch)?'chantier':'module'} : ${_bsE(_bsNm(byId(_otChefOf(t.ch))))}</span>`:'<span class="bs-otf" style="color:#8094ad">sans chef : pas sur le brief</span>'):''}</div></div>`; }).join(''):'<div class="bs-chn">Aucun outil pour l\'instant.</div>')
     +`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0 10px"><button type="button" class="btn btn-ghost btn-sm" onclick="_otAdd()">+ Ajouter un outil</button><span class="bs-chn" style="padding:0">Visible sur le brief (tuile de la page 1 et page « Suivi TL ») les semaines où il est réservé. Sans dates : réservé en permanence. L'outil reste enregistré tant que tu ne le supprimes pas.</span></div>`;
 }
 let _otT=null;
 function _otSet(el,deb){ const t=_otList().find(x=>x.id===el.dataset.id); if(!t) return; const f=el.dataset.f;
   t[f]=el.type==='checkbox'?el.checked:String(el.value||'').trim(); if(f==='pret'&&!t.pret) delete t.rest;
-  clearTimeout(_otT); const go=()=>{ try{ save(); }catch(_){} _bsPaint(); if(!deb||f==='pret') _otRows(true); else { const sm=document.querySelector('#bs-ot summary .bs-otn'); if(sm) _otRows(false); } };
+  clearTimeout(_otT); const go=()=>{ try{ save(); }catch(_){} _bsPaint(); if(!deb||f==='pret'||f==='ch') _otRows(true); else { const sm=document.querySelector('#bs-ot summary .bs-otn'); if(sm) _otRows(false); } };
   if(deb) _otT=setTimeout(go,400); else go(); }
 function _otAdd(){ _otList().push({id:'ot'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nom:'',sn:'',chef:''}); try{ save(); }catch(_){} _otRows(true);
   setTimeout(()=>{ const ins=document.querySelectorAll('#bs-ot-l .bs-otr input[data-f="nom"]'); if(ins.length) ins[ins.length-1].focus(); },30); }
@@ -30746,7 +30786,7 @@ function _bsRender(){ const k=fmt(_bsMon);
   _bsPhRow(); _bsPaint(); _bsChefRows(); _bsTLBtns(); _otRows();
   if(_bsPhLive(k).length) _bsPhLoad(k,true).then(()=>{ if(fmt(_bsMon)===k){ _bsPhRow(); _bsPaint(); } }).catch(()=>{}); }
 function _bsPaint(){ const k=fmt(_bsMon), el=document.getElementById('bs-prev'); if(!el) return; const P2=_bsP2(k);
-  el.innerHTML=_bsSvg(_bsMon)+(P2?'<div class="bs-pglbl">Page 2</div>'+_bsSvg2(_bsMon):'')+(_bsTL(k)?`<div class="bs-pglbl">Page ${_bsNP(k)} · suivi des chefs d'équipe</div>`+_bsSvgTL(_bsMon):'');
+  el.innerHTML=_bsSvg(_bsMon)+(P2?'<div class="bs-pglbl">Page 2</div>'+_bsSvg2(_bsMon):'')+(_bsTL(k)?_bsTLBuild(_bsMon).map((s,i)=>`<div class="bs-pglbl">Page ${2+(P2?1:0)+i} · ${i?"points d'attention (suite)":"suivi des chefs d'équipe"}</div>`+s).join(''):'');
   const box=document.getElementById('bs-phmsg'); if(!box) return; const L=_bsPhList(k), m=[];
   const del=L.filter(p=>p.del); if(del.length){ const ds=[...new Set(del.map(p=>p.del))].sort(); m.push(`📷 <b>${del.length>1?del.length+' photos de ce brief ont été supprimées':'Une photo de ce brief a été supprimée'}</b> le ${ds.map(disp).join(', ')}, une fois le brief envoyé. Le PDF ou l'image envoyés à l'époque ${del.length>1?'les contiennent':'la contient'}.`); }
   const away=L.filter(p=>!p.del&&_bsPhURL[p.id]===null); if(away.length){ const dv=[...new Set(away.map(p=>p.dev||'un autre appareil'))].join(' ou '); m.push(`📷 ${away.length>1?away.length+' photos sont enregistrées':'Une photo est enregistrée'} sur ${_bsE(dv)} : ${away.length>1?'elles ne s\'affichent':'elle ne s\'affiche'} pas ici. Fais le PDF ou l'image depuis ${_bsE(dv)}.`); }
@@ -30772,7 +30812,7 @@ function _bsZoomBy(d){ _bsZi=Math.max(0,Math.min(_BSZ.length-1,_bsZi+d)); _bsZoo
 function _bsZoomClose(){ const z=document.getElementById('bs-zoom'); if(z){ z.classList.remove('on'); z.innerHTML=''; } }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('#bs-zoom.on')){ e.stopPropagation(); _bsZoomClose(); } },true);
 // ── Exports : PDF (1 ou 2 pages) et image(s) ──
-function _bsPages(exp){ const k=fmt(_bsMon); return [_bsSvg(_bsMon)].concat(_bsP2(k)?[_bsSvg2(_bsMon,exp)]:[]).concat(_bsTL(k)?[_bsSvgTL(_bsMon)]:[]); }
+function _bsPages(exp){ const k=fmt(_bsMon); return [_bsSvg(_bsMon)].concat(_bsP2(k)?[_bsSvg2(_bsMon,exp)]:[]).concat(_bsTL(k)?_bsTLBuild(_bsMon):[]); }
 async function briefWeekPDF(){ _bsEdFlush(); try{ await _bsPhLoad(fmt(_bsMon),true); }catch(_){}
   const pages=_bsPages(true);
   const html=`<!doctype html><html><head><meta charset="utf-8"><title>${_bsName()}</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}body>svg{width:297mm;height:210mm;display:block;break-after:page;page-break-after:always}body>svg:last-of-type{break-after:auto;page-break-after:auto}@media screen{body{background:#e9edf3}body>svg{width:100%;height:auto;max-width:1123px;margin:10px auto;box-shadow:0 6px 30px rgba(0,0,0,.18)}}</style></head><body>${pages.join('')}</body></html>`;
