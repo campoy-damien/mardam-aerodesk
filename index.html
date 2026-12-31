@@ -12,7 +12,7 @@
 ║  Unauthorized copying, distribution or use is prohibited.       ║
 ╚══════════════════════════════════════════════════════════════════╝
 -->
-<!-- AeroStaff Pro v7 — Build 20261230-BRIEFTL4 -->
+<!-- AeroStaff Pro v7 — Build 20261231-DEPART -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -4968,7 +4968,7 @@ body.th-bento .ml-box{border-radius:20px}body.th-bento .ml-seg,body.th-bento .ml
         <div style="margin-top:10px;padding:8px 12px;background:rgba(0,160,255,0.06);border-left:3px solid #00a0ff;border-radius:0 8px 8px 0;font-size:12px;color:var(--t3)">💡 Sur iPhone/iPad, l'aperçu reste <strong>dans l'application</strong> : le bouton ✕ Fermer te ramène directement au planning, sans devoir fermer puis rouvrir l'app. L'export Excel nécessite une connexion internet au moment de l'export (chargement de la librairie).</div>
       </div>
     </div>
-    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261230-BRIEFTL4 · © 2025 Damien Campoy · Tous droits réservés</div>
+    <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--t4)">MARDAM AeroDesk Pro v7 · Build 20261231-DEPART · © 2025 Damien Campoy · Tous droits réservés</div>
   </div>
 </div><!-- /pg-notice -->
 
@@ -18461,6 +18461,7 @@ function _persBadge(emp){
   const e=_bnPsEnd(emp); let kHtml;
   if(e){ const d=Math.ceil((parseLocal(e)-new Date())/864e5); kHtml=d<0?`<b class="mut">fini</b>le ${disp(e).slice(0,5)}`:`<b class="${d<=30?'ko':d<=60?'wa':'ok'}">J-${d}</b>fin ${disp(e).slice(0,5)}`; }
   else kHtml=`<b class="mut">${_bfEsc(emp.contrat||'—')}</b>contrat`;
+  if(emp.archivePending&&emp.archivePending.date){ const d=_archLeft(emp); kHtml=`<b class="${d<=1?'ko':'wa'}" title="Départ prévu le ${disp(emp.archivePending.date)} · archivage automatique le lendemain">🚪 ${d<=0?"aujourd'hui":'J-'+d}</b>départ ${disp(emp.archivePending.date).slice(0,5)}`; }
   const sub=emp.categorie==='prestataire'&&emp.societe?'🏢 '+_bfEsc(emp.societe):_bfEsc(emp.trigramme||'');
   return `<div class="sc pb ${emp.categorie}" style="--cat:${col};--ink:${ink}" onclick="openPanel('${emp.id}')">
     <div class="pb-top"><span title="${_bfEsc(cat.lbl||'')}">${_bfEsc(_PB_LBL[emp.categorie]||cat.lbl||emp.categorie||'')}</span><span class="pb-st" title="Aujourd'hui">${st}</span></div>
@@ -18895,7 +18896,14 @@ function refuseProlong(empId,pid){
     </div></div>`;
 }
 // Intérimaire dont le contrat est terminé → hors production automatiquement (et retour en production s'il est prolongé ensuite)
-function _autoHorsProd(inSave){ const t=fmt(new Date()), out=[], back=[];
+// 📦 Départs programmés : la personne reste dans les effectifs jusqu'à sa date de départ INCLUSE, l'archivage se fait le lendemain (au démarrage, à chaque sauvegarde, toutes les 10 min)
+function _archApplyPending(){ const t=fmt(new Date()), done=[];
+  (S.personnel||[]).forEach(e=>{ const P=e&&e.archivePending; if(!P) return; if(e.archived){ delete e.archivePending; return; }
+    if(P.date&&P.date<t){ e.actif=false; e.archived=true; e.archiveDate=P.date; e.archiveMotif=P.motif||'Autre'; e.archiveNote=P.note||''; delete e.archivePending; done.push(e); } });
+  return done; }
+function _archLeft(e){ const P=e&&e.archivePending; return P&&P.date?Math.round((parseLocal(P.date)-parseLocal(fmt(new Date())))/864e5):null; }
+function cancelArchivePending(id){ const e=byId(id); if(!e||!e.archivePending) return; delete e.archivePending; save(); try{ openPanel(id); }catch(_){} try{ renderPersonnel(); }catch(_){} toast(`↩ Départ de ${e.prenom} ${e.nom} annulé`); }
+function _autoHorsProd(inSave){ const t=fmt(new Date()), out=[], back=[]; const arc=_archApplyPending();
   (S.personnel||[]).forEach(e=>{ if(!e||e.archived||e.categorie!=='interimaire') return; const segs=_contratSegs(e); if(!segs.length) return;
     const ended=segs.every(([a,b])=>b&&b<t), future=segs.some(([a])=>a&&a>t);
     const pending=(e.prolongations||[]).some(p=>p.statut==='demandee'&&p.nouvelleFin&&p.nouvelleFin>=t);
@@ -18903,8 +18911,10 @@ function _autoHorsProd(inSave){ const t=fmt(new Date()), out=[], back=[];
     if(e.actif!==false&&ended&&!future&&!pending){ if(e.hpaFin===lastFin) return; /* déjà passé une fois pour cette fin, puis remis en production à la main : on respecte ton choix */
       e.actif=false; e.horsProdAuto={date:t,fin:lastFin}; e.hpaFin=lastFin; out.push(e); }
     else if(e.actif===false&&e.horsProdAuto&&(_enContrat(e,t)||pending)){ e.actif=true; delete e.horsProdAuto; back.push(e); } });
-  if(out.length||back.length){ try{ _certifPurgeOut(); }catch(_){} try{ _certifRestoreIn(); }catch(_){}
+  if(out.length||back.length||arc.length){ try{ _certifPurgeOut(); }catch(_){} try{ _certifRestoreIn(); }catch(_){}
     const nm=e=>`${e.prenom||''} ${e.nom||''}`.trim();
+    if(arc.length) setTimeout(()=>{ try{ toast(`📦 ${arc.length>1?arc.length+' personnes archivées':nm(arc[0])+' archivé(e)'} : départ ${arc.length===1?'le '+disp(arc[0].archiveDate):'passé'}`); }catch(_){} },200);
+    if(arc.length&&!inSave) setTimeout(()=>{ try{ _rerenderAll(); }catch(_){} },0);
     setTimeout(()=>{ try{ if(out.length) toast(`⏸ ${out.length>1?out.length+' intérimaires passés':nm(out[0])+' passé'} hors production : contrat terminé${out.length===1?' le '+disp(out[0].horsProdAuto.fin):''}`); if(back.length) toast(`▶ ${back.length>1?back.length+' intérimaires de retour':nm(back[0])+' de retour'} en production (contrat prolongé)`); }catch(_){} },300);
     if(!inSave){ save(); try{ renderPersonnel(); }catch(_){} try{ renderDash(); }catch(_){} } }
   return {out,back}; }
@@ -19049,6 +19059,7 @@ function openPanel(id){
         ${emp.niveau?`<div style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#c9a8ff;background:rgba(201,168,255,0.12);border:1px solid rgba(201,168,255,0.3);border-radius:6px;padding:2px 9px">🎖 ${emp.niveau}</div>`:''}
       </div>
     </div>
+    ${!emp.archived&&emp.archivePending?`<div style="margin-bottom:14px;padding:10px 12px;background:rgba(255,179,64,0.1);border:1px solid rgba(255,179,64,0.35);border-radius:10px;font-size:12px;color:#ffc46b"><strong>🚪 Départ prévu le ${disp(emp.archivePending.date)}</strong> — ${_bfEsc(emp.archivePending.motif||'')}<br><span style="color:var(--t3)">Reste dans les effectifs jusqu'à cette date incluse · archivage automatique le ${disp(fmt(addD(parseLocal(emp.archivePending.date),1)))}${emp.archivePending.note?' · '+_bfEsc(emp.archivePending.note):''}</span></div>`:''}
     ${emp.archived?`<div style="margin-bottom:14px;padding:10px 12px;background:rgba(255,154,60,0.1);border:1px solid rgba(255,154,60,0.3);border-radius:10px;font-size:12px;color:#ffb454"><strong>📦 Archivé</strong> — ${emp.archiveMotif||''}${emp.archiveDate?' · le '+disp(emp.archiveDate):''}${emp.archiveNote?`<br><span style="color:var(--t3)">${emp.archiveNote}</span>`:''}</div>`:''}
     <div class="sdiv">Coordonnées</div>
     ${[emp.tel?`📞 ${emp.tel}`:'',emp.email?`📧 ${emp.email}`:'',emp.dateEmbauche?`📅 Embauché le ${disp(emp.dateEmbauche)}`:'',emp.dateFin?`📅 Fin contrat : ${disp(emp.dateFin)}`:''].filter(Boolean).map(s=>`<div class="irow"><span class="irow-k">${s}</span></div>`).join('')}
@@ -19064,16 +19075,23 @@ function openPanel(id){
       <button class="btn btn-cyan btn-sm" onclick="editPersonnel('${id}')">✏ Modifier</button>
       ${_cnAdmin()?`<button class="btn btn-ghost btn-sm" onclick="closePanel();_cnOpen('${id}')">📒 Carnet de suivi</button>`:''}
       <button class="btn btn-ghost btn-sm" onclick="closePanel();openFormModal();document.getElementById('f-emp').value='${id}'">+ Formation</button>
-      ${emp.archived?`<button class="btn btn-ghost btn-sm" onclick="reintegrerPersonnel('${id}')">♻️ Réintégrer</button>`:`<button class="btn btn-ghost btn-sm" onclick="openArchive('${id}')">📦 Archiver</button>`}
+      ${emp.archived?`<button class="btn btn-ghost btn-sm" onclick="reintegrerPersonnel('${id}')">♻️ Réintégrer</button>`:(emp.archivePending?`<button class="btn btn-ghost btn-sm" onclick="openArchive('${id}')">📅 Modifier le départ</button><button class="btn btn-ghost btn-sm" onclick="cancelArchivePending('${id}')">↩ Annuler le départ</button>`:`<button class="btn btn-ghost btn-sm" onclick="openArchive('${id}')">📦 Archiver</button>`)}
       <button class="btn btn-rose btn-sm" onclick="delPersonnel('${id}')">🗑 Supprimer</button>
     </div>`;
   document.getElementById('sidePanel').classList.add('on');
 }
 function closePanel(){document.getElementById('sidePanel').classList.remove('on');}
 let _archId=null;
-function openArchive(id){ const e=byId(id); if(!e)return; _archId=id; const nm=document.getElementById('arch-name'); if(nm)nm.textContent=`${e.prenom} ${e.nom}`; const mo=document.getElementById('arch-motif'); if(mo)mo.value='Démission'; const dt=document.getElementById('arch-date'); if(dt)dt.value=fmt(new Date()); const no=document.getElementById('arch-note'); if(no)no.value=''; document.getElementById('m-archive').style.display='flex'; }
-function confirmArchive(){ const e=byId(_archId); if(!e){document.getElementById('m-archive').style.display='none';return;} e.actif=false; e.archived=true; e.archiveDate=(document.getElementById('arch-date').value)||fmt(new Date()); e.archiveMotif=document.getElementById('arch-motif').value||'Autre'; e.archiveNote=(document.getElementById('arch-note').value||'').trim();  if(typeof _certifPurgeOut==='function')_certifPurgeOut(); save(); document.getElementById('m-archive').style.display='none'; closePanel(); if(typeof renderPersonnel==='function')renderPersonnel(); if(typeof renderMaster==='function')renderMaster(); if(typeof renderWeekly==='function')renderWeekly(); if(typeof renderForms==='function')renderForms(); if(typeof renderAutorisations==='function')renderAutorisations(); if(typeof renderDash==='function')renderDash(); if(typeof popSelects==='function')popSelects(); toast(`📦 ${e.prenom} ${e.nom} archivé(e)`); _archId=null; }
-function reintegrerPersonnel(id){ const e=byId(id); if(!e)return; e.actif=true; e.archived=false; delete e.archiveDate; delete e.archiveMotif; delete e.archiveNote; save(); closePanel(); if(typeof renderPersonnel==='function')renderPersonnel(); if(typeof renderMaster==='function')renderMaster(); if(typeof renderWeekly==='function')renderWeekly(); if(typeof renderForms==='function')renderForms(); if(typeof renderAutorisations==='function')renderAutorisations(); if(typeof renderDash==='function')renderDash(); if(typeof popSelects==='function')popSelects(); toast(`♻️ ${e.prenom} ${e.nom} réintégré(e)`); }
+function openArchive(id){ const e=byId(id); if(!e)return; _archId=id; const nm=document.getElementById('arch-name'); if(nm)nm.textContent=`${e.prenom} ${e.nom}`; const mo=document.getElementById('arch-motif'); if(mo)mo.value='Démission'; const dt=document.getElementById('arch-date'); if(dt)dt.value=fmt(new Date()); const no=document.getElementById('arch-note'); if(no)no.value='';
+  const P=e.archivePending; if(P){ if(mo&&P.motif) mo.value=P.motif; if(dt&&P.date) dt.value=P.date; if(no) no.value=P.note||''; } document.getElementById('m-archive').style.display='flex'; }
+function confirmArchive(){ const e=byId(_archId); if(!e){document.getElementById('m-archive').style.display='none';return;}
+  { const d=(document.getElementById('arch-date').value)||fmt(new Date()), today=fmt(new Date());
+    if(d>=today){ // départ aujourd'hui ou plus tard : il reste dans les effectifs jusqu'à cette date incluse
+      e.archivePending={date:d,motif:document.getElementById('arch-motif').value||'Autre',note:(document.getElementById('arch-note').value||'').trim(),le:today};
+      save(); document.getElementById('m-archive').style.display='none'; try{ openPanel(e.id); }catch(_){} try{ renderPersonnel(); }catch(_){}
+      toast(`📅 ${e.prenom} ${e.nom} reste dans les effectifs jusqu'au ${disp(d)} inclus — archivage automatique le ${disp(fmt(addD(parseLocal(d),1)))}`); _archId=null; return; } }
+  e.actif=false; e.archived=true; e.archiveDate=(document.getElementById('arch-date').value)||fmt(new Date()); e.archiveMotif=document.getElementById('arch-motif').value||'Autre'; e.archiveNote=(document.getElementById('arch-note').value||'').trim();  if(typeof _certifPurgeOut==='function')_certifPurgeOut(); save(); document.getElementById('m-archive').style.display='none'; closePanel(); if(typeof renderPersonnel==='function')renderPersonnel(); if(typeof renderMaster==='function')renderMaster(); if(typeof renderWeekly==='function')renderWeekly(); if(typeof renderForms==='function')renderForms(); if(typeof renderAutorisations==='function')renderAutorisations(); if(typeof renderDash==='function')renderDash(); if(typeof popSelects==='function')popSelects(); toast(`📦 ${e.prenom} ${e.nom} archivé(e)`); _archId=null; }
+function reintegrerPersonnel(id){ const e=byId(id); if(!e)return; e.actif=true; e.archived=false; delete e.archivePending; delete e.archiveDate; delete e.archiveMotif; delete e.archiveNote; save(); closePanel(); if(typeof renderPersonnel==='function')renderPersonnel(); if(typeof renderMaster==='function')renderMaster(); if(typeof renderWeekly==='function')renderWeekly(); if(typeof renderForms==='function')renderForms(); if(typeof renderAutorisations==='function')renderAutorisations(); if(typeof renderDash==='function')renderDash(); if(typeof popSelects==='function')popSelects(); toast(`♻️ ${e.prenom} ${e.nom} réintégré(e)`); }
 function _toggleArchivedSec(){ const b=document.getElementById('arch-sec-body'); const c=document.getElementById('arch-sec-chev'); if(!b)return; const open=b.style.display==='none'; b.style.display=open?'block':'none'; if(c)c.textContent=open?'▼':'▶'; }
 
 function updateAvrMoteur(val){
@@ -30495,7 +30513,10 @@ function _otChef(t){ return (t&&t.chef)||_otChefOf(t&&t.ch); }
 function _otActive(t,ms,ss){ const c=_otChef(t); return !!c&&!!byId(c)&&(!t.du||t.du<=ss)&&(!t.au||t.au>=ms); }
 function _otWeek(ms,ss){ return _otList().filter(t=>_otActive(t,ms,ss)); }
 // Repères affichés sur le brief : étalonnage proche / dépassé, prêt à rendre
+const _OT_ST={ok:'En service',panne:'En panne',repar:'En réparation',calib:'En calibration'};
 function _otFlags(t,ref,ss){ const f=[]; ref=ref||fmt(new Date()); ss=ss||ref;
+  // État de l'outil (en panne / en réparation / en calibration), avec la date de retour prévue si elle est saisie
+  if(t.st&&t.st!=='ok'&&_OT_ST[t.st]){ const lv={panne:'red',repar:'orange',calib:'blue'}[t.st]; f.push({k:'st',lv,t:_OT_ST[t.st].toLowerCase()+(t.stRet?` · retour prévu le ${_fuDM(t.stRet)}`:'')}); }
   if(t.etal){ const d=Math.round((parseLocal(t.etal)-parseLocal(ref))/864e5);
     if(t.etal<ref) f.push({k:'etal',lv:'red',t:`étalonnage dépassé (${_fuDM(t.etal)})`}); else if(d<=30) f.push({k:'etal',lv:'orange',t:`étalonnage jusqu'au ${_fuDM(t.etal)}`}); }
   if(t.pret) f.push({k:'rest',lv:t.rest&&t.rest<=ss?'red':'grey',t:t.rest?`prêt · à rendre le ${_fuDM(t.rest)}`:'prêt · date de retour à saisir'});
@@ -30514,7 +30535,7 @@ function _otChOpts(cur){ const used=new Set(_otList().map(t=>t.ch).filter(Boolea
   return G.filter(g=>g[1].length).map(([l,L])=>`<optgroup label="${_bsE(l)}">${L.map(([v,x])=>`<option value="${_bsE(v)}"${v===cur?' selected':''}>${_bsE(x)}</option>`).join('')}</optgroup>`).join(''); }
 function _otSub(t,ms,ss){ const c=t.ch?_otChLbl(t.ch):''; const a=[];
   if(t.sn) a.push('SN '+t.sn); if(c) a.push(c); if(t.au&&!t.pret) a.push("jusqu'au "+_fuDM(t.au)); return a; }
-const _OT_COL={red:'#d64545',orange:'#d4870f',grey:'#5a6b85'};
+const _OT_COL={red:'#d64545',orange:'#d4870f',blue:'#2979ff',grey:'#5a6b85'};
 
 // ── Tuile « Outillage dédié » de la page 1 du brief ──
 function _bsTileOutil(D,x,y,w,s){
@@ -30644,15 +30665,15 @@ function _otRows(force){
       <div class="bs-ot1"><input type="text" placeholder="Nom de l'outil" value="${_bsE(t.nom||'')}" data-id="${t.id}" data-f="nom" oninput="_otSet(this,1)"><input type="text" placeholder="N° de série" value="${_bsE(t.sn||'')}" data-id="${t.id}" data-f="sn" oninput="_otSet(this,1)">
         ${sel(t.id,'chef',t.chef||'',chefs.map(p=>[p.id,_bsNm(p)]),(()=>{ const a=_otChefOf(t.ch), e=a&&byId(a); return e?'Chef auto : '+_bsNm(e):"Chef d'équipe…"; })())}<select data-id="${t.id}" data-f="ch" onchange="_otSet(this)"><option value="">Chantier / activité (optionnel)</option>${_otChOpts(t.ch||'')}</select>
         <button type="button" class="btn btn-ghost btn-xs" title="Supprimer cet outil" onclick="_otDel('${t.id}')" style="color:#ff6b81">🗑</button></div>
-      <div class="bs-ot2">${dt(t.id,'du',t.du,'Réservé du')}${dt(t.id,'au',t.au,'au')}${dt(t.id,'etal',t.etal,'Étalonnage valide jusqu\'au')}
+      <div class="bs-ot2"><label class="bs-otd"><span>État</span><select data-id="${t.id}" data-f="st" onchange="_otSet(this)" style="width:150px;color:${{panne:'#ff6b6b',repar:'#ffb340',calib:'#5aa9ff'}[t.st]||'inherit'}">${Object.entries(_OT_ST).map(([v,l])=>`<option value="${v}"${(t.st||'ok')===v?' selected':''}>${l}</option>`).join('')}</select></label>${t.st&&t.st!=='ok'?dt(t.id,'stRet',t.stRet,'Retour prévu le'):''}${dt(t.id,'du',t.du,'Réservé du')}${dt(t.id,'au',t.au,'au')}${dt(t.id,'etal',t.etal,'Étalonnage valide jusqu\'au')}
         <label class="bs-otp"><input type="checkbox" data-id="${t.id}" data-f="pret" ${t.pret?'checked':''} onchange="_otSet(this)"> Prêt</label>${t.pret?dt(t.id,'rest',t.rest,'À restituer le'):''}
         ${fl.map(f=>`<span class="bs-otf" style="color:${_OT_COL[f.lv]}">${f.lv==='grey'?'':'⚠ '}${_bsE(f.t)}</span>`).join('')}${!t.chef?(_otChefOf(t.ch)&&byId(_otChefOf(t.ch))?`<span class="bs-otf" style="color:#34c759">chef du ${t.ch&&(S.chantiers||[]).some(x=>x.id===t.ch)?'chantier':'module'} : ${_bsE(_bsNm(byId(_otChefOf(t.ch))))}</span>`:'<span class="bs-otf" style="color:#8094ad">sans chef : pas sur le brief</span>'):''}</div></div>`; }).join(''):'<div class="bs-chn">Aucun outil pour l\'instant.</div>')
     +`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0 10px"><button type="button" class="btn btn-ghost btn-sm" onclick="_otAdd()">+ Ajouter un outil</button><span class="bs-chn" style="padding:0">Visible sur le brief (tuile de la page 1 et page « Suivi TL ») les semaines où il est réservé. Sans dates : réservé en permanence. L'outil reste enregistré tant que tu ne le supprimes pas.</span></div>`;
 }
 let _otT=null;
 function _otSet(el,deb){ const t=_otList().find(x=>x.id===el.dataset.id); if(!t) return; const f=el.dataset.f;
-  t[f]=el.type==='checkbox'?el.checked:String(el.value||'').trim(); if(f==='pret'&&!t.pret) delete t.rest;
-  clearTimeout(_otT); const go=()=>{ try{ save(); }catch(_){} _bsPaint(); if(!deb||f==='pret'||f==='ch') _otRows(true); else { const sm=document.querySelector('#bs-ot summary .bs-otn'); if(sm) _otRows(false); } };
+  t[f]=el.type==='checkbox'?el.checked:String(el.value||'').trim(); if(f==='pret'&&!t.pret) delete t.rest; if(f==='st'&&(!t.st||t.st==='ok')){ delete t.st; delete t.stRet; }
+  clearTimeout(_otT); const go=()=>{ try{ save(); }catch(_){} _bsPaint(); if(!deb||f==='pret'||f==='ch'||f==='st') _otRows(true); else { const sm=document.querySelector('#bs-ot summary .bs-otn'); if(sm) _otRows(false); } };
   if(deb) _otT=setTimeout(go,400); else go(); }
 function _otAdd(){ _otList().push({id:'ot'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nom:'',sn:'',chef:''}); try{ save(); }catch(_){} _otRows(true);
   setTimeout(()=>{ const ins=document.querySelectorAll('#bs-ot-l .bs-otr input[data-f="nom"]'); if(ins.length) ins[ins.length-1].focus(); },30); }
@@ -32564,7 +32585,10 @@ Object.assign(_MDA_BUILD,{
     return {changes:[],objs:[{coll:'personnel',id:e.id,before:_mdaCp(e),after}],view:'fiche',emps:[e],lines:L,say:`Je mets à jour la fiche de ${_mdPName(e)}.`}; },
   pers_arch(P,text,how,A,nn,tm){ const E=_mdaPeople(P,text,how); if(!E) return null; const e=E[0]; if(e.archived) return {empty:`${_V2_E(_mdPName(e))} est déjà archivé(e).`,changes:[]};
     const mo=A.motif||(_V2_MOTIF.find(([re])=>re.test(nn))||[])[1]; if(!mo) return _v2Ask(P,text,how,'motif',`Pour quel motif j'archive ${_V2_E(_mdPName(e))} ?`,['Démission','Fin de contrat (CDD)','Retraite','Licenciement','Rupture conventionnelle','Mutation','Autre'].map(v=>({l:v,v})),t=>{ const n=' '+_mdNorm(t)+' '; return (_V2_MOTIF.find(([re])=>re.test(n))||[])[1]||(/ autre /.test(n)?'Autre':null); });
-    const d=tm.day?fmt(tm.day.d):fmt(new Date()); const after=Object.assign(_mdaCp(e),{actif:false,archived:true,archiveDate:d,archiveMotif:mo});
+    const d=tm.day?fmt(tm.day.d):fmt(new Date());
+    if(tm.day&&d>=fmt(new Date())){ const after=Object.assign(_mdaCp(e),{archivePending:{date:d,motif:mo,note:'',le:fmt(new Date())}});
+      return {changes:[],objs:[{coll:'personnel',id:e.id,before:_mdaCp(e),after}],view:'fiche',emps:[e],lines:[`Motif : ${_V2_E(mo)} · départ le ${disp(d)}`,`Reste dans les effectifs jusqu'au ${disp(d)} inclus, archivage automatique le ${disp(fmt(addD(parseLocal(d),1)))}.`],say:`${_mdPName(e)} part le ${disp(d)} : je programme son archivage.`}; }
+    const after=Object.assign(_mdaCp(e),{actif:false,archived:true,archiveDate:d,archiveMotif:mo});
     return {changes:[],objs:[{coll:'personnel',id:e.id,before:_mdaCp(e),after}],view:'fiche',emps:[e],lines:[`Motif : ${_V2_E(mo)} · date : ${disp(d)}`,'Sa fiche, ses formations et son historique sont conservés.'],say:`J'archive ${_mdPName(e)}.`}; },
   pers_back(P,text,how,A,nn,tm){ let E; if(A.eids&&A.eids.length){ if(A.eids.length>1){ MD.pending={label:'choix personne',choices:A.eids.slice(0,4).map(id=>({l:_V2_E(_mdPName(byId(id))),fn:()=>{ MD.pending=null; A.eids=[id]; _mdActRun(P,text,how); }}))}; _mdReply('Laquelle ?','Laquelle ?',MD.pending.choices.map(c=>({l:c.l,fn:c.fn})),{noBad:true}); return null; } E=[byId(A.eids[0])]; } else E=_mdaPeople(P,text,how); if(!E) return null; const e=E[0]; if(!e.archived&&e.actif!==false) return {empty:`${_V2_E(_mdPName(e))} est déjà dans les effectifs.`,changes:[]};
     const after=_mdaCp(e); after.actif=true; after.archived=false; delete after.archiveDate; delete after.archiveMotif; delete after.archiveNote;
@@ -33253,8 +33277,9 @@ try{ if(typeof _lsAfterLogin==='function'){ const _mdAL=_lsAfterLogin; _lsAfterL
   <select id="arch-motif" style="width:100%;padding:10px;margin-bottom:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px">
     <option>Démission</option><option>Fin de contrat (CDD)</option><option>Retraite</option><option>Licenciement</option><option>Rupture conventionnelle</option><option>Mutation</option><option>Autre</option>
   </select>
-  <label style="display:block;font-size:12px;font-weight:700;color:#a0b0c8;margin-bottom:5px">Date de départ</label>
-  <input type="date" id="arch-date" style="width:100%;padding:10px;margin-bottom:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px">
+  <label style="display:block;font-size:12px;font-weight:700;color:#a0b0c8;margin-bottom:5px">Date de départ <span style="font-weight:500;color:#8090b0">(dernier jour de présence)</span></label>
+  <input type="date" id="arch-date" style="width:100%;padding:10px;margin-bottom:4px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px">
+  <div style="font-size:11px;color:#8090b0;line-height:1.45;margin-bottom:14px">Aujourd'hui ou plus tard : la personne reste dans les effectifs jusqu'à cette date incluse, puis elle est archivée automatiquement le lendemain. Date passée : archivage tout de suite.</div>
   <label style="display:block;font-size:12px;font-weight:700;color:#a0b0c8;margin-bottom:5px">Note (facultatif)</label>
   <textarea id="arch-note" rows="2" style="width:100%;padding:10px;margin-bottom:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px;resize:vertical"></textarea>
   <div style="display:flex;gap:10px">
